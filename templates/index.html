@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load monitor_extras %}
+{% block content %}
+<div class="row">
+  <div class="col-md-12">
+  <h4><span class="initial-letter">U</span>pload an image</h4>
+    <form id="uploadForm" method="post" enctype="multipart/form-data" action="/analyze/">
+      {% csrf_token %}
+      <div class="mb-2">
+        {{ form.image }}
+      </div>
+      <img id="preview" src="" alt="preview" style="max-width:100%; display:none;" class="mb-2" />
+      <div>
+        <button class="btn btn-primary" type="submit">Analyze Upload</button>
+      </div>
+    </form>
+
+  <div class="fancy-hr" role="separator" aria-hidden="true"></div>
+    <h4 class="mt-4">Or use webcam</h4>
+    <div class="d-flex flex-column align-items-start">
+      <div id="webcamStatus" class="mb-2">
+        <small class="text-muted">Initializing webcam...</small>
+        <button id="retryWebcam" class="btn btn-sm btn-outline-secondary ms-2" style="display:none;">Retry</button>
+      </div>
+      <video id="video" width="320" height="240" autoplay muted playsinline class="border"></video>
+      <canvas id="canvas" width="320" height="240" style="display:none"></canvas>
+      <div class="mt-2">
+        <button id="snap" class="btn btn-secondary">Capture & Analyze</button>
+      </div>
+    </div>
+
+    <div id="result" class="mt-3 alert alert-info" style="display:none"></div>
+    <!-- Inline pie chart for last analysis -->
+    <div id="inlineChartWrapper" class="mt-3" style="display:none">
+      <h5 class="text-center mb-3">Emotion Analysis Results</h5>
+      <canvas id="inlinePieChart" width="320" height="200"></canvas>
+      <div id="inlineChartInfo" class="mt-3">
+        <h6 class="small text-muted">Emotion distribution</h6>
+        <div id="inlineEmotionList" class="list-group list-group-flush"></div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-4">
+  <div class="col-12">
+    <h5>Fill User Details</h5>
+    <form method="post" action="/save-user-details/">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Mobile Number</label>
+        <input type="text" class="form-control" id="mobile" name="mobile" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="dob" class="form-label">Date of Birth</label>
+        <input type="date" class="form-control" id="dob" name="dob" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+      
+    </form>
+  </div>
+</div>
+
+<br><br class="mt-4">
+<br class="mt-4">
+  <br class="mt-4">
+  <div class="col-md-12">
+    <h4>Recent Records</h4>
+    <div class="mb-3 d-flex justify-content-between align-items-center">
+      <div><strong>Aggregate Emotion Averages</strong></div>
+      <button id="refreshStats" class="btn btn-sm btn-outline-secondary">Refresh</button>
+    </div>
+    <canvas id="aggregateChart" height="120" class="mb-3"></canvas>
+    <ul class="list-group" id="records">
+      {% for rec in recs %}
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <strong>{{ rec.dominant_emotion|default:"Unknown" }}</strong> — {{ rec.created_at|date:"Y-m-d H:i" }}
+        {% if rec.emotion_raw %}
+        <div class="mt-2">
+          {% for k in emotions %}
+            {% with v=rec.emotion_raw|get_item:k %}
+              {% if v is None %}{% with v=0 %}{% endwith %}{% endif %}
+              <div class="d-flex justify-content-between small align-items-center">
+                <div>{{ k|title }}</div>
+                <div class="d-flex align-items-center">
+                  <div class="me-2">{{ v|default:0 }}%</div>
+                  <button class="btn btn-sm btn-outline-secondary filter-emotion" data-emotion="{{ k }}" title="Filter by {{ k|title }}">🔍</button>
+                </div>
+              </div>
+              <div class="progress mb-2" style="height:8px">
+                {% with cls='emotion-'|add:k|lower %}
+                  <div class="progress-bar {{ cls }}" role="progressbar" style="width: {{ v|default:0 }}%;" aria-valuenow="{{ v|default:0 }}" aria-valuemin="0" aria-valuemax="100"></div>
+                {% endwith %}
+              </div>
+            {% endwith %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        </div>
+        <div class="ms-3 d-flex flex-column">
+          <div class="mb-1">
+        <a href="/pie-chart/?record_id={{ rec.id }}#record-{{ rec.id }}" class="btn btn-lg btn-outline-primary view-details" aria-label="View details"
+          data-raw='{{ rec.emotion_raw|default:"{}"|escapejs }}' data-image='{{ rec.image.url|default_if_none:""|urlencode }}'>View</a>
+          </div>
+        </div>
+      </li>
+      {% empty %}
+        <li class="list-group-item">No records yet</li>
+      {% endfor %}
+    </ul>
+
+          
+  </div>
+</div>
+<!-- Chart.js and app scripts are loaded in base.html -->
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const refreshBtn = document.getElementById('refreshStats');
+    if (!refreshBtn) return;
+    refreshBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      try {
+        refreshBtn.disabled = true;
+        const orig = refreshBtn.innerHTML;
+        refreshBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Refreshing...';
+        // small delay to show spinner then reload
+        setTimeout(() => { location.reload(); }, 150);
+      } catch (err) {
+        console.error('Refresh failed', err);
+        refreshBtn.disabled = false;
+      }
+    });
+  });
+  </script>
+
+<!-- (Removed duplicate pie/bar modals) -->
+
+<!-- Pie Chart modal -->
+<div class="modal fade" id="pieChartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Emotion Analysis - Pie Chart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center">
+          <canvas id="modalPieChart" width="400" height="300"></canvas>
+        </div>
+        <div id="pieChartImageWrapper" class="mt-3 text-center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Bar Chart modal -->
+<div class="modal fade" id="barChartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Emotion Analysis - Bar Chart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <canvas id="barChart" width="600" height="400"></canvas>
+        <div id="barChartImageWrapper" class="mt-3 text-center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Details modal (for View button) -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Emotion Analysis Breakdown</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h6 class="text-center mb-3">Pie Chart</h6>
+        <canvas id="detailsChart" width="400" height="300"></canvas>
+          </div>
+          <div class="col-md-6">
+            <h6 class="text-center mb-3">Bar Chart</h6>
+            <canvas id="detailsBarChart" width="400" height="300"></canvas>
+          </div>
+        </div>
+        <div id="detailsImageWrapper" class="mt-3 text-center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Helper function to parse data-raw safely
+  function parseRaw(el){
+    try { return JSON.parse(el.getAttribute('data-raw') || '{}'); } catch(e){ return {}; }
+  }
+
+  function renderChartOnCanvas(canvasId, raw, type='pie'){
+    try {
+      const EMOTIONS = ['happy','sad','neutral','angry','surprise','fear','disgust'];
+      const labels = EMOTIONS.map(e => e.charAt(0).toUpperCase()+e.slice(1));
+      const data = EMOTIONS.map(e => parseFloat(raw[e] || 0));
+      const colors = ['#198754', '#6c757d', '#0d6efd', '#dc3545', '#fd7e14', '#6f42c1', '#20c997'];
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (canvas._chartInstance) { try { canvas._chartInstance.destroy(); } catch(e){} canvas._chartInstance = null; }
+      const ctx = canvas.getContext('3d');
+      const cfg = {
+        type: type,
+        data: { labels: labels, datasets: [{ data: data, backgroundColor: colors.slice(0, labels.length), borderColor: '#fff', borderWidth: 3 }] },
+        options: { responsive: true, maintainAspectRatio: false }
+      };
+      const chart = new Chart(ctx, cfg);
+      canvas._chartInstance = chart;
+    } catch(err){ console.error('renderChartOnCanvas error', err); }
+  }
+
+  // View link handler -> render pie and bar charts in modal
+  document.querySelectorAll('.view-details').forEach(a => {
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      console.debug('view-details clicked', a);
+      const raw = parseRaw(a);
+      renderChartOnCanvas('modalPieChart', raw, 'pie');
+      renderChartOnCanvas('modalBarChart', raw, 'bar');
+
+      // Show additional details
+      const detailsWrapper = document.getElementById('detailsWrapper');
+      if (detailsWrapper) {
+        detailsWrapper.innerHTML = `
+          <p><strong>Dominant Emotion:</strong> ${raw.dominant_emotion || 'Unknown'}</p>
+          <p><strong>Timestamp:</strong> ${a.getAttribute('data-timestamp') || 'N/A'}</p>
+        `;
+      }
+
+      // Show image if available
+      const imgWrapper = document.getElementById('pieChartImageWrapper');
+      if (imgWrapper) {
+        try { imgWrapper.innerHTML = a.getAttribute('data-image') ? `<img src='${decodeURIComponent(a.getAttribute('data-image'))}' style='max-width:100%; max-height:200px;'/>` : ''; } catch(e){ imgWrapper.innerHTML = ''; }
+      }
+
+      const modalEl = document.getElementById('pieChartModal');
+      if (!modalEl) { console.error('pieChartModal element not found'); }
+      if (modalEl) { try { const bs = new bootstrap.Modal(modalEl); bs.show(); } catch(err){ console.error('Error showing pieChartModal', err); } }
+    });
+  });
+
+  // Download chart as image
+  document.getElementById('downloadChart').addEventListener('click', function(){
+    const canvas = document.getElementById('modalPieChart');
+    if (canvas) {
+      const link = document.createElement('a');
+      link.download = 'emotion_analysis_chart.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  });
+});
+</script>
+
+<!-- Add a download button to the modal -->
+<div class="modal-footer">
+  <button id="downloadChart" class="btn btn-primary">Download Chart</button>
+</div>
+
+<!-- Add a section for additional details -->
+<div id="detailsWrapper" class="mt-3"></div>
+
+<div class="row mt-4">
+  <div class="col-12">
+    <h5 class="text-center">Emotion Analysis - Single Bar Graph</h5>
+    <canvas id="singleBarChart" width="800" height="400"></canvas>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('singleBarChart').getContext('2d');
+    const data = {
+      labels: ['Happy', 'Sad', 'Neutral', 'Angry', 'Surprise', 'Fear', 'Disgust'],
+      datasets: [{
+        label: 'Emotion Scores',
+        data: [0.1, 84.0, 9.7, 0.5, 0, 5.6, 0],
+        backgroundColor: [
+          '#198754', '#dc3545', '#6c757d', '#0d6efd', '#fd7e14', '#6f42c1', '#20c997'
+        ],
+        borderColor: '#fff',
+        borderWidth: 1
+      }]
+    };
+
+    const options = {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          beginAtZero: true
+        },
+        y: {
+          beginAtZero: true
+        }
+      }
+    };
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: data,
+      options: options
+    });
+  });
+</script>
+
+<style>
+  .progress {
+    margin: 0 10px; /* Add gap at the ends of the screen */
+  }
+  .progress-bar {
+    height: 12px; /* Slightly increase the height for better visibility */
+  }
+</style>

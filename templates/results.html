@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Results{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">🧠 Analysis Results</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h5>Emotion Distribution</h5>
+              <canvas id="resultsPieChart" width="300" height="200"></canvas>
+            </div>
+            <div class="col-md-6">
+              <h5>Emotion Breakdown</h5>
+              <canvas id="resultsBarChart" width="300" height="200"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <h5>Suggestions</h5>
+            <ul id="suggestionsList" class="list-group">
+              <li class="list-group-item">Monitor your mood over time.</li>
+              <li class="list-group-item">Practice sleep hygiene and balanced meals.</li>
+              <li class="list-group-item">Seek help if this persists.</li>
+            </ul>
+          </div>
+
+          <div class="mt-4">
+            <a href="/" class="btn btn-outline-primary">
+              <i class="fas fa-home"></i> Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Placeholder for dynamically populating charts and suggestions
+// Ensure Chart.js is loaded before using this script
+if (typeof Chart !== 'undefined') {
+  const ctxPie = document.getElementById('resultsPieChart').getContext('2d');
+  const ctxBar = document.getElementById('resultsBarChart').getContext('2d');
+
+  // Example data
+  const emotions = ['Happy', 'Sad', 'Neutral', 'Angry', 'Surprise', 'Fear', 'Disgust'];
+  const values = [20, 15, 30, 10, 5, 10, 10];
+
+  new Chart(ctxPie, {
+    type: 'pie',
+    data: {
+      labels: emotions,
+      datasets: [{
+        data: values,
+        backgroundColor: ['#198754', '#6c757d', '#0d6efd', '#dc3545', '#fd7e14', '#6f42c1', '#20c997'],
+      }],
+    },
+  });
+
+  new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels: emotions,
+      datasets: [{
+        label: 'Emotion Distribution (%)',
+        data: values,
+        backgroundColor: ['#198754', '#6c757d', '#0d6efd', '#dc3545', '#fd7e14', '#6f42c1', '#20c997'],
+      }],
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+        },
+      },
+    },
+  });
+} else {
+  console.error('Chart.js is not loaded. Please include the Chart.js library.');
+}
+</script>
+
+{% endblock %}

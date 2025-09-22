@@ -1,0 +1,52 @@
+body { background: #f6f8fa; }
+.card { border-radius: 10px; }
+.progress { background-color: #e9ecef; }
+.progress-bar { background-image: none; }
+.small { font-size: 0.85rem; }
+.navbar-brand { font-weight: 600; }
+
+/* Make headings bold for better emphasis */
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 700;
+}
+
+.heading-strong { font-weight: 700; }
+
+/* Attractive initial-letter for headings */
+.initial-letter {
+	float: left;
+	font-size: 2.2rem;
+	line-height: 1;
+	margin-right: 8px;
+	font-weight: 900;
+	color: #ff6f00;
+	font-family: 'Georgia', serif;
+}
+
+/* Header (Flipkart-like) */
+.site-header { position: sticky; top: 0; z-index: 1020; }
+.brand-logo { font-size: 1rem; }
+.brand-title { font-weight: 700; font-size: 1rem; }
+.brand-sub { font-size: 0.8rem; opacity: 0.9; }
+
+/* Fancy HR */
+.fancy-hr {
+	border: 0;
+	height: 8px;
+	background: linear-gradient(90deg, #ffd54f, #ffb300, #ff6f00);
+	border-radius: 6px;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+	margin: 1.25rem 0;
+}
+
+/* Card shadows */
+.card.shadow-sm { box-shadow: 0 6px 18px rgba(23, 23, 24, 0.06); }
+
+/* Emotion color mapping helpers (example) */
+.emotion-happy { background-color: #198754 !important; }
+.emotion-neutral { background-color: #6c757d !important; }
+.emotion-sad { background-color: #0d6efd !important; }
+.emotion-angry { background-color: #dc3545 !important; }
+.emotion-surprise { background-color: #fd7e14 !important; }
+.emotion-fear { background-color: #6f42c1 !important; }
+.emotion-disgust { background-color: #20c997 !important; }
