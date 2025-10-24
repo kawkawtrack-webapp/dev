@@ -1,0 +1,26 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#f5f5f5"/>
+  
+  <!-- Plate -->
+  <ellipse cx="150" cy="120" rx="120" ry="80" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+  
+  <!-- Pizza slice -->
+  <path d="M 150 120 L 200 80 A 50 50 0 0 1 220 130 Z" fill="#ff6b35"/>
+  
+  <!-- Pizza toppings -->
+  <circle cx="175" cy="100" r="5" fill="#8b0000"/>
+  <circle cx="190" cy="115" r="4" fill="#228b22"/>
+  <circle cx="180" cy="120" r="3" fill="#ffd700"/>
+  
+  <!-- Salad -->
+  <ellipse cx="120" cy="100" rx="25" ry="15" fill="#32cd32"/>
+  <ellipse cx="115" cy="95" rx="8" ry="5" fill="#ff6347"/>
+  <ellipse cx="125" cy="105" rx="6" ry="4" fill="#ffa500"/>
+  
+  <!-- Bread roll -->
+  <ellipse cx="180" cy="150" rx="20" ry="12" fill="#daa520"/>
+  
+  <!-- Text label -->
+  <text x="150" y="30" text-anchor="middle" font-family="Arial" font-size="16" fill="#333">Sample Food Image</text>
+</svg>
