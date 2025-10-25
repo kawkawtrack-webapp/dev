@@ -44,44 +44,64 @@ const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('🔐 Login form submitted');
     
-    if (!validateForm()) return;
+    if (!validateForm()) {
+      console.log('❌ Form validation failed');
+      return;
+    }
     
     setIsLoading(true);
+    console.log('📤 Sending login request with data:', formData);
     
     try {
-      const formDataObj = new FormData();
-      formDataObj.append('username', formData.username);
-      formDataObj.append('password', formData.password);
-      
-      const response = await fetch('/api/auth/token', {
+      const response = await fetch('/auth/token', {
         method: 'POST',
-        body: formDataObj,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams(formData).toString(),
       });
+
+      console.log('📥 Login response status:', response.status);
 
       if (response.ok) {
         const data = await response.json();
+        console.log('✅ Login successful, token received:', data.access_token ? 'Yes' : 'No');
         localStorage.setItem('access_token', data.access_token);
         
         // Get user profile
-        const profileResponse = await fetch('/api/auth/profile', {
+        const profileResponse = await fetch('/auth/profile', {
           headers: {
             'Authorization': `Bearer ${data.access_token}`
           }
         });
         
+        console.log('👤 Profile response status:', profileResponse.status);
+        
         if (profileResponse.ok) {
           const userProfile = await profileResponse.json();
+          console.log('👤 User profile received:', userProfile);
+          console.log('🚀 Calling onLogin function...');
           onLogin(userProfile, data.access_token);
+          console.log('✅ onLogin function called');
+        } else {
+          console.log('❌ Profile fetch failed');
+          const profileError = await profileResponse.json();
+          console.log('Profile error:', profileError);
+          setErrors({ submit: 'Failed to get user profile' });
         }
       } else {
         const errorData = await response.json();
+        console.log('❌ Login failed:', errorData);
         setErrors({ submit: errorData.detail || 'Login failed' });
       }
     } catch (error) {
+      console.log('❌ Network error:', error);
       setErrors({ submit: 'Network error. Please try again.' });
     } finally {
       setIsLoading(false);
+      console.log('🔄 Login process completed');
     }
   };
 

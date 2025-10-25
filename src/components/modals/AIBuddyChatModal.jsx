@@ -1,15 +1,21 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icons } from '../../assets';
-import { generateResponse } from '../../lib/gemini';
+import { generateResponse } from '../../lib/openrouter';
 
 const AIBuddyChatModal = ({ isOpen, onClose }) => {
+  // Static timestamp function to prevent re-render loops
+  const getTimestamp = () => "12:00:00";
+  
+  // Generate unique ID function to prevent re-render loops
+  const generateId = () => Math.random().toString(36).substr(2, 9);
+
   const [chatMessages, setChatMessages] = useState([
     {
       id: 1,
       type: 'ai',
-      message: "Hello! I'm your AI Health Buddy powered by Google Gemini. I'm here to provide personalized insights about your wellness journey. How can I assist you today?",
-      timestamp: new Date().toLocaleTimeString()
+      message: "Hello! I'm your AI Health Buddy powered by OpenRouter AI. I'm here to provide personalized insights about your wellness journey. How can I assist you today?",
+      timestamp: "12:00:00"
     }
   ]);
   const [inputMessage, setInputMessage] = useState('');
@@ -34,10 +40,10 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
     if (!inputMessage.trim() || isLoading) return;
 
     const userMessage = {
-      id: Date.now(),
+      id: generateId(),
       type: 'user',
       message: inputMessage.trim(),
-      timestamp: new Date().toLocaleTimeString()
+      timestamp: getTimestamp()
     };
 
     setChatMessages(prev => [...prev, userMessage]);
@@ -47,7 +53,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
     setIsTyping(true);
 
     try {
-      const healthPrompt = `As an AI Health Buddy powered by Google Gemini, please provide helpful, accurate, and personalized health advice. 
+      const healthPrompt = `As an AI Health Buddy powered by OpenRouter AI, please provide helpful, accurate, and personalized health advice. 
       User's question: "${currentMessage}"
       
       Guidelines for your response:
@@ -65,10 +71,10 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
       await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
       
       const aiMessage = {
-        id: Date.now() + 1,
+        id: generateId(),
         type: 'ai',
         message: aiResponse,
-        timestamp: new Date().toLocaleTimeString()
+        timestamp: getTimestamp()
       };
       setChatMessages(prev => [...prev, aiMessage]);
       
@@ -80,34 +86,34 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
       let errorMessage;
       if (error.message?.includes('API key')) {
         errorMessage = {
-          id: Date.now() + 1,
+          id: generateId(),
           type: 'ai',
           message: "🔑 I'm having trouble accessing my AI capabilities right now due to an API configuration issue. Please contact support or try again later. In the meantime, I recommend consulting with healthcare professionals for personalized advice!",
-          timestamp: new Date().toLocaleTimeString(),
+          timestamp: getTimestamp(),
           isRetryable: false
         };
       } else if (error.message?.includes('quota') || error.message?.includes('limit')) {
         errorMessage = {
-          id: Date.now() + 1,
+          id: generateId(),
           type: 'ai',
           message: "⏳ I've reached my response limit for now, but I'll be back soon! While you wait, remember that small daily habits like drinking water, taking short walks, and practicing deep breathing can make a big difference in your health journey.",
-          timestamp: new Date().toLocaleTimeString(),
+          timestamp: getTimestamp(),
           isRetryable: false
         };
       } else if (error.message?.includes('network') || error.message?.includes('fetch')) {
         errorMessage = {
-          id: Date.now() + 1,
+          id: generateId(),
           type: 'ai',
           message: "🌐 I'm having trouble connecting to my knowledge base right now. Please check your internet connection and try again.",
-          timestamp: new Date().toLocaleTimeString(),
+          timestamp: getTimestamp(),
           isRetryable: true
         };
       } else {
         errorMessage = {
-          id: Date.now() + 1,
+          id: generateId(),
           type: 'ai',
           message: "🤖 I apologize, but I'm experiencing some technical difficulties. Would you like me to try again?",
-          timestamp: new Date().toLocaleTimeString(),
+          timestamp: getTimestamp(),
           isRetryable: true
         };
       }
@@ -127,7 +133,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
     setRetryCount(prev => prev + 1);
 
     try {
-      const healthPrompt = `As an AI Health Buddy powered by Google Gemini, please provide helpful, accurate, and personalized health advice. 
+      const healthPrompt = `As an AI Health Buddy powered by OpenRouter AI, please provide helpful, accurate, and personalized health advice. 
       User's question: "${lastFailedMessage}"
       
       Guidelines for your response:
@@ -145,10 +151,10 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
       await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
       
       const aiMessage = {
-        id: Date.now(),
+        id: generateId(),
         type: 'ai',
         message: aiResponse,
-        timestamp: new Date().toLocaleTimeString()
+        timestamp: getTimestamp()
       };
 
       setChatMessages(prev => [...prev, aiMessage]);
@@ -157,10 +163,10 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
     } catch (error) {
       console.error('Retry failed:', error);
       const retryErrorMessage = {
-        id: Date.now(),
+        id: generateId(),
         type: 'ai',
         message: `🔄 Retry attempt ${retryCount + 1} failed. ${retryCount >= 2 ? 'Please try again later or contact support if the issue persists.' : 'Would you like to try again?'}`,
-        timestamp: new Date().toLocaleTimeString(),
+        timestamp: getTimestamp(),
         isRetryable: retryCount < 2
       };
       setChatMessages(prev => [...prev, retryErrorMessage]);
@@ -211,7 +217,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-white">AI Buddy Assistant</h2>
-                    <p className="text-white/80 text-sm">Powered by Google Gemini • Always learning, always helping</p>
+                    <p className="text-white/80 text-sm">Powered by OpenRouter AI • Always learning, always helping</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">

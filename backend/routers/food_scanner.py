@@ -11,16 +11,16 @@ from models import (
     MealResponse, MealScanResponse, MealScanRequest
 )
 from services.meal_recognition import MealRecognitionService
-from services.gemini_meal_recognition import GeminiMealRecognitionService
+from services.gemini_meal_recognition import OpenRouterMealRecognitionService
 from services.image_service import ImageService
 
 router = APIRouter()
 
 # Initialize services
 try:
-    # Try to use Gemini service first
-    meal_recognition_service = GeminiMealRecognitionService()
-    print("Using Gemini AI for meal recognition")
+    # Try to use OpenRouter service first
+    meal_recognition_service = OpenRouterMealRecognitionService()
+    print("Using OpenRouter AI for meal recognition")
 except Exception as e:
     # Fallback to FatSecret service
     meal_recognition_service = MealRecognitionService()
@@ -104,19 +104,29 @@ async def scan_meal(
                 detail=analysis_result.get("error", "Failed to analyze image")
             )
         
-        # Handle different response formats (Gemini vs FatSecret)
+        # Handle different response formats (Enhanced AI vs FatSecret)
         if "analysis" in analysis_result:
-            # Gemini AI response format
+            # Enhanced AI response format
             analysis = analysis_result["analysis"]
             detected_foods = analysis.get("detected_foods", [])
             total_nutrition = analysis.get("total_nutrition", {})
+            health_analysis = analysis.get("health_analysis", {})
+            health_insights = analysis.get("health_insights", {})
+            meal_context = analysis.get("meal_context", {})
             confidence = analysis.get("confidence", 0.0)
             total_calories = total_nutrition.get("calories", 0.0)
+            health_score = health_analysis.get("health_score", 75)
+            analysis_notes = analysis.get("analysis_notes", "")
         else:
             # FatSecret response format (fallback)
             detected_foods = analysis_result.get("nutrition_data", [])
             confidence = analysis_result.get("confidence", 0.0)
             total_calories = analysis_result.get("total_calories", 0.0)
+            health_score = 75  # Default health score for fallback
+            health_analysis = {}
+            health_insights = {}
+            meal_context = {}
+            analysis_notes = "Analysis completed using fallback service"
         
         # Create meal record
         meal = Meal(
@@ -192,7 +202,13 @@ async def scan_meal(
         return MealScanResponse(
             success=True,
             message="Meal analyzed successfully",
-            meal=MealResponse.from_orm(meal)
+            meal=MealResponse.from_orm(meal),
+            health_analysis=health_analysis,
+            health_insights=health_insights,
+            meal_context=meal_context,
+            enhanced_food_items=detected_foods,
+            total_nutrition=total_nutrition,
+            analysis_notes=analysis_notes
         )
         
     except HTTPException:

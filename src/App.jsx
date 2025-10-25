@@ -36,7 +36,52 @@ const AppContent = () => {
     const [activePage, setActivePage] = useState('Landing');
     const [currentAuthPage, setCurrentAuthPage] = useState('landing'); // 'landing', 'login', 'signup'
     const [isPageLoading, setIsPageLoading] = useState(false);
-    const { isAuthenticated, isLoading, logout } = useAuth();
+    const { isAuthenticated, isLoading, logout, login } = useAuth();
+
+    // Wrapper function to handle login and navigation
+    const handleLogin = (userData, accessToken) => {
+        console.log('🎯 App handleLogin called with:', { userData, accessToken: accessToken ? 'Present' : 'Missing' });
+        login(userData, accessToken);
+        console.log('📍 Setting activePage to Dashboard');
+        setActivePage('Dashboard');
+        console.log('🏠 Setting currentAuthPage to landing');
+        setCurrentAuthPage('landing');
+        console.log('✅ App handleLogin completed');
+    };
+
+    // URL to page mapping
+    const getPageFromURL = () => {
+        const path = window.location.pathname;
+        const urlToPageMap = {
+            '/': 'Landing',
+            '/dashboard': 'Dashboard',
+            '/activities': 'Activities',
+            '/insights': 'Insight',
+            '/wellness-journal': 'WellnessJournal',
+            '/meal-tracking': 'MealTracking',
+            '/meal-scanner': 'MealScanner',
+            '/recipe-suggestions': 'RecipeSuggestions',
+            '/meal-planning': 'MealPlanning',
+            '/generated-plans': 'GeneratedPlans',
+            '/pantry-inventory': 'PantryInventory',
+            '/food-insights': 'FoodInsights',
+            '/ai-coaching': 'AICoaching',
+            '/joy-mood': 'JoyMood',
+            '/ai-buddy': 'AIBuddy',
+            '/rewards': 'Rewards',
+            '/community': 'Community',
+            '/support': 'Support',
+            '/settings': 'Settings',
+            '/profile': 'UserProfile'
+        };
+        return urlToPageMap[path] || 'Landing';
+    };
+
+    // Initialize page based on URL
+    useEffect(() => {
+        const pageFromURL = getPageFromURL();
+        setActivePage(pageFromURL);
+    }, []);
 
     // Handle page navigation with scroll reset and loading
     const handlePageNavigation = (page) => {
@@ -46,6 +91,33 @@ const AppContent = () => {
         if (page === 'Landing') {
             sessionStorage.setItem('intentionalLandingNavigation', 'true');
         }
+        
+        // Update URL based on page
+        const pageToUrlMap = {
+            'Landing': '/',
+            'Dashboard': '/dashboard',
+            'Activities': '/activities',
+            'Insight': '/insights',
+            'WellnessJournal': '/wellness-journal',
+            'MealTracking': '/meal-tracking',
+            'MealScanner': '/meal-scanner',
+            'RecipeSuggestions': '/recipe-suggestions',
+            'MealPlanning': '/meal-planning',
+            'GeneratedPlans': '/generated-plans',
+            'PantryInventory': '/pantry-inventory',
+            'FoodInsights': '/food-insights',
+            'AICoaching': '/ai-coaching',
+            'JoyMood': '/joy-mood',
+            'AIBuddy': '/ai-buddy',
+            'Rewards': '/rewards',
+            'Community': '/community',
+            'Support': '/support',
+            'Settings': '/settings',
+            'UserProfile': '/profile'
+        };
+        
+        const newUrl = pageToUrlMap[page] || '/';
+        window.history.pushState({}, '', newUrl);
         
         // Scroll to top immediately
         window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
@@ -148,9 +220,10 @@ const AppContent = () => {
 
     // Show authentication pages if not authenticated
     if (!isAuthenticated) {
+        console.log('🚫 User not authenticated, showing auth pages. currentAuthPage:', currentAuthPage);
         switch (currentAuthPage) {
             case 'login':
-                return <LoginPage onSignupClick={() => setCurrentAuthPage('signup')} />;
+                return <LoginPage onLogin={handleLogin} onSignupClick={() => setCurrentAuthPage('signup')} />;
             case 'signup':
                 return <SignupPage onLoginClick={() => setCurrentAuthPage('login')} />;
             default:
@@ -162,6 +235,8 @@ const AppContent = () => {
                 );
         }
     }
+
+    console.log('✅ User authenticated! activePage:', activePage, 'isAuthenticated:', isAuthenticated);
 
     // Show Landing page without sidebar/header for authenticated users when they click logo
     if (activePage === 'Landing') {

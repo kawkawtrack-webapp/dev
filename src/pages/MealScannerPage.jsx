@@ -393,127 +393,368 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
 
         {/* Results Section */}
         {scanResults && (
-          <div className="bg-white rounded-xl shadow-lg p-6">
-            <h3 className="text-xl font-bold text-gray-800 mb-4">Analysis Results</h3>
-            
-            {/* Overall Confidence */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-gray-600">Recognition Confidence</span>
-                <span className="font-semibold text-green-600">{scanResults.confidence || 85}%</span>
+          <div className="space-y-6">
+            {/* Main Analysis Card */}
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-4">🔍 AI Analysis Results</h3>
+              
+              {/* Overall Confidence */}
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-gray-600">Recognition Confidence</span>
+                  <span className="font-semibold text-green-600">{scanResults.confidence || 85}%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div 
+                    className="bg-green-500 h-2 rounded-full transition-all duration-500" 
+                    style={{ width: `${scanResults.confidence || 85}%` }}
+                  ></div>
+                </div>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div 
-                  className="bg-green-500 h-2 rounded-full transition-all duration-500" 
-                  style={{ width: `${scanResults.confidence || 85}%` }}
-                ></div>
+
+              {/* Enhanced Food Items Grid */}
+              <div className="grid gap-4 mb-6">
+                {(scanResults.enhanced_food_items || scanResults.food_items || []).map((item, index) => (
+                  <div key={index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div className="flex justify-between items-start mb-3">
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-gray-800 text-lg">{item.name}</h4>
+                        <div className="flex items-center gap-4 mt-1">
+                          <p className="text-sm text-gray-600">Confidence: {item.confidence || 85}%</p>
+                          {item.portion_size && (
+                            <p className="text-sm text-gray-500">Portion: {item.portion_size}</p>
+                          )}
+                          {item.estimated_weight && (
+                            <p className="text-sm text-gray-500">Weight: {item.estimated_weight}g</p>
+                          )}
+                        </div>
+                        
+                        {/* Health Benefits */}
+                        {item.health_benefits && item.health_benefits.length > 0 && (
+                          <div className="mt-2">
+                            <p className="text-xs text-green-600 font-medium">Health Benefits:</p>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                              {item.health_benefits.slice(0, 3).map((benefit, idx) => (
+                                <span key={idx} className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">
+                                  {benefit}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* Allergens */}
+                        {item.allergens && item.allergens.length > 0 && (
+                          <div className="mt-2">
+                            <p className="text-xs text-red-600 font-medium">Allergens:</p>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                              {item.allergens.map((allergen, idx) => (
+                                <span key={idx} className="bg-red-100 text-red-700 text-xs px-2 py-1 rounded">
+                                  ⚠️ {allergen}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* Dietary Tags */}
+                        {item.dietary_tags && item.dietary_tags.length > 0 && (
+                          <div className="mt-2">
+                            <div className="flex flex-wrap gap-1">
+                              {item.dietary_tags.map((tag, idx) => (
+                                <span key={idx} className="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      <button className="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                        Add to Log
+                      </button>
+                    </div>
+                    
+                    {/* Enhanced Nutrition Data */}
+                    {(item.nutrition_data || item.nutrition) && (
+                      <div className="grid grid-cols-2 md:grid-cols-6 gap-3 text-sm bg-gray-50 p-3 rounded">
+                        <div className="text-center">
+                          <p className="text-gray-500">Calories</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).calories || 0}</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-gray-500">Protein</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).protein || 0}g</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-gray-500">Carbs</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).carbohydrates || 0}g</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-gray-500">Fat</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).fat || 0}g</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-gray-500">Fiber</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).fiber || 0}g</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-gray-500">Sugar</p>
+                          <p className="font-semibold">{(item.nutrition_data || item.nutrition).sugar || 0}g</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Food Items Grid */}
-            <div className="grid gap-4 mb-6">
-              {scanResults.food_items && scanResults.food_items.map((item, index) => (
-                <div key={index} className="border border-gray-200 rounded-lg p-4">
-                  <div className="flex justify-between items-start mb-3">
+            {/* Comprehensive Nutrition & Health Analysis */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Total Nutrition Summary */}
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <h4 className="font-semibold text-gray-800 mb-4">📊 Complete Nutrition Profile</h4>
+                {scanResults.total_nutrition && (
+                  <div className="space-y-4">
+                    {/* Macronutrients */}
                     <div>
-                      <h4 className="font-semibold text-gray-800">{item.name}</h4>
-                      <p className="text-sm text-gray-600">Confidence: {item.confidence || 85}%</p>
-                      {item.portion_size && (
-                        <p className="text-sm text-gray-500">Portion: {item.portion_size}</p>
-                      )}
+                      <h5 className="text-sm font-medium text-gray-700 mb-2">Macronutrients</h5>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div className="bg-blue-50 p-3 rounded text-center">
+                          <p className="text-xl font-bold text-blue-600">{scanResults.total_nutrition.calories || 0}</p>
+                          <p className="text-gray-600">Calories</p>
+                        </div>
+                        <div className="bg-green-50 p-3 rounded text-center">
+                          <p className="text-xl font-bold text-green-600">{scanResults.total_nutrition.protein || 0}g</p>
+                          <p className="text-gray-600">Protein</p>
+                        </div>
+                        <div className="bg-yellow-50 p-3 rounded text-center">
+                          <p className="text-xl font-bold text-yellow-600">{scanResults.total_nutrition.carbohydrates || 0}g</p>
+                          <p className="text-gray-600">Carbs</p>
+                        </div>
+                        <div className="bg-red-50 p-3 rounded text-center">
+                          <p className="text-xl font-bold text-red-600">{scanResults.total_nutrition.fat || 0}g</p>
+                          <p className="text-gray-600">Fat</p>
+                        </div>
+                      </div>
                     </div>
-                    <button className="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
-                      Add to Food Log
-                    </button>
+                    
+                    {/* Micronutrients */}
+                    <div>
+                      <h5 className="text-sm font-medium text-gray-700 mb-2">Key Micronutrients</h5>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <p className="font-semibold">{scanResults.total_nutrition.fiber || 0}g</p>
+                          <p className="text-gray-600">Fiber</p>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <p className="font-semibold">{scanResults.total_nutrition.sodium || 0}mg</p>
+                          <p className="text-gray-600">Sodium</p>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <p className="font-semibold">{scanResults.total_nutrition.sugar || 0}g</p>
+                          <p className="text-gray-600">Sugar</p>
+                        </div>
+                        {scanResults.total_nutrition.vitamin_c && (
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <p className="font-semibold">{scanResults.total_nutrition.vitamin_c}mg</p>
+                            <p className="text-gray-600">Vitamin C</p>
+                          </div>
+                        )}
+                        {scanResults.total_nutrition.calcium && (
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <p className="font-semibold">{scanResults.total_nutrition.calcium}mg</p>
+                            <p className="text-gray-600">Calcium</p>
+                          </div>
+                        )}
+                        {scanResults.total_nutrition.iron && (
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <p className="font-semibold">{scanResults.total_nutrition.iron}mg</p>
+                            <p className="text-gray-600">Iron</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                  
-                  {item.nutrition_data && (
-                    <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
-                      <div className="text-center">
-                        <p className="text-gray-500">Calories</p>
-                        <p className="font-semibold">{item.nutrition_data.calories || 0}</p>
+                )}
+              </div>
+
+              {/* Health Analysis */}
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <h4 className="font-semibold text-gray-800 mb-4">🏥 Health Analysis</h4>
+                
+                {/* Health Score */}
+                <div className="text-center mb-4">
+                  <div className="relative w-24 h-24 mx-auto">
+                    <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 36 36">
+                      <path
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        fill="none"
+                        stroke="#e5e7eb"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        fill="none"
+                        stroke={
+                          (scanResults.health_analysis?.health_score || scanResults.health_score || 75) >= 80 ? "#10b981" :
+                          (scanResults.health_analysis?.health_score || scanResults.health_score || 75) >= 60 ? "#f59e0b" : "#ef4444"
+                        }
+                        strokeWidth="2"
+                        strokeDasharray={`${scanResults.health_analysis?.health_score || scanResults.health_score || 75}, 100`}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-xl font-bold text-green-600">
+                        {scanResults.health_analysis?.health_score || scanResults.health_score || 75}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 mt-1">Health Score</p>
+                </div>
+
+                {/* Health Analysis Details */}
+                {scanResults.health_analysis && (
+                  <div className="space-y-3 text-sm">
+                    {scanResults.health_analysis.nutritional_balance && (
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Nutritional Balance:</span>
+                        <span className="font-medium">{scanResults.health_analysis.nutritional_balance}</span>
                       </div>
-                      <div className="text-center">
-                        <p className="text-gray-500">Protein</p>
-                        <p className="font-semibold">{item.nutrition_data.protein || 0}g</p>
+                    )}
+                    {scanResults.health_analysis.caloric_density && (
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Caloric Density:</span>
+                        <span className="font-medium">{scanResults.health_analysis.caloric_density}</span>
                       </div>
-                      <div className="text-center">
-                        <p className="text-gray-500">Carbs</p>
-                        <p className="font-semibold">{item.nutrition_data.carbohydrates || 0}g</p>
+                    )}
+                    {scanResults.health_analysis.processing_level && (
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Level:</span>
+                        <span className="font-medium">{scanResults.health_analysis.processing_level}</span>
                       </div>
-                      <div className="text-center">
-                        <p className="text-gray-500">Fat</p>
-                        <p className="font-semibold">{item.nutrition_data.fat || 0}g</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-gray-500">Fiber</p>
-                        <p className="font-semibold">{item.nutrition_data.fiber || 0}g</p>
-                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Health Insights */}
+            {scanResults.health_insights && (
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <h4 className="font-semibold text-gray-800 mb-4">💡 Health Insights & Recommendations</h4>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Positive Aspects */}
+                  {scanResults.health_insights.positive_aspects && scanResults.health_insights.positive_aspects.length > 0 && (
+                    <div>
+                      <h5 className="text-sm font-medium text-green-700 mb-2 flex items-center">
+                        ✅ What's Great
+                      </h5>
+                      <ul className="space-y-1">
+                        {scanResults.health_insights.positive_aspects.map((aspect, idx) => (
+                          <li key={idx} className="text-sm text-gray-700 flex items-start">
+                            <span className="text-green-500 mr-2">•</span>
+                            {aspect}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Areas for Improvement */}
+                  {scanResults.health_insights.areas_for_improvement && scanResults.health_insights.areas_for_improvement.length > 0 && (
+                    <div>
+                      <h5 className="text-sm font-medium text-orange-700 mb-2 flex items-center">
+                        ⚠️ Areas to Improve
+                      </h5>
+                      <ul className="space-y-1">
+                        {scanResults.health_insights.areas_for_improvement.map((area, idx) => (
+                          <li key={idx} className="text-sm text-gray-700 flex items-start">
+                            <span className="text-orange-500 mr-2">•</span>
+                            {area}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
                 </div>
-              ))}
-            </div>
 
-            {/* Nutrition Summary */}
-            {scanResults.total_nutrition && (
-              <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold text-gray-800 mb-3">Total Nutrition</h4>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
-                  <div>
-                    <p className="text-2xl font-bold text-blue-600">{scanResults.total_nutrition.calories || 0}</p>
-                    <p className="text-sm text-gray-600">Calories</p>
+                {/* Recommendations */}
+                {scanResults.health_insights.recommendations && scanResults.health_insights.recommendations.length > 0 && (
+                  <div className="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <h5 className="text-sm font-medium text-blue-700 mb-2">🎯 Personalized Recommendations</h5>
+                    <ul className="space-y-1">
+                      {scanResults.health_insights.recommendations.map((rec, idx) => (
+                        <li key={idx} className="text-sm text-blue-700 flex items-start">
+                          <span className="text-blue-500 mr-2">→</span>
+                          {rec}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold text-green-600">{scanResults.total_nutrition.protein || 0}g</p>
-                    <p className="text-sm text-gray-600">Protein</p>
+                )}
+
+                {/* Portion Assessment */}
+                {scanResults.health_insights.portion_assessment && (
+                  <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+                    <h5 className="text-sm font-medium text-gray-700 mb-1">📏 Portion Assessment</h5>
+                    <p className="text-sm text-gray-600">{scanResults.health_insights.portion_assessment}</p>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold text-yellow-600">{scanResults.total_nutrition.carbohydrates || 0}g</p>
-                    <p className="text-sm text-gray-600">Carbs</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-red-600">{scanResults.total_nutrition.fat || 0}g</p>
-                    <p className="text-sm text-gray-600">Fat</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-purple-600">{scanResults.total_nutrition.fiber || 0}g</p>
-                    <p className="text-sm text-gray-600">Fiber</p>
-                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Meal Context */}
+            {scanResults.meal_context && (
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <h4 className="font-semibold text-gray-800 mb-4">🍽️ Meal Context</h4>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                  {scanResults.meal_context.meal_type && (
+                    <div className="text-center p-3 bg-purple-50 rounded">
+                      <p className="font-semibold text-purple-700">{scanResults.meal_context.meal_type}</p>
+                      <p className="text-gray-600">Meal Type</p>
+                    </div>
+                  )}
+                  {scanResults.meal_context.cuisine_type && (
+                    <div className="text-center p-3 bg-indigo-50 rounded">
+                      <p className="font-semibold text-indigo-700">{scanResults.meal_context.cuisine_type}</p>
+                      <p className="text-gray-600">Cuisine</p>
+                    </div>
+                  )}
+                  {scanResults.meal_context.estimated_prep_time && (
+                    <div className="text-center p-3 bg-teal-50 rounded">
+                      <p className="font-semibold text-teal-700">{scanResults.meal_context.estimated_prep_time}</p>
+                      <p className="text-gray-600">Prep Time</p>
+                    </div>
+                  )}
+                  {scanResults.meal_context.complexity_level && (
+                    <div className="text-center p-3 bg-pink-50 rounded">
+                      <p className="font-semibold text-pink-700">{scanResults.meal_context.complexity_level}</p>
+                      <p className="text-gray-600">Complexity</p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
 
-            {/* Health Score */}
-            <div className="text-center">
-              <h4 className="font-semibold text-gray-800 mb-3">Health Score</h4>
-              <div className="relative w-32 h-32 mx-auto">
-                <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 36 36">
-                  <path
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                    fill="none"
-                    stroke="#e5e7eb"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                    fill="none"
-                    stroke="#10b981"
-                    strokeWidth="2"
-                    strokeDasharray={`${scanResults.health_score || 75}, 100`}
-                  />
-                </svg>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-green-600">{scanResults.health_score || 75}</span>
+            {/* Analysis Notes */}
+            {scanResults.analysis_notes && (
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <h4 className="font-semibold text-gray-800 mb-3">📝 AI Analysis Notes</h4>
+                <div className="p-4 bg-gray-50 rounded-lg">
+                  <p className="text-gray-700 text-sm leading-relaxed">{scanResults.analysis_notes}</p>
                 </div>
               </div>
-              <p className="text-sm text-gray-600 mt-2">Overall Health Rating</p>
-            </div>
+            )}
 
             {/* Analysis Message */}
             {scanResults.message && (
-              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-blue-800 text-sm">{scanResults.message}</p>
+              <div className="bg-white rounded-xl shadow-lg p-6">
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <p className="text-green-800 text-sm font-medium">✅ {scanResults.message}</p>
+                </div>
               </div>
             )}
           </div>

@@ -1,6 +1,6 @@
 import { Send, X, MessageSquare } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { generateResponse } from '../../lib/gemini';
+import { generateResponse } from '../../lib/openrouter';
 
 function Chatbot() {
   const [messages, setMessages] = useState([

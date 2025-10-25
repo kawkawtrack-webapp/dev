@@ -15,8 +15,8 @@ import {
 } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
 
-const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
-    const { loginAsDemo } = useAuth();
+const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
+    const { loginAsDemo, login } = useAuth();
     const [mode, setMode] = useState(initialMode); // 'login', 'register', 'profile-setup'
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -167,13 +167,66 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
         setIsSubmitting(true);
         
         try {
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
             if (mode === 'login') {
-                console.log('Login attempt:', { email: formData.email });
-                // Handle login logic here
-                onClose();
+                console.log('🔐 LoginModal: Starting authentication for:', formData.email);
+                
+                // Prepare login data
+                const loginData = {
+                    username: formData.email, // Backend expects username field
+                    password: formData.password
+                };
+
+                // Make authentication request
+                const response = await fetch('/auth/token', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(loginData).toString(),
+                });
+
+                console.log('📥 LoginModal: Auth response status:', response.status);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('✅ LoginModal: Authentication successful');
+                    localStorage.setItem('access_token', data.access_token);
+                    
+                    // Get user profile
+                    const profileResponse = await fetch('/auth/profile', {
+                        headers: {
+                            'Authorization': `Bearer ${data.access_token}`
+                        }
+                    });
+                    
+                    console.log('👤 LoginModal: Profile response status:', profileResponse.status);
+
+                    if (profileResponse.ok) {
+                        const userProfile = await profileResponse.json();
+                        console.log('✅ LoginModal: Profile fetched successfully');
+                        
+                        // Use onLogin prop if provided, otherwise fallback to auth context
+                        if (onLogin) {
+                            console.log('🎯 Using onLogin prop for navigation');
+                            onLogin(userProfile, data.access_token);
+                        } else {
+                            console.log('🔄 Using auth context and page reload');
+                            // Update auth context
+                            login(userProfile, data.access_token);
+                            
+                            // Close modal and refresh page
+                            onClose();
+                            window.location.reload();
+                        }
+                    } else {
+                        console.error('❌ LoginModal: Failed to fetch user profile');
+                        setErrors({ general: 'Failed to fetch user profile' });
+                    }
+                } else {
+                    const errorData = await response.json();
+                    console.error('❌ LoginModal: Authentication failed:', errorData);
+                    setErrors({ general: 'Invalid email or password' });
+                }
             } else if (mode === 'register') {
                 console.log('Register attempt:', { 
                     email: formData.email, 
@@ -187,32 +240,118 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
                 onClose();
             }
         } catch (error) {
-            console.error('Form submission error:', error);
+            console.error('❌ LoginModal: Form submission error:', error);
+            setErrors({ general: 'Network error. Please try again.' });
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    const handleGoogleSignIn = (response) => {
-        console.log('Google Sign-In Success:', response);
-        // Handle successful Google sign-in
-        onClose();
+    const handleGoogleSignIn = async (response) => {
+        try {
+            setIsSubmitting(true);
+            setErrors({});
+            
+            // Send Google credential to backend
+            const authResponse = await fetch('/auth/google-login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    credential: response.credential
+                }),
+            });
+
+            if (authResponse.ok) {
+                const data = await authResponse.json();
+                
+                // Store token
+                localStorage.setItem('access_token', data.access_token);
+                
+                // Fetch user profile
+                const profileResponse = await fetch('/auth/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${data.access_token}`,
+                    },
+                });
+
+                if (profileResponse.ok) {
+                    const userData = await profileResponse.json();
+                    login(userData);
+                    onClose();
+                } else {
+                    throw new Error('Failed to fetch user profile');
+                }
+            } else {
+                const errorData = await authResponse.json();
+                setErrors({ general: errorData.detail || 'Google authentication failed' });
+            }
+        } catch (error) {
+            console.error('Google Sign-In Error:', error);
+            setErrors({ general: 'Google authentication failed. Please try again.' });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleFacebookSignIn = () => {
         // Initialize Facebook SDK
         window.fbAsyncInit = function() {
             window.FB.init({
-                appId: 'YOUR_FACEBOOK_APP_ID',
+                appId: 'YOUR_FACEBOOK_APP_ID', // Replace with your actual Facebook App ID
                 cookie: true,
                 xfbml: true,
                 version: 'v18.0'
             });
 
-            window.FB.login(function(response) {
+            window.FB.login(async function(response) {
                 if (response.authResponse) {
-                    console.log('Facebook Login Success:', response);
-                    onClose();
+                    try {
+                        setIsSubmitting(true);
+                        setErrors({});
+                        
+                        // Send Facebook access token to backend
+                        const authResponse = await fetch('/auth/facebook-login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                access_token: response.authResponse.accessToken
+                            }),
+                        });
+
+                        if (authResponse.ok) {
+                            const data = await authResponse.json();
+                            
+                            // Store token
+                            localStorage.setItem('access_token', data.access_token);
+                            
+                            // Fetch user profile
+                            const profileResponse = await fetch('/auth/profile', {
+                                headers: {
+                                    'Authorization': `Bearer ${data.access_token}`,
+                                },
+                            });
+
+                            if (profileResponse.ok) {
+                                const userData = await profileResponse.json();
+                                login(userData);
+                                onClose();
+                            } else {
+                                throw new Error('Failed to fetch user profile');
+                            }
+                        } else {
+                            const errorData = await authResponse.json();
+                            setErrors({ general: errorData.detail || 'Facebook authentication failed' });
+                        }
+                    } catch (error) {
+                        console.error('Facebook Sign-In Error:', error);
+                        setErrors({ general: 'Facebook authentication failed. Please try again.' });
+                    } finally {
+                        setIsSubmitting(false);
+                    }
                 } else {
                     console.log('Facebook Login Cancelled');
                 }
@@ -229,12 +368,110 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
         }(document, 'script', 'facebook-jssdk'));
     };
 
+    // Demo handlers for testing (since we don't have real OAuth apps configured)
+    const handleDemoGoogleLogin = async () => {
+        try {
+            setIsSubmitting(true);
+            setErrors({});
+            
+            // Simulate Google login with demo credential
+            const authResponse = await fetch('/auth/google-login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    credential: 'demo_google_credential'
+                }),
+            });
+
+            if (authResponse.ok) {
+                const data = await authResponse.json();
+                
+                // Store token
+                localStorage.setItem('access_token', data.access_token);
+                
+                // Fetch user profile
+                const profileResponse = await fetch('/auth/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${data.access_token}`,
+                    },
+                });
+
+                if (profileResponse.ok) {
+                    const userData = await profileResponse.json();
+                    login(userData);
+                    onClose();
+                } else {
+                    throw new Error('Failed to fetch user profile');
+                }
+            } else {
+                const errorData = await authResponse.json();
+                setErrors({ general: errorData.detail || 'Google authentication failed' });
+            }
+        } catch (error) {
+            console.error('Demo Google Sign-In Error:', error);
+            setErrors({ general: 'Google authentication failed. Please try again.' });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleDemoFacebookLogin = async () => {
+        try {
+            setIsSubmitting(true);
+            setErrors({});
+            
+            // Simulate Facebook login with demo access token
+            const authResponse = await fetch('/auth/facebook-login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    access_token: 'demo_facebook_access_token'
+                }),
+            });
+
+            if (authResponse.ok) {
+                const data = await authResponse.json();
+                
+                // Store token
+                localStorage.setItem('access_token', data.access_token);
+                
+                // Fetch user profile
+                const profileResponse = await fetch('/auth/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${data.access_token}`,
+                    },
+                });
+
+                if (profileResponse.ok) {
+                    const userData = await profileResponse.json();
+                    login(userData);
+                    onClose();
+                } else {
+                    throw new Error('Failed to fetch user profile');
+                }
+            } else {
+                const errorData = await authResponse.json();
+                setErrors({ general: errorData.detail || 'Facebook authentication failed' });
+            }
+        } catch (error) {
+            console.error('Demo Facebook Sign-In Error:', error);
+            setErrors({ general: 'Facebook authentication failed. Please try again.' });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     const handleDemoLogin = () => {
         loginAsDemo();
         onClose();
     };
 
     const handleBack = () => {
+        setErrors({}); // Clear errors when navigating between modes
         if (mode === 'profile-setup') {
             setMode('register');
         } else if (mode === 'register') {
@@ -326,6 +563,13 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit} className="space-y-4">
+                        {/* General Error Display */}
+                        {errors.general && (
+                            <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+                                <p className="text-red-600 text-sm">{errors.general}</p>
+                            </div>
+                        )}
+                        
                         {/* Login & Register Fields */}
                         {(mode === 'register' || mode === 'profile-setup') && (
                             <div>
@@ -565,19 +809,29 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
                             <div className="mt-6 grid grid-cols-2 gap-3">
                                 <button
                                     type="button"
-                                    onClick={() => googleButtonRef.current?.click()}
-                                    className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
+                                    onClick={handleDemoGoogleLogin}
+                                    disabled={isSubmitting}
+                                    className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    <FaGoogle className="text-red-500 mr-2" />
-                                    Google
+                                    {isSubmitting ? (
+                                        <FaSpinner className="animate-spin text-gray-500 mr-2" />
+                                    ) : (
+                                        <FaGoogle className="text-red-500 mr-2" />
+                                    )}
+                                    Google (Demo)
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={handleFacebookSignIn}
-                                    className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
+                                    onClick={handleDemoFacebookLogin}
+                                    disabled={isSubmitting}
+                                    className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    <FaFacebook className="text-blue-600 mr-2" />
-                                    Facebook
+                                    {isSubmitting ? (
+                                        <FaSpinner className="animate-spin text-gray-500 mr-2" />
+                                    ) : (
+                                        <FaFacebook className="text-blue-600 mr-2" />
+                                    )}
+                                    Facebook (Demo)
                                 </button>
                             </div>
                             <div ref={googleButtonRef} className="hidden"></div>
@@ -590,7 +844,10 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login' }) => {
                             {mode === 'login' ? "Don't have an account?" : "Already have an account?"}
                             <button
                                 type="button"
-                                onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
+                                onClick={() => {
+                                    setErrors({});
+                                    setMode(mode === 'login' ? 'register' : 'login');
+                                }}
                                 className="text-green-500 hover:text-green-600 font-semibold ml-1"
                             >
                                 {mode === 'login' ? 'Sign up' : 'Sign in'}

@@ -32,15 +32,17 @@ import {
     FaShieldAlt,
     FaHeadset,
     FaGithub,
-    FaTiktok
+    FaTiktok,
+    FaChevronDown
 } from 'react-icons/fa';
 import { useAuth } from '../contexts/AuthContext';
 import LoginModal from '../components/modals/LoginModal';
 
 const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
-    const { loginAsDemo } = useAuth();
+    const { loginAsDemo, login } = useAuth();
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
     const [loginModalMode, setLoginModalMode] = useState('login');
+    const [featuresOpen, setFeaturesOpen] = useState(false);
 
     const handleOpenLogin = () => {
         setLoginModalMode('login');
@@ -50,6 +52,17 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
     const handleOpenRegister = () => {
         setLoginModalMode('register');
         setIsLoginModalOpen(true);
+    };
+
+    // Handle login success from modal
+    const handleLoginSuccess = (userData, accessToken) => {
+        console.log('🎯 LandingPage handleLoginSuccess called');
+        login(userData, accessToken);
+        setIsLoginModalOpen(false);
+        // Navigate to dashboard
+        if (onNavigate) {
+            onNavigate('Dashboard');
+        }
     };
 
     const features = [
@@ -146,82 +159,74 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
-            {/* Header Ribbon */}
-            <div className="fixed top-0 w-full bg-gradient-to-r from-green-600 to-blue-600 text-white py-2 px-4 z-50">
-                <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-sm">
-                    <div className="flex items-center space-x-4 mb-2 sm:mb-0">
-                        <span className="flex items-center">
-                            <FaEnvelope className="mr-2" />
-                            support@kawkawtrack.com
-                        </span>
-                        <span className="hidden sm:flex items-center">
-                            <FaPhone className="mr-2" />
-                            +1-800-KAWKAWT
-                        </span>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                        <a href="https://twitter.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaTwitter />
-                        </a>
-                        <a href="https://facebook.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaFacebook />
-                        </a>
-                        <a href="https://instagram.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaInstagram />
-                        </a>
-                        <a href="https://linkedin.com/company/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaLinkedin />
-                        </a>
-                        <a href="https://youtube.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaYoutube />
-                        </a>
-                        <a href="https://tiktok.com/@kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaTiktok />
-                        </a>
-                        <a href="https://github.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
-                            <FaGithub />
-                        </a>
+            <div className="sticky top-0 z-50">
+                {/* Header Ribbon */}
+                <div className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-2 px-4">
+                    <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-sm">
+                        <div className="flex items-center space-x-4 mb-2 sm:mb-0">
+                            <span className="flex items-center">
+                                <FaEnvelope className="mr-2" />
+                                support@kawkawtrack.com
+                            </span>
+                            <span className="hidden sm:flex items-center">
+                                <FaPhone className="mr-2" />
+                                +1-800-KAWKAWT
+                            </span>
+                        </div>
+                        <div className="flex items-center space-x-4">
+                            <a href="https://twitter.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaTwitter />
+                            </a>
+                            <a href="https://facebook.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaFacebook />
+                            </a>
+                            <a href="https://instagram.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaInstagram />
+                            </a>
+                            <a href="https://linkedin.com/company/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaLinkedin />
+                            </a>
+                            <a href="https://youtube.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaYoutube />
+                            </a>
+                            <a href="https://tiktok.com/@kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaTiktok />
+                            </a>
+                            <a href="https://github.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+                                <FaGithub />
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Navigation */}
-            <nav className="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-40" style={{ top: '40px' }}>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-center h-16">
-                        <div className="flex items-center space-x-2 cursor-pointer" onClick={() => onNavigate('Dashboard')}>
-                            <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold">K</span>
+                {/* Navigation */}
+                <nav className="bg-white/90 backdrop-blur-md shadow-sm">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between items-center h-16">
+                            <div className="flex items-center space-x-2 cursor-pointer" onClick={() => onNavigate('Dashboard')}>
+                                <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg flex items-center justify-center">
+                                    <span className="text-white font-bold">K</span>
+                                </div>
+                                <span className="text-xl font-bold text-gray-800">KawKawTrack</span>
                             </div>
-                            <span className="text-xl font-bold text-gray-800">KawKawTrack</span>
-                        </div>
-                        <div className="hidden md:flex items-center space-x-8">
-                            <a href="#features" className="text-gray-600 hover:text-gray-900 transition">Features</a>
-                            <a href="#testimonials" className="text-gray-600 hover:text-gray-900 transition">Testimonials</a>
-                            <a href="#pricing" className="text-gray-600 hover:text-gray-900 transition">Pricing</a>
-                            <button
-                                onClick={onLoginClick}
-                                className="text-gray-600 hover:text-gray-900 transition"
-                            >
-                                Login
-                            </button>
-                            <button
-                                onClick={onSignupClick}
-                                className="bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-2 rounded-full hover:shadow-lg transition"
-                            >
-                                Get Started
-                            </button>
-                        </div>
-                        <div className="md:hidden">
-                            <button className="text-gray-600 hover:text-gray-900">
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                                </svg>
-                            </button>
+                            <div className="hidden md:flex items-center space-x-8">
+                                <a href="#features" className="text-gray-600 hover:text-gray-900 transition">Features</a>
+                                <a href="#testimonials" className="text-gray-600 hover:text-gray-900 transition">Testimonials</a>
+                                <a href="#pricing" className="text-gray-600 hover:text-gray-900 transition">Pricing</a>
+                                <a href="#contact" className="text-gray-600 hover:text-gray-900 transition">Contact</a>
+                            </div>
+                            <div className="flex items-center space-x-4">
+                                <button
+                                    onClick={handleOpenLogin}
+                                    className="text-gray-600 hover:text-gray-900 transition"
+                                >
+                                    Login
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </nav>
+                </nav>
+            </div>
 
             {/* Hero Section */}
             <section className="pt-40 pb-16 px-4 sm:px-6 lg:px-8">
@@ -246,12 +251,6 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                                 >
                                     <span>Start Free Trial</span>
                                     <FaArrowRight />
-                                </button>
-                                <button
-                                    onClick={handleOpenLogin}
-                                    className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full text-lg font-semibold hover:border-gray-400 transition"
-                                >
-                                    Sign In
                                 </button>
                             </div>
                             <button
@@ -372,10 +371,10 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group bg-white rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-gray-200 hover:-translate-y-2"
+                                className="group bg-white rounded-2xl p-8 transition-all duration-300 border border-gray-100 flex flex-col items-center text-center"
                             >
-                                <div className="mb-6 flex items-center justify-center w-16 h-16 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl group-hover:scale-110 transition-transform duration-300">
-                                    {feature.icon}
+                                <div className="mb-6 flex items-center justify-center w-16 h-16 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-green-500 group-hover:to-blue-500">
+                                    {React.cloneElement(feature.icon, { className: `${feature.icon.props.className} transition-colors duration-300 group-hover:text-white` })}
                                 </div>
                                 <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
                                 <p className="text-gray-600 mb-6">{feature.description}</p>
@@ -391,7 +390,7 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                                 </div>
                                 
                                 {/* Hover Effect Overlay */}
-                                <div className={`absolute inset-0 bg-gradient-to-br from-${feature.color}-500/5 to-${feature.color}-600/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
+                                <div className={`absolute inset-0 bg-gradient-to-br from-${feature.color}-500/5 to-${feature.color}-600/5 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none`}></div>
                             </motion.div>
                         ))}
                     </div>
@@ -705,6 +704,7 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                 onClose={() => setIsLoginModalOpen(false)}
                 mode={loginModalMode}
                 onModeChange={setLoginModalMode}
+                onLogin={handleLoginSuccess}
             />
 
             {/* Emphasized Footer */}

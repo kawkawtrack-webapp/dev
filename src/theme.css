@@ -4,20 +4,20 @@
 
 :root {
   /* Color Tokens - Light Theme */
-  --primary: #4EBBDE;
-  --primary-hover: #3DA8CC;
-  --primary-light: #E6F7FB;
-  --on-primary: #FFFFFF;
+  --primary: #27be5f;
+  --primary-hover: #1e944a;
+  --primary-light: #f0f5f2;
+  --on-primary: #ffffff;
   
-  --secondary: #EB9447;
-  --secondary-hover: #D8843A;
-  --secondary-light: #FDF4EC;
-  --on-secondary: #FFFFFF;
+  --secondary: #27beab;
+  --secondary-hover: #1e9485;
+  --secondary-light: #f0f5f4;
+  --on-secondary: #ffffff;
   
-  --accent: #EB114D;
-  --accent-hover: #D30F44;
-  --accent-light: #FDEEF2;
-  --on-accent: #FFFFFF;
+  --accent: #3bbe27;
+  --accent-hover: #2e941e;
+  --accent-light: #f0f5f0;
+  --on-accent: #ffffff;
   
   --danger: #EB114D;
   --danger-hover: #D30F44;
@@ -135,20 +135,20 @@
 /* Dark Theme */
 [data-theme="dark"] {
   /* Color Tokens - Dark Theme */
-  --primary: #4EBBDE;
-  --primary-hover: #5CC5E3;
-  --primary-light: #1E3A47;
-  --on-primary: #FFFFFF;
+  --primary: #27be5f;
+  --primary-hover: #41d878;
+  --primary-light: #0d3f20;
+  --on-primary: #ffffff;
   
-  --secondary: #EB9447;
-  --secondary-hover: #F0A055;
-  --secondary-light: #3D2A1A;
-  --on-secondary: #FFFFFF;
+  --secondary: #27beab;
+  --secondary-hover: #41d8c4;
+  --secondary-light: #0d3f39;
+  --on-secondary: #ffffff;
   
-  --accent: #EB114D;
-  --accent-hover: #F01E5A;
-  --accent-light: #3D1220;
-  --on-accent: #FFFFFF;
+  --accent: #3bbe27;
+  --accent-hover: #54d841;
+  --accent-light: #143f0d;
+  --on-accent: #ffffff;
   
   --danger: #EB114D;
   --danger-hover: #F01E5A;

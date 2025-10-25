@@ -374,6 +374,12 @@ class MealResponse(BaseModel):
     notes: Optional[str] = None
     image: Optional[MealImageResponse] = None
     food_items: List[FoodItemResponse] = []
+    # Enhanced analysis fields
+    health_analysis: Optional[dict] = None
+    health_insights: Optional[dict] = None
+    meal_context: Optional[dict] = None
+    total_nutrition: Optional[dict] = None
+    analysis_notes: Optional[str] = None
 
     class Config:
         from_attributes = True
@@ -387,6 +393,13 @@ class MealScanResponse(BaseModel):
     message: str
     meal: Optional[MealResponse] = None
     error: Optional[str] = None
+    # Enhanced analysis data
+    health_analysis: Optional[dict] = None
+    health_insights: Optional[dict] = None
+    meal_context: Optional[dict] = None
+    enhanced_food_items: Optional[List[dict]] = []
+    total_nutrition: Optional[dict] = None
+    analysis_notes: Optional[str] = None
 
 # User Profile Pydantic Schemas
 class UserProfileCreate(BaseModel):

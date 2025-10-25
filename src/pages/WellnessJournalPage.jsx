@@ -54,6 +54,11 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import StatCard from '../components/cards/StatCard';
 
 const WellnessJournalPage = () => {
+  // Generate unique ID for journal entries
+    const generateId = () => {
+        return Math.random().toString(36).substr(2, 9) + Math.random().toString(36).substr(2, 9);
+    };
+
   const [activePage, setActivePage] = useState('mindfulness');
   const [activeTab, setActiveTab] = useState('meditate');
   const [activeInsightTab, setActiveInsightTab] = useState('overview');
@@ -1410,7 +1415,7 @@ const WellnessJournalPage = () => {
   const saveJournalEntry = () => {
     if (currentEntry.title.trim() && currentEntry.content.trim()) {
       const newEntry = {
-        id: Date.now(),
+        id: generateId(),
         ...currentEntry,
         date: new Date().toISOString().split('T')[0],
         time: new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' }),

@@ -86,12 +86,14 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData, accessToken) => {
+    console.log('🔑 AuthContext login called with:', { userData, accessToken: accessToken ? 'Present' : 'Missing' });
     setUser(userData);
     setToken(accessToken);
     setIsAuthenticated(true);
     setIsDemoMode(false);
     localStorage.setItem('access_token', accessToken);
     localStorage.removeItem('demo_mode');
+    console.log('✅ AuthContext state updated - isAuthenticated: true');
   };
 
   const loginAsDemo = async () => {

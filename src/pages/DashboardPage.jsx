@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import CollapsibleCard from '../components/CollapsibleCard';
-import { Icons } from '../assets';
 import { useAuth } from '../contexts/AuthContext';
 import { demoUser } from '../data/demo-user-data';
+import { Brain, Heart, Activity, TrendingUp, AlertCircle, CheckCircle, User, Calendar, Weight, Zap, Moon, Sun, Coffee, Apple, Droplet, Flame, Target, Award, ChevronRight, Info, BarChart3, PieChart, TrendingDown, Clock, Eye, Smartphone, Scale } from 'lucide-react';
 
 // Import extracted card components
 import WelcomeCard from '../components/cards/WelcomeCard';
@@ -11,11 +10,9 @@ import NutritionOverviewCard from '../components/cards/NutritionOverviewCard';
 import HydrationCard from '../components/cards/HydrationCard';
 import VoiceActivatedLoggingCard from '../components/cards/VoiceActivatedLoggingCard';
 import FunActivitiesCard from '../components/cards/FunActivitiesCard';
-import RightPanel from '../components/RightPanel';
 
 const DashboardPage = () => {
     const { user, isDemoMode } = useAuth();
-    const [isPanelOpen, setIsPanelOpen] = useState(false);
     
     // Use demo user data if in demo mode, otherwise use authenticated user
     const currentUser = isDemoMode ? demoUser : user;
@@ -38,53 +35,50 @@ const DashboardPage = () => {
     const todaysGreeting = moodBoostingGreetings[Math.floor(Math.random() * moodBoostingGreetings.length)];
 
     return (
-    <div className="space-y-6 p-6">
-        {/* Dashboard Section with Professional Styling */}
-        <section className="dashboard-container">
-            {/* Welcome Card - Professional Header */}
-            <CollapsibleCard title={`Welcome Back, ${currentUser?.name || 'User'}!`} icon={null} defaultOpen={true}>
-                <div className="mb-4">
-                    <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
-                        {todaysGreeting}
-                    </p>
+        <div className="min-h-screen bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                {/* Header */}
+                <div className="mb-8">
+                    <h1 className="text-3xl font-bold text-gray-700 mb-2">Dashboard</h1>
+                    <p className="text-gray-600">Your personalized wellness overview</p>
                 </div>
-                <WelcomeCard onTogglePanel={() => setIsPanelOpen(!isPanelOpen)} />
-            </CollapsibleCard>
-        </section>
 
-        {/* Analytics Dashboard - Full Width Professional Card */}
-        <section className="analytics-section">
-            <CollapsibleCard title="Analytics Dashboard" icon={<Icons.Insight className="mr-2"/>} defaultOpen={true}>
-                <AnalyticsDashboardCard />
-            </CollapsibleCard>
-        </section>
+                <div className="space-y-6">
+                    <WelcomeCard />
 
-        {/* Nutrition & Hydration Section - Side by Side Professional Cards */}
-        <section className="nutrition-hydration-section">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <CollapsibleCard title="Today's Nutrition Overview" icon={<Icons.MealTracking className="mr-2"/>} defaultOpen={true}>
-                    <NutritionOverviewCard />
-                </CollapsibleCard>
-                <CollapsibleCard title="Hydration" icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>} defaultOpen={true}>
-                    <HydrationCard />
-                </CollapsibleCard>
+                    {/* Analytics Dashboard */}
+                    <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                        <h3 className="text-lg font-bold text-gray-700 mb-4">Analytics Dashboard</h3>
+                        <AnalyticsDashboardCard />
+                    </div>
+
+                    {/* Nutrition & Hydration Section */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                            <h3 className="text-lg font-bold text-gray-700 mb-4">Today's Nutrition Overview</h3>
+                            <NutritionOverviewCard />
+                        </div>
+                        <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                            <h3 className="text-lg font-bold text-gray-700 mb-4">Hydration</h3>
+                            <HydrationCard />
+                        </div>
+                    </div>
+
+                    {/* Voice-Activated Logging */}
+                    <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                        <h3 className="text-lg font-bold text-gray-700 mb-4">Voice-Activated Logging</h3>
+                        <VoiceActivatedLoggingCard />
+                    </div>
+
+                    {/* Fun Activities */}
+                    <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                        <h3 className="text-lg font-bold text-gray-700 mb-4">Fun Ways to Burn Calories</h3>
+                        <FunActivitiesCard />
+                    </div>
+                </div>
             </div>
-        </section>
-
-        {/* Voice-Activated Logging - Professional Full Width Card */}
-        <section className="voice-logging-section">
-            <CollapsibleCard title="Voice-Activated Logging" icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-14 0m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>} defaultOpen={false}>
-                <VoiceActivatedLoggingCard />
-            </CollapsibleCard>
-        </section>
-
-        {/* Fun Activities - Professional Full Width Card */}
-        <section className="activities-section">
-            <CollapsibleCard title="Fun Ways to Burn Calories" icon={<Icons.Running className="mr-2"/>} defaultOpen={false}>
-                <FunActivitiesCard />
-            </CollapsibleCard>
-        </section>
-    </div>
-)}
+        </div>
+    );
+}
 
 export default DashboardPage;

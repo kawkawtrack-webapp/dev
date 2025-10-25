@@ -1,0 +1,42 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#f8f9fa"/>
+  
+  <!-- Plate -->
+  <ellipse cx="200" cy="200" rx="150" ry="120" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+  
+  <!-- Grilled Chicken Breast -->
+  <ellipse cx="150" cy="160" rx="60" ry="35" fill="#d4a574" stroke="#c19660" stroke-width="2"/>
+  <path d="M 120 140 Q 150 130 180 140 Q 170 150 150 155 Q 130 150 120 140" fill="#e6b885"/>
+  
+  <!-- Steamed Broccoli -->
+  <circle cx="250" cy="170" r="25" fill="#4a7c59"/>
+  <circle cx="270" cy="180" r="20" fill="#5d8f6b"/>
+  <circle cx="240" cy="190" r="18" fill="#4a7c59"/>
+  <circle cx="260" cy="200" r="15" fill="#5d8f6b"/>
+  
+  <!-- Brown Rice -->
+  <ellipse cx="180" cy="220" rx="40" ry="25" fill="#d4b896"/>
+  <rect x="150" y="210" width="60" height="20" fill="#d4b896" rx="10"/>
+  
+  <!-- Sweet Potato -->
+  <ellipse cx="120" cy="210" rx="30" ry="20" fill="#ff8c42"/>
+  <path d="M 100 200 Q 120 195 140 200 Q 130 210 120 215 Q 110 210 100 200" fill="#ffab6b"/>
+  
+  <!-- Avocado Slices -->
+  <ellipse cx="280" cy="140" rx="25" ry="15" fill="#8fbc8f"/>
+  <ellipse cx="285" cy="145" rx="20" ry="12" fill="#98fb98"/>
+  <ellipse cx="275" cy="135" rx="15" ry="8" fill="#90ee90"/>
+  
+  <!-- Garnish - Cherry Tomatoes -->
+  <circle cx="320" cy="180" r="8" fill="#ff6b6b"/>
+  <circle cx="310" cy="195" r="6" fill="#ff5252"/>
+  
+  <!-- Text Label -->
+  <text x="200" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">
+    Healthy Balanced Meal
+  </text>
+  <text x="200" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#666">
+    Grilled Chicken, Broccoli, Brown Rice, Sweet Potato, Avocado
+  </text>
+</svg>

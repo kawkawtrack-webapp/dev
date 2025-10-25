@@ -16,6 +16,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { analyzeEmotion, analyzeEmotionFromVideo, EMOTIONS, getEmotionRecommendations } from '../../services/emotionDetection';
+import { analyzeMoodWithAgentix } from '../../services/agentixService';
 
 const MoodScanner = () => {
   const [currentMode, setCurrentMode] = useState('select'); // 'select', 'camera', 'upload', 'results'
@@ -58,7 +59,15 @@ const MoodScanner = () => {
       setCurrentMode('camera');
     } catch (error) {
       console.error('Error accessing camera:', error);
-      setError('Unable to access camera. Please check permissions.');
+      let errorMessage = 'Unable to access camera. Please check permissions and ensure another app is not using it.';
+      if (error.name === 'NotAllowedError') {
+        errorMessage = 'Camera access was denied. Please grant permission in your browser settings and try again.';
+      } else if (error.name === 'NotFoundError') {
+        errorMessage = 'No camera was found on your device. Please connect a camera and try again.';
+      } else if (error.name === 'NotReadableError') {
+        errorMessage = 'The camera is currently in use by another application or a hardware error occurred.';
+      }
+      setError(errorMessage);
     }
   };
 
@@ -95,7 +104,7 @@ const MoodScanner = () => {
     setError(null);
     
     try {
-      const result = await analyzeEmotion(imageData);
+      const result = await analyzeMoodWithAgentix(imageData);
       
       if (result.success) {
         setAnalysisResult(result);
