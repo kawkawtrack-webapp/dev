@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🍽️ KawKaw Track - Smart Nutrition & Wellness Tracker
 
 A comprehensive full-stack web application for tracking nutrition, wellness, and lifestyle activities with AI-powered insights and meal recognition capabilities.
@@ -504,4 +505,4 @@ gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker
 
 **Made with ❤️ by the KawKaw Track Team**
 
-For more information, visit our [GitLab repository](https://gitlab.gamuda.app/shaidan/kawkawtrack).
+For more information, visit our [GitLab repository](https://gitlab.gamuda.app/shaidan/kawkawtrack-web).
