@@ -1,12 +1,12 @@
-import { Send, X, MessageSquare } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { generateResponse } from '../../lib/openrouter';
+import { Send, X, MessageSquare } from "lucide-react";
+import { useState, useEffect } from "react";
+import { generateResponse } from "../../lib/gemini";
 
 function Chatbot() {
   const [messages, setMessages] = useState([
-    { from: 'bot', text: 'Hello! How can I help you today?' },
+    { from: "bot", text: "Hello! How can I help you today?" },
   ]);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isMinimized, setIsMinimized] = useState(true);
   const [isHovering, setIsHovering] = useState(false);
@@ -22,15 +22,15 @@ function Chatbot() {
   }, [isMinimized, isHovering]);
 
   const handleSend = async () => {
-    if (inputValue.trim() === '') return;
+    if (inputValue.trim() === "") return;
 
-    const userMessage = { from: 'user', text: inputValue };
+    const userMessage = { from: "user", text: inputValue };
     setMessages((prev) => [...prev, userMessage]);
-    setInputValue('');
+    setInputValue("");
     setIsLoading(true);
 
     const botResponse = await generateResponse(inputValue);
-    const botMessage = { from: 'bot', text: botResponse };
+    const botMessage = { from: "bot", text: botResponse };
     setMessages((prev) => [...prev, botMessage]);
     setIsLoading(false);
   };
@@ -47,14 +47,14 @@ function Chatbot() {
   }
 
   return (
-    <div 
-      className="fixed bottom-4 right-4 w-80 h-96 bg-white rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-in-out transform origin-bottom-right" 
+    <div
+      className="fixed bottom-4 right-4 w-80 h-96 bg-white rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-in-out transform origin-bottom-right"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className="flex items-center justify-between p-4 bg-indigo-600 text-white rounded-t-lg">
         <h3 className="font-semibold">KawKaw-Bot</h3>
-        <button 
+        <button
           onClick={() => setIsMinimized(true)}
           className="hover:bg-indigo-700 p-1 rounded-full"
         >
@@ -65,10 +65,10 @@ function Chatbot() {
         {messages.map((msg, index) => (
           <div
             key={index}
-            className={`flex ${msg.from === 'user' ? 'justify-end' : 'justify-start'} mb-4`}
+            className={`flex ${msg.from === "user" ? "justify-end" : "justify-start"} mb-4`}
           >
             <div
-              className={`${msg.from === 'user' ? 'bg-indigo-500 text-white' : 'bg-slate-200 text-slate-800'} p-3 rounded-lg max-w-xs`}
+              className={`${msg.from === "user" ? "bg-indigo-500 text-white" : "bg-slate-200 text-slate-800"} p-3 rounded-lg max-w-xs`}
             >
               {msg.text}
             </div>
@@ -89,7 +89,7 @@ function Chatbot() {
             placeholder="Ask me anything..."
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+            onKeyPress={(e) => e.key === "Enter" && handleSend()}
             className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
           <button

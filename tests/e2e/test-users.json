@@ -1,0 +1,16 @@
+[
+  {
+    "email": "james.kumar@example.com",
+    "password": "securepassword123",
+    "username": "james_kumar",
+    "first_name": "James",
+    "last_name": "Kumar"
+  },
+  {
+    "email": "jane.d@example.com",
+    "password": "password456",
+    "username": "jane_doe",
+    "first_name": "Jane",
+    "last_name": "Doe"
+  }
+]

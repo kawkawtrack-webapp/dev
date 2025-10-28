@@ -179,7 +179,20 @@ const AppContent = () => {
             case 'Insight': return <InsightsPage />;
             case 'WellnessJournal': return <WellnessJournalPage />;
             case 'MealTracking': return <MealTrackingPage onNavClick={setActivePage} />;
-            case 'MealScanner': return <MealScannerPage onNavClick={setActivePage} />;
+            case 'MealScanner': 
+                // Allow MealScanner access for authenticated users or demo mode
+                const isMealScannerDemoMode = localStorage.getItem('demo_mode') === 'true';
+                if (!isAuthenticated && !isMealScannerDemoMode) {
+                    setCurrentAuthPage('login');
+                    return (
+                        <LandingPage 
+                            onNavigate={handlePageNavigation}
+                            onLoginClick={() => setCurrentAuthPage('login')}
+                            onSignupClick={() => setCurrentAuthPage('signup')}
+                        />
+                    );
+                }
+                return <MealScannerPage onNavClick={setActivePage} />;
             case 'RecipeSuggestions': return <RecipeSuggestionsPage onNavClick={setActivePage} />;
             case 'MealPlanning': return <MealPlanningPage onNavClick={setActivePage} />;
             case 'GeneratedPlans': return <GeneratedPlansPage onNavClick={setActivePage} />;
@@ -229,6 +242,7 @@ const AppContent = () => {
             default:
                 return (
                     <LandingPage 
+                        onNavigate={handlePageNavigation}
                         onLoginClick={() => setCurrentAuthPage('login')}
                         onSignupClick={() => setCurrentAuthPage('signup')}
                     />

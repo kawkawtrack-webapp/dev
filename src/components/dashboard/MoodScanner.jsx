@@ -314,7 +314,7 @@ const MoodScanner = () => {
             <p className="text-text-secondary mb-4">{analysis.primaryEmotion.description}</p>
             <div className="flex items-center justify-center gap-2 text-sm text-text-tertiary">
               <TrendingUp className="w-4 h-4" />
-              {Math.round(analysis.confidence * 100)}% confidence
+              {typeof analysis.confidence === 'number' ? `${Math.round(analysis.confidence * 100)}%` : '0%'} confidence
             </div>
           </div>
         </div>

@@ -71,7 +71,7 @@ A comprehensive full-stack web application for tracking nutrition, wellness, and
 
 ### AI & External Services
 - **Google Generative AI (Gemini)** - AI-powered meal recognition and analysis
-- **FatSecret API** - Nutritional database (optional)
+
 - **Emotion Detection Service** - Custom emotion analysis
 
 ### Database
@@ -101,7 +101,7 @@ A comprehensive full-stack web application for tracking nutrition, wellness, and
 
 ### API Keys Required
 - **Google Gemini API Key** - For AI meal recognition
-- **FatSecret API Credentials** (optional) - For extended nutritional database
+
 
 ### Development Tools (Recommended)
 - **Visual Studio Code** with extensions:
@@ -180,8 +180,7 @@ DATABASE_URL=sqlite:///./kkt_test.db
 
 # API Keys
 GEMINI_API_KEY=your_gemini_api_key_here
-FATSECRET_CLIENT_ID=your_client_id_here
-FATSECRET_CLIENT_SECRET=your_client_secret_here
+
 
 # Application Settings
 DEBUG=True
@@ -198,10 +197,6 @@ ACCESS_TOKEN_EXPIRE_MINUTES=30
 2. Create a new API key
 3. Copy the key to your environment variables
 
-#### FatSecret API (Optional)
-1. Register at [FatSecret Platform](https://platform.fatsecret.com/api/)
-2. Create an application
-3. Get your Client ID and Client Secret
 
 ## 🏃‍♂️ Running the Application
 
@@ -471,7 +466,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 #### API Key Issues
 - **Gemini API errors**: Verify API key is valid and has sufficient quota
-- **FatSecret API errors**: Check client ID and secret configuration
+
 
 ### Getting Help
 - Check the [Issues](https://gitlab.gamuda.app/shaidan/kawkawtrack/-/issues) page

@@ -53,16 +53,12 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
     try {
       console.log('Starting camera...');
       setError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { 
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-          facingMode: 'user'
-        } 
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+        },
       });
-      
-      console.log('Camera stream obtained:', stream);
-      setCameraStream(stream);
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         videoRef.current.play();
@@ -401,7 +397,7 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
               </div>
               <div className="text-center">
                 <p className="text-sm text-text-secondary mb-1">Confidence</p>
-                <p className="text-2xl font-bold text-success">{Math.round(analysisResult.confidence * 100)}%</p>
+                <p className="text-2xl font-bold text-success">{typeof analysisResult.confidence === 'number' ? `${Math.round(analysisResult.confidence * 100)}%` : '0%'}</p>
               </div>
             </div>
 

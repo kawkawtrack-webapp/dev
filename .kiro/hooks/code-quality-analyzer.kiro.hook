@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Code Quality Analyzer",
+  "description": "Monitors source code files for changes and provides suggestions for improvements including code smells, design patterns, best practices, readability, maintainability, and performance optimizations",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "backend/**/*.py",
+      "src/**/*.js",
+      "src/**/*.jsx",
+      "*.js",
+      "*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the modified code files for potential improvements. Review the changes and provide specific suggestions covering:\n\n1. **Code Smells**: Identify any anti-patterns, duplicated code, long methods/functions, or complex conditionals\n2. **Design Patterns**: Suggest applicable design patterns that could improve the code structure\n3. **Best Practices**: Check adherence to language-specific best practices (Python PEP 8, JavaScript/React conventions)\n4. **Readability**: Evaluate variable naming, function clarity, comments, and overall code organization\n5. **Maintainability**: Assess modularity, coupling, cohesion, and ease of future modifications\n6. **Performance**: Identify potential performance bottlenecks and optimization opportunities\n\nFor each suggestion:\n- Explain the issue clearly\n- Provide the specific improvement recommendation\n- Show code examples where helpful\n- Ensure suggestions maintain existing functionality\n\nFocus on actionable, practical improvements that will have meaningful impact on code quality."
+  }
+}

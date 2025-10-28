@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Icons } from '../assets';
-import { generateResponse } from '../lib/openrouter';
+import { chat as generateResponse } from "../services/geminiService";
 
 const AIBuddyPage = () => {
   // Simple timestamp function to avoid potential Date object issues
