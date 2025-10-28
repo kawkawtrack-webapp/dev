@@ -1,0 +1,423 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - generic [ref=e8]:
+            - img [ref=e9]
+            - text: support@kawkawtrack.com
+          - generic [ref=e11]:
+            - img [ref=e12]
+            - text: +1-800-KAWKAWT
+        - generic [ref=e14]:
+          - link [ref=e15] [cursor=pointer]:
+            - /url: https://twitter.com/kawkawtrack
+            - img [ref=e16]
+          - link [ref=e18] [cursor=pointer]:
+            - /url: https://facebook.com/kawkawtrack
+            - img [ref=e19]
+          - link [ref=e21] [cursor=pointer]:
+            - /url: https://instagram.com/kawkawtrack
+            - img [ref=e22]
+          - link [ref=e24] [cursor=pointer]:
+            - /url: https://linkedin.com/company/kawkawtrack
+            - img [ref=e25]
+          - link [ref=e27] [cursor=pointer]:
+            - /url: https://youtube.com/kawkawtrack
+            - img [ref=e28]
+          - link [ref=e30] [cursor=pointer]:
+            - /url: https://tiktok.com/@kawkawtrack
+            - img [ref=e31]
+          - link [ref=e33] [cursor=pointer]:
+            - /url: https://github.com/kawkawtrack
+            - img [ref=e34]
+      - navigation [ref=e36]:
+        - generic [ref=e38]:
+          - generic [ref=e39] [cursor=pointer]:
+            - generic [ref=e41]: K
+            - generic [ref=e42]: KawKawTrack
+          - generic [ref=e43]:
+            - link "Features" [ref=e44] [cursor=pointer]:
+              - /url: "#features"
+            - link "Testimonials" [ref=e45] [cursor=pointer]:
+              - /url: "#testimonials"
+            - link "Pricing" [ref=e46] [cursor=pointer]:
+              - /url: "#pricing"
+            - link "Contact" [ref=e47] [cursor=pointer]:
+              - /url: "#contact"
+          - button "Login" [ref=e49] [cursor=pointer]
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - heading "Transform Your Health Journey" [level=1] [ref=e54]
+        - paragraph [ref=e55]: Experience the future of wellness tracking with AI-powered insights, personalized meal plans, and comprehensive health monitoring.
+        - button "Start Free Trial" [ref=e57] [cursor=pointer]:
+          - generic [ref=e58]: Start Free Trial
+          - img [ref=e59]
+        - button "Start Demo Explore without signing up" [ref=e61] [cursor=pointer]:
+          - img [ref=e63]
+          - generic [ref=e65]:
+            - paragraph [ref=e66]: Start Demo
+            - paragraph [ref=e67]: Explore without signing up
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - paragraph [ref=e70]: 50K+
+            - paragraph [ref=e71]: Active Users
+          - generic [ref=e72]:
+            - paragraph [ref=e73]: 4.9★
+            - paragraph [ref=e74]: App Rating
+          - generic [ref=e75]:
+            - paragraph [ref=e76]: 1M+
+            - paragraph [ref=e77]: Meals Tracked
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - generic [ref=e82]:
+            - img [ref=e84]
+            - generic [ref=e86]:
+              - paragraph [ref=e87]: Breakfast
+              - paragraph [ref=e88]: Oatmeal with fruits
+            - generic [ref=e89]: 320 cal
+          - generic [ref=e90]:
+            - img [ref=e92]
+            - generic [ref=e94]:
+              - paragraph [ref=e95]: Lunch
+              - paragraph [ref=e96]: Grilled chicken salad
+            - generic [ref=e97]: 450 cal
+          - generic [ref=e98]:
+            - img [ref=e100]
+            - generic [ref=e102]:
+              - paragraph [ref=e103]: Snack
+              - paragraph [ref=e104]: Protein shake
+            - generic [ref=e105]: 180 cal
+        - generic [ref=e107]:
+          - generic [ref=e108]: Today's Total
+          - generic [ref=e109]: 950 cal
+    - generic [ref=e115]:
+      - generic [ref=e116]:
+        - heading "Everything You Need for Better Health" [level=2] [ref=e117]
+        - paragraph [ref=e118]: Our comprehensive platform combines cutting-edge AI with proven wellness strategies to help you achieve your health goals.
+      - generic [ref=e119]:
+        - generic [ref=e120]:
+          - img [ref=e122]
+          - heading "Smart Meal Tracking" [level=3] [ref=e124]
+          - paragraph [ref=e125]: AI-powered meal recognition and nutrition tracking with instant insights
+          - generic [ref=e126]:
+            - generic [ref=e129]: Photo-based meal logging
+            - generic [ref=e132]: Automatic calorie calculation
+            - generic [ref=e135]: Macro nutrient breakdown
+            - generic [ref=e138]: Meal suggestions
+        - generic [ref=e139]:
+          - img [ref=e141]
+          - heading "AI Wellness Coach" [level=3] [ref=e143]
+          - paragraph [ref=e144]: Personalized health recommendations powered by advanced AI technology
+          - generic [ref=e145]:
+            - generic [ref=e148]: Custom meal plans
+            - generic [ref=e151]: Health goal tracking
+            - generic [ref=e154]: Progress analytics
+            - generic [ref=e157]: Smart recommendations
+        - generic [ref=e158]:
+          - img [ref=e160]
+          - heading "Health Monitoring" [level=3] [ref=e162]
+          - paragraph [ref=e163]: Comprehensive health tracking with real-time insights and alerts
+          - generic [ref=e164]:
+            - generic [ref=e167]: Mood tracking
+            - generic [ref=e170]: Sleep patterns
+            - generic [ref=e173]: Energy levels
+            - generic [ref=e176]: Health trends
+        - generic [ref=e177]:
+          - img [ref=e179]
+          - heading "Community Support" [level=3] [ref=e181]
+          - paragraph [ref=e182]: Connect with like-minded individuals on your wellness journey
+          - generic [ref=e183]:
+            - generic [ref=e186]: Discussion forums
+            - generic [ref=e189]: Recipe sharing
+            - generic [ref=e192]: Challenge groups
+            - generic [ref=e195]: Expert advice
+        - generic [ref=e196]:
+          - img [ref=e198]
+          - heading "Fitness Integration" [level=3] [ref=e200]
+          - paragraph [ref=e201]: Seamlessly integrate your fitness routine with nutrition planning
+          - generic [ref=e202]:
+            - generic [ref=e205]: Workout tracking
+            - generic [ref=e208]: Calorie burn calculation
+            - generic [ref=e211]: Exercise recommendations
+            - generic [ref=e214]: Progress monitoring
+        - generic [ref=e215]:
+          - img [ref=e217]
+          - heading "Smart Assistant" [level=3] [ref=e219]
+          - paragraph [ref=e220]: 24/7 AI companion for all your health and wellness queries
+          - generic [ref=e221]:
+            - generic [ref=e224]: Instant Q&A
+            - generic [ref=e227]: Meal planning help
+            - generic [ref=e230]: Health tips
+            - generic [ref=e233]: Motivation support
+        - generic [ref=e234]:
+          - img [ref=e236]
+          - heading "Advanced Analytics" [level=3] [ref=e238]
+          - paragraph [ref=e239]: Deep insights into your health patterns and progress over time
+          - generic [ref=e240]:
+            - generic [ref=e243]: Trend analysis
+            - generic [ref=e246]: Goal progress
+            - generic [ref=e249]: Habit tracking
+            - generic [ref=e252]: Performance metrics
+        - generic [ref=e253]:
+          - img [ref=e255]
+          - heading "Meal Planning" [level=3] [ref=e257]
+          - paragraph [ref=e258]: Intelligent meal planning that adapts to your preferences and goals
+          - generic [ref=e259]:
+            - generic [ref=e262]: Weekly meal plans
+            - generic [ref=e265]: Shopping lists
+            - generic [ref=e268]: Recipe suggestions
+            - generic [ref=e271]: Dietary preferences
+        - generic [ref=e272]:
+          - img [ref=e274]
+          - heading "Nutrition Database" [level=3] [ref=e276]
+          - paragraph [ref=e277]: Comprehensive food database with detailed nutritional information
+          - generic [ref=e278]:
+            - generic [ref=e281]: 100,000+ foods
+            - generic [ref=e284]: Barcode scanning
+            - generic [ref=e287]: Custom recipes
+            - generic [ref=e290]: Nutritional facts
+      - generic [ref=e291]:
+        - heading "Why Choose KawKawTrack?" [level=3] [ref=e292]
+        - generic [ref=e293]:
+          - generic [ref=e294]:
+            - img [ref=e296]
+            - heading "Fast & Easy" [level=4] [ref=e298]
+            - paragraph [ref=e299]: Log meals in seconds with AI-powered recognition
+          - generic [ref=e300]:
+            - img [ref=e302]
+            - heading "Secure & Private" [level=4] [ref=e304]
+            - paragraph [ref=e305]: Your health data is encrypted and protected
+          - generic [ref=e306]:
+            - img [ref=e308]
+            - heading "AI-Powered" [level=4] [ref=e310]
+            - paragraph [ref=e311]: Smart insights and personalized recommendations
+          - generic [ref=e312]:
+            - img [ref=e314]
+            - heading "24/7 Support" [level=4] [ref=e316]
+            - paragraph [ref=e317]: Get help whenever you need it
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - heading "Loved by 50,000+ Users" [level=2] [ref=e321]
+        - paragraph [ref=e322]: See what our community has to say about their experience
+      - generic [ref=e323]:
+        - generic [ref=e324]:
+          - generic [ref=e325]:
+            - img [ref=e326]
+            - img [ref=e328]
+            - img [ref=e330]
+            - img [ref=e332]
+            - img [ref=e334]
+          - generic [ref=e336]:
+            - img [ref=e337]
+            - paragraph [ref=e339]: This platform transformed my approach to health. The AI recommendations are spot-on!
+            - img [ref=e340]
+          - generic [ref=e342]:
+            - generic [ref=e343]: SJ
+            - generic [ref=e344]:
+              - paragraph [ref=e345]: Sarah Johnson
+              - paragraph [ref=e346]: Fitness Enthusiast
+        - generic [ref=e347]:
+          - generic [ref=e348]:
+            - img [ref=e349]
+            - img [ref=e351]
+            - img [ref=e353]
+            - img [ref=e355]
+            - img [ref=e357]
+          - generic [ref=e359]:
+            - img [ref=e360]
+            - paragraph [ref=e362]: Finally, a health app that understands my lifestyle. The meal planning is a game-changer.
+            - img [ref=e363]
+          - generic [ref=e365]:
+            - generic [ref=e366]: MC
+            - generic [ref=e367]:
+              - paragraph [ref=e368]: Michael Chen
+              - paragraph [ref=e369]: Busy Professional
+        - generic [ref=e370]:
+          - generic [ref=e371]:
+            - img [ref=e372]
+            - img [ref=e374]
+            - img [ref=e376]
+            - img [ref=e378]
+            - img [ref=e380]
+          - generic [ref=e382]:
+            - img [ref=e383]
+            - paragraph [ref=e385]: I recommend this to all my clients. The comprehensive tracking features are unparalleled.
+            - img [ref=e386]
+          - generic [ref=e388]:
+            - generic [ref=e389]: ER
+            - generic [ref=e390]:
+              - paragraph [ref=e391]: Emily Rodriguez
+              - paragraph [ref=e392]: Health Coach
+    - generic [ref=e394]:
+      - generic [ref=e395]:
+        - heading "Choose Your Perfect Plan" [level=2] [ref=e396]
+        - paragraph [ref=e397]: Start your wellness journey for free, or unlock powerful AI features with our premium plans.
+      - generic [ref=e398]:
+        - generic [ref=e399]:
+          - generic [ref=e400]:
+            - heading "Free" [level=3] [ref=e401]
+            - generic [ref=e402]: RM0/month
+            - paragraph [ref=e403]: Perfect for getting started
+          - list [ref=e404]:
+            - listitem [ref=e405]:
+              - img [ref=e406]
+              - generic [ref=e408]: Basic Meal Logging
+            - listitem [ref=e409]:
+              - img [ref=e410]
+              - generic [ref=e412]: Mood Tracking (3 entries/day)
+            - listitem [ref=e413]:
+              - img [ref=e414]
+              - generic [ref=e416]: Calorie & Macro Goals
+            - listitem [ref=e417]:
+              - img [ref=e418]
+              - generic [ref=e420]: Community Access
+          - button "Start for Free" [ref=e421] [cursor=pointer]
+        - generic [ref=e422]:
+          - generic [ref=e423]: Most Popular
+          - generic [ref=e424]:
+            - heading "Basic" [level=3] [ref=e425]
+            - generic [ref=e426]: RM15/month
+            - paragraph [ref=e427]: For serious health enthusiasts
+          - list [ref=e428]:
+            - listitem [ref=e429]:
+              - img [ref=e430]
+              - generic [ref=e432]: Unlimited Meal Logging
+            - listitem [ref=e433]:
+              - img [ref=e434]
+              - generic [ref=e436]: Unlimited Mood Tracking
+            - listitem [ref=e437]:
+              - img [ref=e438]
+              - generic [ref=e440]: Advanced Nutrient Tracking
+            - listitem [ref=e441]:
+              - img [ref=e442]
+              - generic [ref=e444]: AI-Powered Meal Suggestions
+            - listitem [ref=e445]:
+              - img [ref=e446]
+              - generic [ref=e448]: Personalized Health Insights
+            - listitem [ref=e449]:
+              - img [ref=e450]
+              - generic [ref=e452]: Export Data
+          - button "Get Started" [ref=e453] [cursor=pointer]
+        - generic [ref=e454]:
+          - generic [ref=e455]:
+            - heading "Premium" [level=3] [ref=e456]
+            - generic [ref=e457]: RM30/month
+            - paragraph [ref=e458]: For the ultimate experience
+          - list [ref=e459]:
+            - listitem [ref=e460]:
+              - img [ref=e461]
+              - generic [ref=e463]: All Basic Features
+            - listitem [ref=e464]:
+              - img [ref=e465]
+              - generic [ref=e467]: Advanced AI Chatbot (Gemini)
+            - listitem [ref=e468]:
+              - img [ref=e469]
+              - generic [ref=e471]: Mood Scanner with Selfie
+            - listitem [ref=e472]:
+              - img [ref=e473]
+              - generic [ref=e475]: Customizable Meal Plans
+            - listitem [ref=e476]:
+              - img [ref=e477]
+              - generic [ref=e479]: Priority Support
+            - listitem [ref=e480]:
+              - img [ref=e481]
+              - generic [ref=e483]: Exclusive Content & Recipes
+          - button "Go Premium" [ref=e484] [cursor=pointer]
+      - generic [ref=e485]:
+        - generic [ref=e486]:
+          - img [ref=e487]
+          - generic [ref=e489]: 30-day money-back guarantee
+        - paragraph [ref=e490]: Not satisfied? Get a full refund within 30 days, no questions asked.
+    - generic [ref=e493]:
+      - heading "Ready to Transform Your Health?" [level=2] [ref=e494]
+      - paragraph [ref=e495]: Join thousands of users who have already transformed their health journey with KawKawTrack.
+      - button "Start Your Free Trial" [ref=e496] [cursor=pointer]:
+        - generic [ref=e497]: Start Your Free Trial
+        - img [ref=e498]
+      - paragraph [ref=e500]: No credit card required • 14-day free trial
+    - contentinfo [ref=e501]:
+      - generic [ref=e504]:
+        - generic [ref=e505]:
+          - generic [ref=e506]:
+            - generic [ref=e508]: K
+            - generic [ref=e509]: KawKawTrack
+          - paragraph [ref=e510]: Your complete wellness companion powered by AI. Track meals, monitor health, and achieve your fitness goals with personalized insights.
+          - generic [ref=e511]:
+            - link [ref=e512] [cursor=pointer]:
+              - /url: https://twitter.com/kawkawtrack
+              - img [ref=e513]
+            - link [ref=e515] [cursor=pointer]:
+              - /url: https://facebook.com/kawkawtrack
+              - img [ref=e516]
+            - link [ref=e518] [cursor=pointer]:
+              - /url: https://instagram.com/kawkawtrack
+              - img [ref=e519]
+            - link [ref=e521] [cursor=pointer]:
+              - /url: https://linkedin.com/company/kawkawtrack
+              - img [ref=e522]
+        - generic [ref=e524]:
+          - heading "Quick Links" [level=3] [ref=e525]
+          - list [ref=e526]:
+            - listitem [ref=e527]:
+              - link "Features" [ref=e528] [cursor=pointer]:
+                - /url: "#features"
+            - listitem [ref=e529]:
+              - link "Testimonials" [ref=e530] [cursor=pointer]:
+                - /url: "#testimonials"
+            - listitem [ref=e531]:
+              - link "Pricing" [ref=e532] [cursor=pointer]:
+                - /url: "#pricing"
+            - listitem [ref=e533]:
+              - link "About Us" [ref=e534] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e535]:
+              - link "Blog" [ref=e536] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e537]:
+              - link "Careers" [ref=e538] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e539]:
+          - heading "Contact & Support" [level=3] [ref=e540]
+          - generic [ref=e541]:
+            - generic [ref=e542]:
+              - img [ref=e543]
+              - link "support@kawkawtrack.com" [ref=e545] [cursor=pointer]:
+                - /url: mailto:support@kawkawtrack.com
+            - generic [ref=e546]:
+              - img [ref=e547]
+              - generic [ref=e549]: +1-800-KAWKAWT
+            - generic [ref=e550]:
+              - img [ref=e551]
+              - generic [ref=e553]: 24/7 Customer Support
+            - generic [ref=e554]:
+              - img [ref=e555]
+              - generic [ref=e557]: GDPR & HIPAA Compliant
+          - button "Start Free Trial" [ref=e559] [cursor=pointer]:
+            - img [ref=e560]
+            - generic [ref=e562]: Start Free Trial
+      - generic [ref=e565]:
+        - paragraph [ref=e566]: © 2024 KawKawTrack. All rights reserved.
+        - generic [ref=e567]:
+          - link "Privacy Policy" [ref=e568] [cursor=pointer]:
+            - /url: "#"
+          - link "Terms of Service" [ref=e569] [cursor=pointer]:
+            - /url: "#"
+          - link "Cookie Policy" [ref=e570] [cursor=pointer]:
+            - /url: "#"
+          - link "Sitemap" [ref=e571] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e574]:
+        - generic [ref=e575]:
+          - img [ref=e576]
+          - generic [ref=e578]: Secured by SSL
+        - generic [ref=e579]:
+          - img [ref=e580]
+          - generic [ref=e582]: Made with ❤
+        - generic [ref=e584]: ISO 27001 Certified
+        - generic [ref=e586]: SOC 2 Compliant
+  - generic [ref=e587]: 650cal
+```

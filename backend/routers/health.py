@@ -4,15 +4,11 @@ from sqlalchemy import func, desc
 from datetime import datetime, timedelta
 from typing import List, Optional
 
+import models
 from db.database import get_db
-from models import (
-    User, UserHealthMetric, MoodTracking, WaterIntake, ExerciseActivity,
-    UserHealthMetricCreate, UserHealthMetricResponse,
-    MoodTrackingCreate, MoodTrackingResponse,
-    WaterIntakeCreate, WaterIntakeResponse,
-    ExerciseActivityCreate, ExerciseActivityResponse
-)
-from routers.auth import get_current_user
+from services.core.jwt_service import get_current_user
+from models import User, UserHealthMetric, UserHealthMetricResponse, UserHealthMetricCreate, MoodTrackingResponse, MoodTrackingCreate, WaterIntakeResponse, WaterIntakeCreate, ExerciseActivityResponse, ExerciseActivityCreate
+from services.core.jwt_service import get_current_user
 
 router = APIRouter(prefix="/health", tags=["health"])
 

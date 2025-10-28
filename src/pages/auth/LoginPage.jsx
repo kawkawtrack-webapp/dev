@@ -13,7 +13,7 @@ import {
 
 const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
   const [formData, setFormData] = useState({
-    username: '',
+    email: '',
     password: ''
   });
   const [showPassword, setShowPassword] = useState(false);
@@ -30,8 +30,10 @@ const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
   const validateForm = () => {
     const newErrors = {};
     
-    if (!formData.username) {
-      newErrors.username = 'Username is required';
+    if (!formData.email) {
+      newErrors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Email is invalid';
     }
     
     if (!formData.password) {
@@ -55,12 +57,15 @@ const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
     console.log('📤 Sending login request with data:', formData);
     
     try {
-      const response = await fetch('/auth/token', {
+      const response = await fetch(`/auth/token`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: new URLSearchParams(formData).toString(),
+        body: new URLSearchParams({
+          username: formData.email,
+          password: formData.password,
+        }).toString(),
       });
 
       console.log('📥 Login response status:', response.status);
@@ -71,7 +76,7 @@ const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
         localStorage.setItem('access_token', data.access_token);
         
         // Get user profile
-        const profileResponse = await fetch('/auth/profile', {
+        const profileResponse = await fetch(`/auth/profile`, {
           headers: {
             'Authorization': `Bearer ${data.access_token}`
           }
@@ -133,27 +138,28 @@ const LoginPage = ({ onLogin, onSwitchToSignup, onSignupClick }) => {
         >
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-                Username
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                Email Address
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
-                  id="username"
-                  name="username"
-                  type="text"
-                  value={formData.username}
-                  onChange={(e) => handleInputChange('username', e.target.value)}
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
                   className={`block w-full pl-10 pr-3 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
-                    errors.username ? 'border-red-500' : 'border-gray-300'
+                    errors.email ? 'border-red-500' : 'border-gray-300'
                   }`}
-                  placeholder="Enter your username"
+                  placeholder="Enter your email address"
                 />
               </div>
-              {errors.username && (
-                <p className="mt-1 text-sm text-red-600">{errors.username}</p>
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-600">{errors.email}</p>
               )}
             </div>
 

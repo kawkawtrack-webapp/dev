@@ -10,11 +10,13 @@ import io
 from PIL import Image
 import logging
 
-from services.emotion_detection_service import analyze_emotion_from_image, get_emotion_recommendations
+from services.core import jwt_service
+from services import emotion_detection_service
+import models
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/emotion", tags=["emotion-detection"])
+router = APIRouter(tags=["emotion-detection"])
 
 
 class EmotionAnalysisRequest(BaseModel):

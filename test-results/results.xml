@@ -1,0 +1,104 @@
+<testsuites id="" name="" tests="3" failures="2" skipped="0" errors="0" time="27.760203">
+<testsuite name="databaseAuth.spec.js" timestamp="2025-10-28T07:32:15.539Z" hostname="chromium" tests="3" failures="2" skipped="0" time="54.158" errors="0">
+<testcase name="Database User Authentication › should login with database user: james.kumar@example.com (james_kumar)" classname="databaseAuth.spec.js" time="22.185">
+<failure message="databaseAuth.spec.js:14:5 should login with database user: james.kumar@example.com (james_kumar)" type="FAILURE">
+<![CDATA[  [chromium] › databaseAuth.spec.js:14:5 › Database User Authentication › should login with database user: james.kumar@example.com (james_kumar) 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://localhost:3000/"
+    Received: "http://localhost:3000/dashboard"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        8 × unexpected value "http://localhost:3000/dashboard"
+
+
+      39 |       await page.click('img[alt="User Avatar"]');
+      40 |       await page.click('button:has-text("Logout")');
+    > 41 |       await expect(page).toHaveURL('/');
+         |                          ^
+      42 |       await expect(page.locator('text=Login')).toBeVisible();
+      43 |     });
+      44 |   }
+        at C:\Users\shaid\Desktop\New GAIA Env\KKT-Test-1\tests\e2e\databaseAuth.spec.js:41:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[Testing login for: james.kumar@example.com (James Kumar)
+
+[[ATTACHMENT|databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\test-failed-1.png]]
+
+[[ATTACHMENT|databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\video.webm]]
+
+[[ATTACHMENT|databaseAuth-Database-User-3946d-ar-example-com-james-kumar--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Database User Authentication › should login with database user: jane.d@example.com (jane_doe)" classname="databaseAuth.spec.js" time="22.261">
+<failure message="databaseAuth.spec.js:14:5 should login with database user: jane.d@example.com (jane_doe)" type="FAILURE">
+<![CDATA[  [chromium] › databaseAuth.spec.js:14:5 › Database User Authentication › should login with database user: jane.d@example.com (jane_doe) 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://localhost:3000/"
+    Received: "http://localhost:3000/dashboard"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        8 × unexpected value "http://localhost:3000/dashboard"
+
+
+      39 |       await page.click('img[alt="User Avatar"]');
+      40 |       await page.click('button:has-text("Logout")');
+    > 41 |       await expect(page).toHaveURL('/');
+         |                          ^
+      42 |       await expect(page.locator('text=Login')).toBeVisible();
+      43 |     });
+      44 |   }
+        at C:\Users\shaid\Desktop\New GAIA Env\KKT-Test-1\tests\e2e\databaseAuth.spec.js:41:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[Testing login for: jane.d@example.com (Jane Doe)
+
+[[ATTACHMENT|databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\test-failed-1.png]]
+
+[[ATTACHMENT|databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\video.webm]]
+
+[[ATTACHMENT|databaseAuth-Database-User-91860-ane-d-example-com-jane-doe--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Database User Authentication › should verify all database users are tested" classname="databaseAuth.spec.js" time="9.712">
+<system-out>
+<![CDATA[Total database users tested: 2
+- james.kumar@example.com (james_kumar)
+- jane.d@example.com (jane_doe)
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

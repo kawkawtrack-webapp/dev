@@ -1,24 +1,25 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../../assets';
-import { generateResponse } from '../../lib/openrouter';
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Icons } from "../../assets";
+import { chat as generateResponse } from "../../services/geminiService"; // Uses Gemini AI
 
 const AIBuddyChatModal = ({ isOpen, onClose }) => {
   // Static timestamp function to prevent re-render loops
   const getTimestamp = () => "12:00:00";
-  
+
   // Generate unique ID function to prevent re-render loops
   const generateId = () => Math.random().toString(36).substr(2, 9);
 
   const [chatMessages, setChatMessages] = useState([
     {
       id: 1,
-      type: 'ai',
-      message: "Hello! I'm your AI Health Buddy powered by OpenRouter AI. I'm here to provide personalized insights about your wellness journey. How can I assist you today?",
-      timestamp: "12:00:00"
-    }
+      type: "ai",
+      message:
+        "Hello! I'm your AI Health Buddy. I'm here to provide personalized insights about your wellness journey. How can I assist you today?",
+      timestamp: "12:00:00",
+    },
   ]);
-  const [inputMessage, setInputMessage] = useState('');
+  const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -27,7 +28,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatMessages, isTyping]);
 
   useEffect(() => {
@@ -41,21 +42,20 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
     const userMessage = {
       id: generateId(),
-      type: 'user',
+      type: "user",
       message: inputMessage.trim(),
-      timestamp: getTimestamp()
+      timestamp: getTimestamp(),
     };
 
-    setChatMessages(prev => [...prev, userMessage]);
+    setChatMessages((prev) => [...prev, userMessage]);
     const currentMessage = inputMessage.trim();
-    setInputMessage('');
+    setInputMessage("");
     setIsLoading(true);
     setIsTyping(true);
 
     try {
-      const healthPrompt = `As an AI Health Buddy powered by OpenRouter AI, please provide helpful, accurate, and personalized health advice. 
-      User's question: "${currentMessage}"
-      
+      const healthPrompt = `As an AI Health Buddy, please provide helpful, accurate, and personalized health advice.
+
       Guidelines for your response:
       - Provide evidence-based health information
       - Be supportive and encouraging
@@ -63,62 +63,73 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
       - Mention when professional medical advice is needed
       - Keep responses concise but informative (2-3 paragraphs max)
       - Focus on nutrition, fitness, mental wellness, or general health topics
-      
+
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(healthPrompt);
-      
-      await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
-      
+      const aiResponse = await generateResponse(currentMessage, healthPrompt);
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, 1000 + Math.random() * 2000),
+      );
+
       const aiMessage = {
         id: generateId(),
-        type: 'ai',
+        type: "ai",
         message: aiResponse,
-        timestamp: getTimestamp()
+        timestamp: getTimestamp(),
       };
-      setChatMessages(prev => [...prev, aiMessage]);
-      
+      setChatMessages((prev) => [...prev, aiMessage]);
     } catch (error) {
-      console.error('Error generating AI response:', error);
-      
+      console.error("Error generating AI response:", error);
+
       setLastFailedMessage(currentMessage);
-      
+
       let errorMessage;
-      if (error.message?.includes('API key')) {
+      if (error.message?.includes("API key")) {
         errorMessage = {
           id: generateId(),
-          type: 'ai',
-          message: "🔑 I'm having trouble accessing my AI capabilities right now due to an API configuration issue. Please contact support or try again later. In the meantime, I recommend consulting with healthcare professionals for personalized advice!",
+          type: "ai",
+          message:
+            "🔑 I'm having trouble accessing my AI capabilities right now due to an API configuration issue. Please contact support or try again later. In the meantime, I recommend consulting with healthcare professionals for personalized advice!",
           timestamp: getTimestamp(),
-          isRetryable: false
+          isRetryable: false,
         };
-      } else if (error.message?.includes('quota') || error.message?.includes('limit')) {
+      } else if (
+        error.message?.includes("quota") ||
+        error.message?.includes("limit")
+      ) {
         errorMessage = {
           id: generateId(),
-          type: 'ai',
-          message: "⏳ I've reached my response limit for now, but I'll be back soon! While you wait, remember that small daily habits like drinking water, taking short walks, and practicing deep breathing can make a big difference in your health journey.",
+          type: "ai",
+          message:
+            "⏳ I've reached my response limit for now, but I'll be back soon! While you wait, remember that small daily habits like drinking water, taking short walks, and practicing deep breathing can make a big difference in your health journey.",
           timestamp: getTimestamp(),
-          isRetryable: false
+          isRetryable: false,
         };
-      } else if (error.message?.includes('network') || error.message?.includes('fetch')) {
+      } else if (
+        error.message?.includes("network") ||
+        error.message?.includes("fetch")
+      ) {
         errorMessage = {
           id: generateId(),
-          type: 'ai',
-          message: "🌐 I'm having trouble connecting to my knowledge base right now. Please check your internet connection and try again.",
+          type: "ai",
+          message:
+            "🌐 I'm having trouble connecting to my knowledge base right now. Please check your internet connection and try again.",
           timestamp: getTimestamp(),
-          isRetryable: true
+          isRetryable: true,
         };
       } else {
         errorMessage = {
           id: generateId(),
-          type: 'ai',
-          message: "🤖 I apologize, but I'm experiencing some technical difficulties. Would you like me to try again?",
+          type: "ai",
+          message:
+            "🤖 I apologize, but I'm experiencing some technical difficulties. Would you like me to try again?",
           timestamp: getTimestamp(),
-          isRetryable: true
+          isRetryable: true,
         };
       }
-      
-      setChatMessages(prev => [...prev, errorMessage]);
+
+      setChatMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
       setIsTyping(false);
@@ -127,15 +138,15 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
   const retryLastMessage = async () => {
     if (!lastFailedMessage) return;
-    
+
     setIsLoading(true);
     setIsTyping(true);
-    setRetryCount(prev => prev + 1);
+    setRetryCount((prev) => prev + 1);
 
     try {
-      const healthPrompt = `As an AI Health Buddy powered by OpenRouter AI, please provide helpful, accurate, and personalized health advice. 
+      const healthPrompt = `As an AI Health Buddy, please provide helpful, accurate, and personalized health advice.
       User's question: "${lastFailedMessage}"
-      
+
       Guidelines for your response:
       - Provide evidence-based health information
       - Be supportive and encouraging
@@ -143,33 +154,35 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
       - Mention when professional medical advice is needed
       - Keep responses concise but informative (2-3 paragraphs max)
       - Focus on nutrition, fitness, mental wellness, or general health topics
-      
+
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(healthPrompt);
-      
-      await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
-      
+      const aiResponse = await generateResponse(lastFailedMessage, healthPrompt);
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, 1000 + Math.random() * 2000),
+      );
+
       const aiMessage = {
         id: generateId(),
-        type: 'ai',
+        type: "ai",
         message: aiResponse,
-        timestamp: getTimestamp()
+        timestamp: getTimestamp(),
       };
 
-      setChatMessages(prev => [...prev, aiMessage]);
+      setChatMessages((prev) => [...prev, aiMessage]);
       setLastFailedMessage(null);
       setRetryCount(0);
     } catch (error) {
-      console.error('Retry failed:', error);
+      console.error("Retry failed:", error);
       const retryErrorMessage = {
         id: generateId(),
-        type: 'ai',
-        message: `🔄 Retry attempt ${retryCount + 1} failed. ${retryCount >= 2 ? 'Please try again later or contact support if the issue persists.' : 'Would you like to try again?'}`,
+        type: "ai",
+        message: `🔄 Retry attempt ${retryCount + 1} failed. ${retryCount >= 2 ? "Please try again later or contact support if the issue persists." : "Would you like to try again?"}`,
         timestamp: getTimestamp(),
-        isRetryable: retryCount < 2
+        isRetryable: retryCount < 2,
       };
-      setChatMessages(prev => [...prev, retryErrorMessage]);
+      setChatMessages((prev) => [...prev, retryErrorMessage]);
     } finally {
       setIsLoading(false);
       setIsTyping(false);
@@ -177,7 +190,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
     }
@@ -187,7 +200,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
     "What's a healthy breakfast?",
     "How can I improve my sleep?",
     "Best exercises for beginners",
-    "Stress management tips"
+    "Stress management tips",
   ];
 
   return (
@@ -204,7 +217,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl my-8"
           >
@@ -216,8 +229,12 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     <Icons.AIBuddy className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-semibold text-white">AI Buddy Assistant</h2>
-                    <p className="text-white/80 text-sm">Powered by OpenRouter AI • Always learning, always helping</p>
+                    <h2 className="text-xl font-semibold text-white">
+                      AI Buddy Assistant
+                    </h2>
+                    <p className="text-white/80 text-sm">
+                      Powered by AI • Always learning, always helping
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -230,8 +247,18 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     className="p-2 rounded-theme text-white/70 hover:text-white hover:bg-white/10 transition-theme"
                     title="Close"
                   >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -249,10 +276,13 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     >
                       <Icons.AIBuddy className="w-10 h-10 text-white" />
                     </motion.div>
-                    <h4 className="text-xl font-bold text-text-primary mb-3">Welcome to AI Health Buddy</h4>
+                    <h4 className="text-xl font-bold text-text-primary mb-3">
+                      Welcome to AI Health Buddy
+                    </h4>
                     <p className="text-text-secondary mb-6 max-w-md mx-auto leading-relaxed">
-                      I'm here to help you with personalized health insights, nutrition advice, fitness guidance, 
-                      and wellness recommendations. What would you like to know?
+                      I'm here to help you with personalized health insights,
+                      nutrition advice, fitness guidance, and wellness
+                      recommendations. What would you like to know?
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
                       {quickActions.map((suggestion, index) => (
@@ -273,22 +303,32 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                      className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
                     >
-                      <div className={`max-w-[85%] ${message.type === 'user' ? 'order-2' : 'order-1'}`}>
-                        <div className={`p-4 rounded-2xl shadow-sm ${
-                          message.type === 'user'
-                            ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white ml-4'
-                            : 'bg-white/80 backdrop-blur-sm text-text-primary mr-4 border border-white/50'
-                        }`}>
-                          <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.message}</p>
+                      <div
+                        className={`max-w-[85%] ${message.type === "user" ? "order-2" : "order-1"}`}
+                      >
+                        <div
+                          className={`p-4 rounded-2xl shadow-sm ${
+                            message.type === "user"
+                              ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white ml-4"
+                              : "bg-white/80 backdrop-blur-sm text-text-primary mr-4 border border-white/50"
+                          }`}
+                        >
+                          <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                            {message.message}
+                          </p>
                           <div className="flex items-center justify-between mt-2">
-                            <p className={`text-xs ${
-                              message.type === 'user' ? 'text-white/70' : 'text-text-secondary'
-                            }`}>
+                            <p
+                              className={`text-xs ${
+                                message.type === "user"
+                                  ? "text-white/70"
+                                  : "text-text-secondary"
+                              }`}
+                            >
                               {message.timestamp}
                             </p>
-                            {message.isRetryable && message.type === 'ai' && (
+                            {message.isRetryable && message.type === "ai" && (
                               <button
                                 onClick={retryLastMessage}
                                 disabled={isLoading}
@@ -301,12 +341,14 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                           </div>
                         </div>
                       </div>
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                        message.type === 'user' 
-                          ? 'bg-gradient-to-br from-blue-500 to-indigo-600 order-1' 
-                          : 'bg-gradient-to-br from-indigo-500 to-purple-600 order-2'
-                      }`}>
-                        {message.type === 'user' ? (
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                          message.type === "user"
+                            ? "bg-gradient-to-br from-blue-500 to-indigo-600 order-1"
+                            : "bg-gradient-to-br from-indigo-500 to-purple-600 order-2"
+                        }`}
+                      >
+                        {message.type === "user" ? (
                           <Icons.User className="w-4 h-4 text-white" />
                         ) : (
                           <Icons.AIBuddy className="w-4 h-4 text-white" />
@@ -327,8 +369,14 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm">
                       <div className="flex space-x-1">
                         <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"></div>
-                        <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                        <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                        <div
+                          className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.1s" }}
+                        ></div>
+                        <div
+                          className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.2s" }}
+                        ></div>
                       </div>
                     </div>
                   </motion.div>
@@ -375,4 +423,4 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
   );
 };
 
-export default AIBuddyChatModal;
+export default AIBuddyChatModal;

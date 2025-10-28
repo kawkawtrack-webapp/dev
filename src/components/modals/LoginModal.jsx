@@ -177,7 +177,9 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                 };
 
                 // Make authentication request
-                const response = await fetch('/auth/token', {
+                const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+                
+                const response = await fetch(`${API_BASE_URL}/auth/token`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -193,7 +195,7 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                     localStorage.setItem('access_token', data.access_token);
                     
                     // Get user profile
-                    const profileResponse = await fetch('/auth/profile', {
+                    const profileResponse = await fetch(`${API_BASE_URL}/auth/profile`, {
                         headers: {
                             'Authorization': `Bearer ${data.access_token}`
                         }
@@ -253,7 +255,9 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
             setErrors({});
             
             // Send Google credential to backend
-            const authResponse = await fetch('/auth/google-login', {
+            const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+            
+            const authResponse = await fetch(`${API_BASE_URL}/auth/google-login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -270,7 +274,7 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                 localStorage.setItem('access_token', data.access_token);
                 
                 // Fetch user profile
-                const profileResponse = await fetch('/auth/profile', {
+                const profileResponse = await fetch(`${API_BASE_URL}/auth/profile`, {
                     headers: {
                         'Authorization': `Bearer ${data.access_token}`,
                     },
@@ -312,7 +316,9 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                         setErrors({});
                         
                         // Send Facebook access token to backend
-                        const authResponse = await fetch('/auth/facebook-login', {
+                        const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+                        
+                        const authResponse = await fetch(`${API_BASE_URL}/auth/facebook-login`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -329,7 +335,7 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                             localStorage.setItem('access_token', data.access_token);
                             
                             // Fetch user profile
-                            const profileResponse = await fetch('/auth/profile', {
+                            const profileResponse = await fetch(`${API_BASE_URL}/auth/profile`, {
                                 headers: {
                                     'Authorization': `Bearer ${data.access_token}`,
                                 },
@@ -375,7 +381,9 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
             setErrors({});
             
             // Simulate Google login with demo credential
-            const authResponse = await fetch('/auth/google-login', {
+            const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+            
+            const authResponse = await fetch(`${API_BASE_URL}/auth/google-login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -392,7 +400,7 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                 localStorage.setItem('access_token', data.access_token);
                 
                 // Fetch user profile
-                const profileResponse = await fetch('/auth/profile', {
+                const profileResponse = await fetch(`${API_BASE_URL}/auth/profile`, {
                     headers: {
                         'Authorization': `Bearer ${data.access_token}`,
                     },
@@ -423,7 +431,9 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
             setErrors({});
             
             // Simulate Facebook login with demo access token
-            const authResponse = await fetch('/auth/facebook-login', {
+            const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+            
+            const authResponse = await fetch(`${API_BASE_URL}/auth/facebook-login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -440,7 +450,7 @@ const LoginModal = ({ isOpen, onClose, initialMode = 'login', onLogin }) => {
                 localStorage.setItem('access_token', data.access_token);
                 
                 // Fetch user profile
-                const profileResponse = await fetch('/auth/profile', {
+                const profileResponse = await fetch(`${API_BASE_URL}/auth/profile`, {
                     headers: {
                         'Authorization': `Bearer ${data.access_token}`,
                     },

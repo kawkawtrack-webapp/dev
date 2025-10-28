@@ -4,22 +4,19 @@ from sqlalchemy import func, desc
 from datetime import datetime, timedelta
 from typing import List, Optional
 
+import models
+from models import NutritionGoalResponse, User, NutritionGoalCreate, DailyNutritionSummaryResponse
 from db.database import get_db
-from models import (
-    User, NutritionGoal, DailyNutritionSummary, Meal, FoodItem, NutritionData,
-    NutritionGoalCreate, NutritionGoalResponse,
-    DailyNutritionSummaryResponse
-)
-from routers.auth import get_current_user
+from services.core.jwt_service import get_current_user
 
 router = APIRouter(prefix="/nutrition", tags=["nutrition"])
 
 # Nutrition Goals Endpoints
 @router.post("/goals", response_model=NutritionGoalResponse)
-async def create_nutrition_goal(
+def create_nutrition_goal(
     goal: NutritionGoalCreate,
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
 ):
     """Create a new nutrition goal"""
     
