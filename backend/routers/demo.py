@@ -137,7 +137,7 @@ async def seed_demo_user_data(db: Session = Depends(get_db)):
         }
     
     # Create demo user with proper bcrypt hash for "demo123"
-    from .auth import get_password_hash
+    from routers.auth import get_password_hash
     demo_password_hash = get_password_hash("demo123")
     
     from datetime import datetime, date

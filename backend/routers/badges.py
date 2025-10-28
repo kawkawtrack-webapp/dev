@@ -1,8 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 import models
-from db.database import get_db
-from services.core.jwt_service import get_current_user
+from db.database import get_db, engine
 
 router = APIRouter()
 

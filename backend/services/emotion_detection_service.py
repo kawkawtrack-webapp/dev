@@ -1,32 +1,32 @@
-"""Emotion Detection Service - Backward Compatibility Layer
-This file maintains backward compatibility while using the new modular structure
+"""
+Advanced Emotion Detection Service for KKT
+Integrates DeepFace emotion analysis with fallback mechanisms
 """
 
+import base64
+import io
 import logging
-import os
-from typing import Dict, Any, Optional, List
+import random
+import time
+from typing import Dict, List, Optional, Tuple, Any
 import numpy as np
 from PIL import Image
-
-# Import from the new modular structure
-from .ai_ml.emotion_detection import EmotionDetectionService as ModularEmotionDetectionService
-from .ai_ml.emotion_detection import EMOTIONS, EMOTION_MAPPINGS, EMOTION_RECOMMENDATIONS
+import cv2
 
 logger = logging.getLogger(__name__)
 
-# Updated emotion list based on the FER+ dataset
-EMOTIONS = ['neutral', 'happiness', 'surprise', 'sadness', 'anger', 'disgust', 'fear', 'contempt']
+# Canonical emotion mapping consistent with the cloned repository
+EMOTIONS = ['happy', 'sad', 'neutral', 'angry', 'surprise', 'fear', 'disgust']
 
-# Canonical emotion mapping consistent with the trained model
 EMOTION_MAPPINGS = {
-    'happiness': {
+    'happy': {
         'emoji': '😊',
         'color': '#10B981',
         'label': 'Happy',
         'description': 'You appear to be in a positive, joyful mood',
         'category': 'positive'
     },
-    'sadness': {
+    'sad': {
         'emoji': '😢',
         'color': '#6B7280',
         'label': 'Sad',
@@ -40,7 +40,7 @@ EMOTION_MAPPINGS = {
         'description': 'You appear calm and composed',
         'category': 'neutral'
     },
-    'anger': {
+    'angry': {
         'emoji': '😠',
         'color': '#EF4444',
         'label': 'Angry',
@@ -67,18 +67,11 @@ EMOTION_MAPPINGS = {
         'label': 'Disgusted',
         'description': 'You appear to be feeling disgusted or repulsed',
         'category': 'negative'
-    },
-    'contempt': {
-        'emoji': '😒',
-        'color': '#71717A',
-        'label': 'Contempt',
-        'description': 'You appear to be feeling contemptuous or dismissive',
-        'category': 'negative'
     }
 }
 
 EMOTION_RECOMMENDATIONS = {
-    'happiness': {
+    'happy': {
         'recommendations': [
             'Keep up the positive energy!',
             'Share your joy with others',
@@ -98,7 +91,7 @@ EMOTION_RECOMMENDATIONS = {
             'Treat yourself to something healthy you enjoy'
         ]
     },
-    'sadness': {
+    'sad': {
         'recommendations': [
             'Allow yourself to feel these emotions',
             'Reach out to supportive friends or family',
@@ -138,7 +131,7 @@ EMOTION_RECOMMENDATIONS = {
             'Keep healthy snacks readily available'
         ]
     },
-    'anger': {
+    'angry': {
         'recommendations': [
             'Take deep breaths to calm down',
             'Identify the source of your anger',
@@ -226,24 +219,7 @@ class EmotionDetectionService:
     
     def __init__(self):
         self.deepface_available = self._check_deepface_availability()
-        self.custom_model = self._load_custom_model()
-
-    def _load_custom_model(self):
-        """Load the custom trained emotion detection model."""
-        try:
-            from tensorflow import keras
-            from tensorflow.keras.models import load_model
-            model_path = os.path.join(os.path.dirname(__file__), '..', 'emotion-detection', 'emotion_model.h5')
-            if os.path.exists(model_path):
-                logger.info(f"Loading custom model from {model_path}")
-                return load_model(model_path)
-            else:
-                logger.warning("Custom model not found at expected path.")
-                return None
-        except Exception as e:
-            logger.error(f"Error loading custom model: {e}")
-            return None
-
+        
     def _check_deepface_availability(self) -> bool:
         """Check if DeepFace is available for use."""
         try:
@@ -256,68 +232,23 @@ class EmotionDetectionService:
     def _pil_image_from_base64(self, data_url: str) -> Image.Image:
         """Convert base64 data URL to PIL Image."""
         try:
-            # As per instruction, frontend strips the data URL prefix.
-            # data_url is assumed to be the raw base64 string.
-            encoded = data_url
-
-            # Ensure the base64 string is properly padded
-            padding = len(encoded) % 4
-            if padding > 0:
-                encoded += "=" * (4 - padding)
-
-            # Decode the base64 string
-            image_data = base64.b64decode(encoded)
-            image_stream = io.BytesIO(image_data)
-
-            # Open the image using PIL
-            pil_image = Image.open(image_stream)
-
-            # Convert to RGB if it's not
-            if pil_image.mode != "RGB":
-                pil_image = pil_image.convert("RGB")
-
-            return pil_image
-        except (base64.binascii.Error, IOError) as e:
-            logger.error(f"Error converting base64 to PIL Image: {e}")
-            raise ValueError("Invalid image data") from e
-    
-    def _analyze_with_custom_model(self, image: np.ndarray) -> Dict[str, Any]:
-        """Analyze emotion using the custom trained model."""
-        try:
-            # Preprocess the image for the custom model
-            gray_image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
-            resized_image = cv2.resize(gray_image, (48, 48))
-            img_array = np.expand_dims(resized_image, axis=0)
-            img_array = np.expand_dims(img_array, axis=-1)
-            img_array = img_array / 255.0
-
-            # Predict with the custom model
-            predictions = self.custom_model.predict(img_array)[0]
-            
-            # Get dominant emotion and scores
-            dominant_emotion_index = np.argmax(predictions)
-            dominant_emotion = EMOTIONS[dominant_emotion_index]
-            dominant_score = predictions[dominant_emotion_index] * 100
-            
-            raw_scores = {emotion: float(score * 100) for emotion, score in zip(EMOTIONS, predictions)}
-
-            return {
-                'dominant_emotion': dominant_emotion,
-                'score': dominant_score,
-                'raw_scores': raw_scores,
-                'method': 'custom_model'
-            }
+            if ',' in data_url:
+                _, encoded = data_url.split(',', 1)
+            else:
+                encoded = data_url
+            data = base64.b64decode(encoded)
+            return Image.open(io.BytesIO(data)).convert('RGB')
         except Exception as e:
-            logger.error(f"Custom model analysis failed: {e}")
-            raise
-
+            logger.error(f"Error converting base64 to PIL Image: {e}")
+            raise ValueError("Invalid image data")
+    
     def _analyze_with_deepface(self, image: np.ndarray) -> Dict[str, Any]:
         """Analyze emotion using DeepFace library."""
         try:
             from deepface import DeepFace
             
             # DeepFace expects BGR format
-            bgr_image = cv2.cvtColor(image, cv.COLOR_RGB2BGR)
+            bgr_image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
             
             # Analyze emotions
             result = DeepFace.analyze(
@@ -343,10 +274,8 @@ class EmotionDetectionService:
                     normalized_scores[emotion] = emotion_scores[emotion]
                 elif emotion == 'angry' and 'anger' in emotion_scores:
                     normalized_scores[emotion] = emotion_scores['anger']
-                elif emotion == 'happiness' and 'happy' in emotion_scores:
-                    normalized_scores[emotion] = emotion_scores['happy']
-                elif emotion == 'sadness' and 'sad' in emotion_scores:
-                    normalized_scores[emotion] = emotion_scores['sad']
+                elif emotion == 'happy' and 'happiness' in emotion_scores:
+                    normalized_scores[emotion] = emotion_scores['happiness']
                 else:
                     normalized_scores[emotion] = 0.0
             
@@ -456,20 +385,7 @@ class EmotionDetectionService:
             image_array = np.array(pil_image)
             
             # Perform emotion analysis
-            if self.custom_model:
-                try:
-                    analysis_result = self._analyze_with_custom_model(image_array)
-                except Exception as e:
-                    logger.warning(f"Custom model analysis failed, trying DeepFace: {e}")
-                    if self.deepface_available:
-                        try:
-                            analysis_result = self._analyze_with_deepface(image_array)
-                        except Exception as de:
-                            logger.warning(f"DeepFace analysis also failed, using fallback: {de}")
-                            analysis_result = self._analyze_with_fallback(image_array)
-                    else:
-                        analysis_result = self._analyze_with_fallback(image_array)
-            elif self.deepface_available:
+            if self.deepface_available:
                 try:
                     analysis_result = self._analyze_with_deepface(image_array)
                 except Exception as e:

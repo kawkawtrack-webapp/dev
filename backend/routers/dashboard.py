@@ -5,17 +5,22 @@ from datetime import datetime, timedelta
 from typing import List, Optional
 import json
 
-import models
-from models import DashboardSummary, User
 from db.database import get_db
-from services.core.jwt_service import get_current_user
+from models import (
+    User, DailyNutritionSummary, UserHealthMetric, MoodTracking,
+    WaterIntake, ExerciseActivity, UserBadge, Badge, Meal,
+    NutritionGoal, DashboardSummary, UserHealthMetricResponse,
+    MoodTrackingResponse, WaterIntakeResponse, ExerciseActivityResponse,
+    UserBadgeResponse, DailyNutritionSummaryResponse
+)
+from routers.auth import get_current_user
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
 @router.get("/summary", response_model=DashboardSummary)
-def get_dashboard_summary(
-    db: Session = Depends(get_db),
+async def get_dashboard_summary(
     current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
     """Get comprehensive dashboard summary for the current user"""
     
@@ -357,102 +362,4 @@ async def get_goals_progress(
         },
         "progress_percentages": progress_percentages,
         "date": today
-    }
-
-@router.get("/mood_logs_paginated")
-def get_mood_logs_paginated(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-    page: int = 1,
-):
-    """Get mood logs for the specified page"""
-    
-    mood_logs = db.query(MoodTracking).filter(
-        MoodTracking.user_id == current_user.id,
-        func.date(MoodTracking.timestamp) == today
-    ).order_by(desc(MoodTracking.timestamp)).all()
-    
-    return {
-        "mood_logs": mood_logs,
-        "page": page
-    }
-
-@router.get("/mood_distribution_chart")
-def get_mood_distribution_chart(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Get mood distribution chart"""
-    
-    mood_data = db.query(MoodTracking).filter(
-        MoodTracking.user_id == current_user.id,
-        func.date(MoodTracking.timestamp) == today
-    ).order_by(desc(MoodTracking.timestamp)).all()
-    
-    return {
-        "mood_entries": mood_data,
-        "period": {
-            "start_date": start_date,
-            "end_date": end_date
-        }
-    }
-
-@router.get("/mood_summary_statistics")
-def get_mood_summary_statistics(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Get mood summary statistics"""
-    
-    mood_data = db.query(MoodTracking).filter(
-        MoodTracking.user_id == current_user.id,
-        func.date(MoodTracking.timestamp) == today
-    ).order_by(desc(MoodTracking.timestamp)).all()
-    
-    return {
-        "mood_entries": mood_data,
-        "period": {
-            "start_date": start_date,
-            "end_date": end_date
-        }
-    }
-
-@router.get("/mood_calendar")
-def get_mood_calendar(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Get mood calendar"""
-    
-    mood_data = db.query(MoodTracking).filter(
-        MoodTracking.user_id == current_user.id,
-        func.date(MoodTracking.timestamp) == today
-    ).order_by(desc(MoodTracking.timestamp)).all()
-    
-    return {
-        "mood_entries": mood_data,
-        "period": {
-            "start_date": start_date,
-            "end_date": end_date
-        }
-    }
-
-@router.get("/recent_mood_entries")
-def get_recent_mood_entries(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Get recent mood entries"""
-    
-    mood_data = db.query(MoodTracking).filter(
-        MoodTracking.user_id == current_user.id,
-        func.date(MoodTracking.timestamp) == today
-    ).order_by(desc(MoodTracking.timestamp)).all()
-    
-    return {
-        "mood_entries": mood_data,
-        "period": {
-            "start_date": start_date,
-            "end_date": end_date
-        }
     }

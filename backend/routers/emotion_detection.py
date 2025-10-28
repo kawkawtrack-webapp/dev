@@ -10,13 +10,11 @@ import io
 from PIL import Image
 import logging
 
-from services.core import jwt_service
-from services import emotion_detection_service
-import models
+from services.ai_ml.emotion_detection import analyze_emotion_from_image, get_emotion_recommendations
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(tags=["emotion-detection"])
+router = APIRouter(prefix="/api/emotion", tags=["emotion-detection"])
 
 
 class EmotionAnalysisRequest(BaseModel):
@@ -159,7 +157,7 @@ async def get_supported_emotions():
         Dictionary of supported emotions with their metadata
     """
     try:
-        from services.emotion_detection_service import EMOTION_MAPPINGS
+        from services.ai_ml.emotion_detection import EMOTION_MAPPINGS
         return {
             "emotions": EMOTION_MAPPINGS,
             "count": len(EMOTION_MAPPINGS)
@@ -179,7 +177,7 @@ async def health_check():
         Service health status
     """
     try:
-        from services.emotion_detection_service import emotion_service
+        from services.ai_ml.emotion_detection import emotion_service
         
         return {
             "status": "healthy",
