@@ -8,6 +8,8 @@ import random
 import time
 from typing import Dict, Any, Optional
 import numpy as np
+import os
+from .constants import EMOTIONS, MODEL_PATH, MODEL_SETTINGS
 
 logger = logging.getLogger(__name__)
 
@@ -95,16 +97,12 @@ class CustomModelAnalyzer:
         """Load custom emotion detection model"""
         try:
             from tensorflow import keras
-            # Placeholder for custom model loading
-            # In a real implementation, you would load your trained model here:
-            # model_path = "path/to/your/model.h5"
-            # if os.path.exists(model_path):
-            #     return keras.models.load_model(model_path)
-            # else:
-            #     logger.warning(f"Custom model not found at: {model_path}")
-            #     return None
-            logger.info("Custom model loading not implemented - using placeholder")
-            return None
+            model_path = os.path.join(os.path.dirname(__file__), "..", "..", "..", MODEL_PATH)
+            if os.path.exists(model_path):
+                return keras.models.load_model(model_path)
+            else:
+                logger.warning(f"Custom model not found at: {model_path}")
+                return None
         except ImportError:
             logger.warning("TensorFlow not available. Custom model analyzer disabled.")
             return None
@@ -128,13 +126,20 @@ class CustomModelAnalyzer:
         try:
             start_time = time.time()
             
-            # Placeholder for custom model inference
-            # In a real implementation, you would run inference here
-            emotions = ['neutral', 'happiness', 'surprise', 'sadness', 'anger', 'disgust', 'fear', 'contempt']
+            img_size = MODEL_SETTINGS["img_size"]
             
-            # Generate mock predictions for demonstration
-            predictions = np.random.dirichlet(np.ones(len(emotions)), size=1)[0]
-            emotion_scores = {emotion: float(score) for emotion, score in zip(emotions, predictions)}
+            # Preprocess the image for the model
+            from PIL import Image
+            img = Image.fromarray(image).convert('L') # Convert to grayscale
+            img = img.resize((img_size, img_size), Image.Resampling.LANCZOS)
+            img_array = np.array(img)
+            img_array = np.expand_dims(img_array, axis=0) # Add batch dimension
+            img_array = np.expand_dims(img_array, axis=-1) # Add channel dimension
+            img_array = img_array / 255.0 # Normalize
+
+            # Run inference
+            predictions = self.model.predict(img_array)[0]
+            emotion_scores = {emotion: float(score) for emotion, score in zip(EMOTIONS, predictions)}
             
             dominant_emotion = max(emotion_scores, key=emotion_scores.get)
             confidence = emotion_scores[dominant_emotion]

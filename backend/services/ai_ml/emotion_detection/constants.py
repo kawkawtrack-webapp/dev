@@ -66,6 +66,12 @@ EMOTION_MAPPINGS = {
     }
 }
 
+# Model settings
+MODEL_PATH = "emotion_model.h5"
+MODEL_SETTINGS = {
+    "img_size": 48
+}
+
 EMOTION_RECOMMENDATIONS = {
     'happiness': {
         'recommendations': [
