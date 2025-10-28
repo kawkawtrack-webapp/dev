@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Record Details</h2>
+    <p><strong>Dominant Emotion:</strong> {{ record.dominant_emotion }}</p>
+    <p><strong>Score:</strong> {{ record.score }}%</p>
+    <p><strong>Raw Data:</strong></p>
+    <ul>
+        {% for emotion, value in record.emotion_raw.items %}
+        <li>{{ emotion|capfirst }}: {{ value }}%</li>
+        {% endfor %}
+    </ul>
+    {% if record.image %}
+    <img src="{{ record.image.url }}" alt="Record Image" class="img-fluid mt-3">
+    {% endif %}
+    <a href="{% url 'pie-chart' %}" class="btn btn-secondary mt-3">Back to Records</a>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emotion Analysis Result</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <div class="container py-4">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">Emotion Analysis Result</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-5 text-center">
+              
+                <img src="/media/uploads/capture_1758549040284.jpg" alt="Captured image" class="img-fluid rounded mb-3" style="max-height:360px;">
+              
+              <p class="small text-muted">Record ID: 173</p>
+              <p class="small text-muted">Captured at: Sept. 22, 2025, 1:50 p.m.</p>
+            </div>
+            <div class="col-md-7">
+              <h5>Summary</h5>
+              <p><strong>Dominant Emotion:</strong> Happy</p>
+              <p><strong>Score:</strong> 31.0%</p>
+
+              <hr>
+              <h6>Breakdown</h6>
+              <div class="mb-3">
+                <canvas id="resultPieChart" width="400" height="300"></canvas>
+              </div>
+              <div class="list-group mb-3">
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Neutral</div>
+                    <div class="badge bg-secondary">14.9%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Happy</div>
+                    <div class="badge bg-secondary">31.0%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Sad</div>
+                    <div class="badge bg-secondary">19.4%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Angry</div>
+                    <div class="badge bg-secondary">8.0%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Surprise</div>
+                    <div class="badge bg-secondary">15.4%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Fear</div>
+                    <div class="badge bg-secondary">10.4%</div>
+                  </div>
+                
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>Disgust</div>
+                    <div class="badge bg-secondary">0.8%</div>
+                  </div>
+                
+              </div>
+
+              <h6>Suggestions</h6>
+              <ul>
+                
+                  <li>Monitor your mood over time</li>
+                
+                  <li>Practice sleep hygiene and balanced meals</li>
+                
+                  <li>Seek help if this persists</li>
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    (function(){
+      try {
+        const raw = {'neutral': 14.9, 'happy': 31.0, 'sad': 19.4, 'angry': 8.0, 'surprise': 15.4, 'fear': 10.4, 'disgust': 0.8};
+        const EMOTIONS = ['happy','sad','neutral','angry','surprise','fear','disgust'];
+        const labels = EMOTIONS.map(e => e.charAt(0).toUpperCase()+e.slice(1));
+        const data = EMOTIONS.map(e => parseFloat(raw[e] || 0));
+        const colors = ['#198754', '#6c757d', '#0d6efd', '#dc3545', '#fd7e14', '#6f42c1', '#20c997'];
+        const ctx = document.getElementById('resultPieChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'pie',
+          data: { labels: labels, datasets: [{ data: data, backgroundColor: colors }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      } catch (err) { console.error('Failed to render result pie chart', err); }
+    })();
+  </script>
+</html>
