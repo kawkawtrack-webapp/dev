@@ -1,0 +1,25 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#f0f8ff"/>
+  
+  <!-- Plate -->
+  <circle cx="100" cy="100" r="80" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+  
+  <!-- Food items -->
+  <!-- Broccoli -->
+  <circle cx="70" cy="80" r="15" fill="#228b22"/>
+  <circle cx="75" cy="75" r="8" fill="#32cd32"/>
+  <circle cx="65" cy="75" r="8" fill="#32cd32"/>
+  
+  <!-- Carrot -->
+  <ellipse cx="130" cy="80" rx="8" ry="20" fill="#ff8c00"/>
+  
+  <!-- Chicken -->
+  <ellipse cx="100" cy="120" rx="25" ry="15" fill="#deb887"/>
+  
+  <!-- Rice -->
+  <rect x="120" y="110" width="20" height="20" fill="#f5f5dc" rx="2"/>
+  
+  <!-- Text label -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial" font-size="12" fill="#333">Test Meal Image</text>
+</svg>
