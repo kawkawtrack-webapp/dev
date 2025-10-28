@@ -1,22 +1,45 @@
 import tensorflow as tf
-from keras.models import Sequential
-from keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
-from keras.preprocessing.image import ImageDataGenerator
-from sklearn.model_selection import train_test_split # pyright: ignore[reportMissingModuleSource]
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
 import numpy as np
 import os
+import csv
 
-# Load and preprocess dataset (FER-2013 or custom dataset)
-def load_data(data_dir):
+# Load and preprocess dataset
+def load_data(data_dir, label_file_path):
     images, labels = [], []
-    for label, emotion in enumerate(os.listdir(data_dir)):
-        emotion_dir = os.path.join(data_dir, emotion)
-        for img_file in os.listdir(emotion_dir):
-            img_path = os.path.join(emotion_dir, img_file)
-            img = tf.keras.utils.load_img(img_path, target_size=(48, 48), color_mode='grayscale')
-            img_array = tf.keras.utils.img_to_array(img)
-            images.append(img_array)
-            labels.append(label)
+    with open(label_file_path, 'r') as f:
+        reader = csv.reader(f)
+        next(reader)  # Skip header
+        for row in reader:
+            # Skip malformed or empty rows
+            if len(row) < 10 or not row[1]:
+                continue
+
+            usage = row[0]
+            img_name = row[1]
+
+            # Determine if the image belongs to the current data split
+            current_dir_usage = None
+            if "FER2013Train" in data_dir:
+                current_dir_usage = "Training"
+            elif "FER2013Valid" in data_dir:
+                current_dir_usage = "PublicTest"
+
+            # If the row's usage matches the directory we're processing, load the image
+            if usage == current_dir_usage:
+                img_path = os.path.join(data_dir, img_name)
+
+                if os.path.exists(img_path):
+                    emotions = np.array([float(x) for x in row[2:10]])
+                    label = np.argmax(emotions)
+                    
+                    img = tf.keras.utils.load_img(img_path, target_size=(48, 48), color_mode='grayscale')
+                    img_array = tf.keras.utils.img_to_array(img)
+                    images.append(img_array)
+                    labels.append(label)
+            
     return np.array(images), np.array(labels)
 
 # Define the model architecture
@@ -29,17 +52,22 @@ def create_model():
         Flatten(),
         Dense(128, activation='relu'),
         Dropout(0.5),
-        Dense(7, activation='softmax')  # 7 classes for emotions
+        Dense(8, activation='softmax')  # 8 classes for emotions
     ])
     model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
     return model
 
 # Main training function
-def train_model(data_dir, output_model_path):
-    images, labels = load_data(data_dir)
-    images = images / 255.0  # Normalize pixel values
+def train_model(base_dir, output_model_path):
+    train_dir = os.path.join(base_dir, 'FER2013Train')
+    val_dir = os.path.join(base_dir, 'FER2013Valid')
+    label_file = os.path.join(base_dir, 'fer2013new.csv')
 
-    X_train, X_val, y_train, y_val = train_test_split(images, labels, test_size=0.2, random_state=42)
+    X_train, y_train = load_data(train_dir, label_file)
+    X_val, y_val = load_data(val_dir, label_file)
+
+    X_train = X_train / 255.0
+    X_val = X_val / 255.0
 
     datagen = ImageDataGenerator(
         rotation_range=10,
@@ -58,6 +86,9 @@ def train_model(data_dir, output_model_path):
     print(f"Model saved to {output_model_path}")
 
 if __name__ == "__main__":
-    data_directory = "path_to_dataset"  # Replace with the path to your dataset
+    # Get the absolute path to the script's directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    data_directory = os.path.join(script_dir, "dataset")
     output_model = "emotion_model.h5"
     train_model(data_directory, output_model)
+
