@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
+import WelcomeCard from '../components/cards/WelcomeCard';
 import { useAuth } from '../contexts/AuthContext';
 import { demoUser } from '../data/demo-user-data';
-import { Brain, Heart, Activity, TrendingUp, AlertCircle, CheckCircle, User, Calendar, Weight, Zap, Moon, Sun, Coffee, Apple, Droplet, Flame, Target, Award, ChevronRight, Info, BarChart3, PieChart, TrendingDown, Clock, Eye, Smartphone, Scale } from 'lucide-react';
-
-// Import extracted card components
-import WelcomeCard from '../components/cards/WelcomeCard';
-import AnalyticsDashboardCard from '../components/cards/AnalyticsDashboardCard';
-import NutritionOverviewCard from '../components/cards/NutritionOverviewCard';
+import EnhancedAnalyticsCard from '../components/cards/EnhancedAnalyticsCard';
 import HydrationCard from '../components/cards/HydrationCard';
-import VoiceActivatedLoggingCard from '../components/cards/VoiceActivatedLoggingCard';
+import AnnouncementCard from '../components/cards/AnnouncementCard';
 import FunActivitiesCard from '../components/cards/FunActivitiesCard';
+import NutritionCarousel from '../components/cards/NutritionCarousel';
+import TriviaCard from '../components/cards/TriviaCard';
+import { Zap } from 'lucide-react';
 
 const DashboardPage = () => {
     const { user, isDemoMode } = useAuth();
@@ -49,25 +48,24 @@ const DashboardPage = () => {
                     {/* Analytics Dashboard */}
                     <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
                         <h3 className="text-lg font-bold text-gray-700 mb-4">Analytics Dashboard</h3>
-                        <AnalyticsDashboardCard />
+                        <EnhancedAnalyticsCard />
                     </div>
 
-                    {/* Nutrition & Hydration Section */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
-                            <h3 className="text-lg font-bold text-gray-700 mb-4">Today's Nutrition Overview</h3>
-                            <NutritionOverviewCard />
-                        </div>
-                        <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
-                            <h3 className="text-lg font-bold text-gray-700 mb-4">Hydration</h3>
-                            <HydrationCard />
-                        </div>
-                    </div>
-
-                    {/* Voice-Activated Logging */}
+                    {/* Nutrition Insights Carousel */}
                     <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
-                        <h3 className="text-lg font-bold text-gray-700 mb-4">Voice-Activated Logging</h3>
-                        <VoiceActivatedLoggingCard />
+                        <h3 className="text-lg font-bold text-gray-700 mb-4">Nutrition Insights</h3>
+                        <NutritionCarousel />
+                    </div>
+
+                    {/* Hydration Section */}
+                    <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                        <h3 className="text-lg font-bold text-gray-700 mb-4">Hydration Hub</h3>
+                        <HydrationCard />
+                    </div>
+
+                    {/* Voice Activated Logging Announcement */}
+                    <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
+                        <AnnouncementCard />
                     </div>
 
                     {/* Fun Activities */}

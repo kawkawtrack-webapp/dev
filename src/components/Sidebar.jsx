@@ -1,11 +1,26 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { 
+    Home, 
+    BarChart2, 
+    BookOpen, 
+    Coffee, 
+    Smile, 
+    Zap, 
+    Bot, 
+    Gift, 
+    Users, 
+    ChevronLeft, 
+    ChevronRight, 
+    HelpCircle, 
+    Settings 
+} from 'lucide-react';
 
-const NavItem = ({ icon, text, active, isCollapsed, onClick }) => (
-    <a 
-        href="#" 
-        onClick={onClick} 
+const NavItem = ({ icon, text, active, isCollapsed, to }) => (
+    <Link 
+        to={to} 
         className={`flex items-center ${isCollapsed ? 'justify-center' : ''} p-3 my-1 rounded-lg transition-colors duration-200 relative group ${active ? 'bg-[#76c14b]/10 text-[#76c14b]' : 'text-gray-600 hover:bg-gray-100'}`}
     >
       <span className={isCollapsed ? '' : 'flex-shrink-0'}>
@@ -29,23 +44,28 @@ const NavItem = ({ icon, text, active, isCollapsed, onClick }) => (
               {text}
           </span>
       )}
-    </a>
+    </Link>
 );
 
-
-
-const Sidebar = ({ isCollapsed, setIsCollapsed, activePage, onNavClick }) => {
+const Sidebar = ({ isCollapsed, setIsCollapsed, activePage }) => {
+    const navigate = useNavigate();
+    
+    const onNavClick = (page) => {
+        if (page === 'Landing') {
+            navigate('/');
+        }
+    };
     
     const navItems = [
-      { id: 'Dashboard', icon: <Icons.Home />, text: 'Dashboard' },
-      { id: 'Insight', icon: <Icons.Insight />, text: 'Insight' },
-      { id: 'WellnessJournal', icon: <Icons.WellnessJournal />, text: 'Wellness Journal' },
-      { id: 'MealTracking', icon: <Icons.MealTracking />, text: 'Meal Tracking' },
-      { id: 'JoyMood', icon: <Icons.JoyMood />, text: 'JoyMood' },
-      { id: 'Activities', icon: <Icons.Activities />, text: 'Activities' },
-      { id: 'AIBuddy', icon: <Icons.AIBuddy />, text: 'AI Buddy' },
-      { id: 'Rewards', icon: <Icons.Rewards />, text: 'Rewards' },
-      { id: 'Community', icon: <Icons.Community />, text: 'Community' },
+      { id: 'Dashboard', icon: <Home size={20} />, text: 'Dashboard', path: '/dashboard' },
+      { id: 'Insight', icon: <BarChart2 size={20} />, text: 'Insight', path: '/insights' },
+      { id: 'WellnessJournal', icon: <BookOpen size={20} />, text: 'Wellness Journal', path: '/wellness-journal' },
+      { id: 'MealTracking', icon: <Coffee size={20} />, text: 'Meal Tracking', path: '/meal-tracking' },
+      { id: 'JoyMood', icon: <Smile size={20} />, text: 'JoyMood', path: '/mood' },
+      { id: 'Activities', icon: <Zap size={20} />, text: 'Activities', path: '/activities' },
+      { id: 'AIBuddy', icon: <Bot size={20} />, text: 'AI Buddy', path: '/ai-buddy' },
+      { id: 'Rewards', icon: <Gift size={20} />, text: 'Rewards', path: '/rewards' },
+      { id: 'Community', icon: <Users size={20} />, text: 'Community', path: '/community' },
     ];
   
     return (
@@ -54,10 +74,12 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, activePage, onNavClick }) => {
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="bg-gray-100 flex flex-col h-screen py-4 px-4 sticky top-0"
       >
-          <div className={`flex items-center h-16 shrink-0 ${isCollapsed ? 'justify-center' : 'pl-2'}`}>
+          <div 
+              className={`flex items-center h-16 shrink-0 ${isCollapsed ? 'justify-center' : 'pl-2'} cursor-pointer hover:bg-gray-50 rounded-lg transition-colors duration-200`}
+              onClick={() => onNavClick('Landing')}
+          >
                <div 
-                   className="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl cursor-pointer hover:from-green-500 hover:to-blue-600 transition-all duration-200 shadow-lg"
-                   onClick={() => onNavClick('Landing')}
+                   className="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl hover:from-green-500 hover:to-blue-600 transition-all duration-200 shadow-lg"
                >
                    K
                </div>
@@ -65,8 +87,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, activePage, onNavClick }) => {
                   {!isCollapsed && (
                       <motion.div 
                           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                          className="ml-3 cursor-pointer"
-                          onClick={() => onNavClick('Landing')}
+                          className="ml-3"
                       >
                           <h1 className="text-md font-bold text-gray-800 hover:text-green-600 transition-colors duration-200">Kawkaw Track</h1>
                           <p className="text-xs text-gray-500">Wellness Platform</p>
@@ -75,7 +96,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, activePage, onNavClick }) => {
               </AnimatePresence>
           </div>
         
-          <nav className="flex-1 mt-8 space-y-1">
+          <nav className="mt-8 space-y-1">
               {navItems.map(item => (
                   <NavItem 
                       key={item.id}
@@ -83,24 +104,42 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, activePage, onNavClick }) => {
                       text={item.text}
                       active={activePage === item.id}
                       isCollapsed={isCollapsed}
-                      onClick={(e) => { e.preventDefault(); onNavClick(item.id); }}
+                      to={item.path}
                   />
               ))}
-              
-              <div className="border-t my-2"></div>
-              
-              <NavItem 
-                  icon={isCollapsed ? <Icons.ChevronRight /> : <Icons.ChevronLeft />} 
-                  text={isCollapsed ? "Show" : "Hide"}
-                  isCollapsed={isCollapsed} 
-                  onClick={(e) => { e.preventDefault(); setIsCollapsed(!isCollapsed); }}
-              />
           </nav>
           
-          {/* Settings and Support */}
-          <div className="mt-auto space-y-1">
-              <NavItem icon={<Icons.HelpCircle />} text="Support" isCollapsed={isCollapsed} onClick={(e) => { e.preventDefault(); onNavClick('Support'); }}/>
-              <NavItem icon={<Icons.Settings />} text="Settings" isCollapsed={isCollapsed} onClick={(e) => { e.preventDefault(); onNavClick('Settings'); }}/>
+          {/* Bottom Section */}
+          <div className="mt-auto">
+              <div className="border-t my-2"></div>
+              
+              <div 
+                  className={`flex items-center ${isCollapsed ? 'justify-center' : ''} p-3 my-1 rounded-lg transition-colors duration-200 relative group text-gray-600 hover:bg-gray-100 cursor-pointer`}
+                  onClick={() => setIsCollapsed(!isCollapsed)}
+              >
+                  <span className={isCollapsed ? '' : 'flex-shrink-0'}>
+                      {isCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+                  </span>
+                  <AnimatePresence>
+                  {!isCollapsed && (
+                      <motion.span 
+                          initial={{ opacity: 0, width: 0 }}
+                          animate={{ opacity: 1, width: 'auto', marginLeft: '1rem' }}
+                          exit={{ opacity: 0, width: 0, marginLeft: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="font-semibold overflow-hidden whitespace-nowrap"
+                      >
+                          {isCollapsed ? "Show" : "Hide"}
+                      </motion.span>
+                  )}
+                  </AnimatePresence>
+              </div>
+
+              {/* Settings and Support */}
+              <div className="space-y-1">
+                  <NavItem icon={<HelpCircle size={20} />} text="Support" to="/support" isCollapsed={isCollapsed} active={activePage === 'Support'}/>
+                  <NavItem icon={<Settings size={20} />} text="Settings" to="/settings" isCollapsed={isCollapsed} active={activePage === 'Settings'}/>
+              </div>
           </div>
       </motion.div>
     );

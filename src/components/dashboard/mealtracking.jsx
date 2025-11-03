@@ -8,6 +8,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import { formatTimestamp } from '../../utils/dateUtils';
 
 /**
  * MealTracking.jsx — Two-card layout
@@ -342,7 +343,7 @@ export default function MealTracking() {
     })));
     if (!rows.length) return;
     const csv = toCSV(rows);
-    download(`meals-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+    download(`meals-${formatTimestamp(new Date())}.csv`, csv);
   };
 
   const onUpdateMood = (mealKey, which, value) => {
@@ -484,3 +485,4 @@ export default function MealTracking() {
     </div>
   );
 }
+

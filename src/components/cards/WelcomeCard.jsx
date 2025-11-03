@@ -11,22 +11,48 @@ import {
   FaTwitter,
   FaInstagram,
   FaLinkedin,
+  FaYoutube,
   FaArrowLeft,
   FaTimes,
-  FaRobot
+  FaRobot,
+  FaEdit,
+  FaSave
 } from 'react-icons/fa';
+import { SiTiktok } from 'react-icons/si';
 import { useAuth } from '../../contexts/AuthContext';
 import { demoUser } from '../../data/demo-user-data';
+import TriviaCard from './TriviaCard';
 
 const WelcomeCard = ({ onTogglePanel }) => {
   // Panels swapped: User Profile on left, Nutrients on right
-  const { user, isDemoMode } = useAuth();
+  const { user, isDemoMode, isLoading } = useAuth();
   const [motivationalQuote, setMotivationalQuote] = useState('');
   const [welcomeGreeting, setWelcomeGreeting] = useState('');
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
   
-  // Use demo user data if in demo mode, otherwise use authenticated user
+  // Avatar state for real-time updates
+  const [avatarUrl, setAvatarUrl] = useState('');
+  
+  // Social media state
+  const [socialMedia, setSocialMedia] = useState({
+    facebook: '',
+    twitter: '',
+    instagram: '',
+    linkedin: '',
+    youtube: '',
+    tiktok: ''
+  });
+  
+  // Use demo user data if in demo mode, otherwise use authenticated user from UserContext, fallback to AuthContext user
   const currentUser = isDemoMode ? demoUser : user;
+  
+  // Initialize avatar URL from current user
+  useEffect(() => {
+    if (currentUser?.avatar) {
+      setAvatarUrl(currentUser.avatar);
+    }
+  }, [currentUser]);
   
   // AI-generated welcome greetings that change on refresh
   const welcomeGreetings = [
@@ -76,14 +102,66 @@ const WelcomeCard = ({ onTogglePanel }) => {
     const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
     setMotivationalQuote(randomQuote);
   }, []); // Empty dependency array ensures this runs on every component mount/refresh
+
+  // Handle social media input changes
+  const handleSocialMediaChange = (platform, value) => {
+    setSocialMedia(prev => ({
+      ...prev,
+      [platform]: value
+    }));
+  };
+
+  // Handle save social media settings
+  const handleSaveSocialMedia = () => {
+    // Here you would typically save to backend/context
+    console.log('Saving profile settings:', {
+      avatar: avatarUrl,
+      socialMedia: socialMedia
+    });
+    setIsEditMode(false);
+    // You can add API call here to save the data
+  };
+
+  // Handle edit mode toggle
+  const handleEditProfile = () => {
+    setIsEditMode(true);
+  };
+
+  // Handle avatar upload
+  const handleAvatarUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      // Create a preview URL for immediate display
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setAvatarUrl(e.target.result);
+      };
+      reader.readAsDataURL(file);
+      
+      // Here you would typically upload to your backend
+      // For now, we'll just update the local state for real-time preview
+    }
+  };
+
+  // Handle avatar URL change (for direct URL input)
+  const handleAvatarUrlChange = (url) => {
+    setAvatarUrl(url);
+  };
+
+
   
   return (
     <>
       <div className="bg-gradient-to-br from-emerald-400/25 to-teal-400/25 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-emerald-200">
         {/* Header with greeting */}
         <div className="mb-6">
-          <h2 className="text-3xl font-bold text-gray-800 mb-2">{welcomeGreeting}, {currentUser?.name || 'User'}!</h2>
-          <p className="text-lg text-gray-700 italic">{motivationalQuote}</p>
+          <h2 className="text-3xl font-bold text-gray-800 mb-2">
+            {welcomeGreeting}, {
+              isLoading ? 'Loading...' : 
+              (currentUser?.full_name || currentUser?.name || currentUser?.email?.split('@')[0] || 'User')
+            }!
+          </h2>
+          <p className="text-lg text-gray-700 ">{motivationalQuote}</p>
         </div>
         
         {/* Two cards layout */}
@@ -94,7 +172,7 @@ const WelcomeCard = ({ onTogglePanel }) => {
               {/* Avatar - Centered */}
               <div className="flex flex-col items-center">
                 <img 
-                  src={currentUser?.avatar || 'https://via.placeholder.com/150'} 
+                  src={avatarUrl || currentUser?.avatar || 'https://via.placeholder.com/150'} 
                   alt="User Avatar" 
                   className="w-[195px] h-[195px] rounded-full border-4 border-emerald-300 shadow-lg cursor-pointer hover:scale-105 transition-transform duration-200"
                   onClick={() => setShowProfileModal(true)}
@@ -168,6 +246,11 @@ const WelcomeCard = ({ onTogglePanel }) => {
                   </div>
                 ))}
               </div>
+              
+              {/* Trivia Card */}
+              <div className="mt-6">
+                <TriviaCard />
+              </div>
             </div>
 
             {/* AI Analysis */}
@@ -188,23 +271,31 @@ const WelcomeCard = ({ onTogglePanel }) => {
         </div>
       </div>
 
-      {/* Profile Modal */}
+      {/* Enhanced Profile Modal with Social Media Settings */}
       {showProfileModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200">
               <div className="flex items-center space-x-3">
                 <button
-                  onClick={() => setShowProfileModal(false)}
+                  onClick={() => {
+                    setShowProfileModal(false);
+                    setIsEditMode(false);
+                  }}
                   className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                 >
                   <FaArrowLeft className="text-gray-600 text-lg" />
                 </button>
-                <h2 className="text-xl font-bold text-gray-800">User Profile</h2>
+                <h2 className="text-xl font-bold text-gray-800">
+                  {isEditMode ? 'Edit Profile' : 'User Profile'}
+                </h2>
               </div>
               <button
-                onClick={() => setShowProfileModal(false)}
+                onClick={() => {
+                  setShowProfileModal(false);
+                  setIsEditMode(false);
+                }}
                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
               >
                 <FaTimes className="text-gray-600 text-lg" />
@@ -215,12 +306,47 @@ const WelcomeCard = ({ onTogglePanel }) => {
             <div className="p-6">
               {/* Avatar Section */}
               <div className="flex flex-col items-center mb-6">
-                <img
-                  src={currentUser?.avatar || 'https://via.placeholder.com/150'}
-                  alt="User Avatar"
-                  className="w-32 h-32 rounded-full border-4 border-emerald-300 shadow-lg mb-4"
-                />
-                <h3 className="text-2xl font-bold text-gray-800">{currentUser?.name || 'User'}</h3>
+                <div className="relative">
+                  <img
+                    src={avatarUrl || currentUser?.avatar || 'https://via.placeholder.com/150'}
+                    alt="User Avatar"
+                    className="w-32 h-32 rounded-full border-4 border-emerald-300 shadow-lg mb-4"
+                  />
+                  {isEditMode && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded-full">
+                      <label className="cursor-pointer text-white text-sm font-medium hover:text-emerald-200 transition-colors">
+                        <FaEdit className="text-lg mb-1" />
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleAvatarUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  )}
+                </div>
+                
+                {isEditMode && (
+                  <div className="w-full max-w-sm mb-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Or enter avatar URL:
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://example.com/avatar.jpg"
+                      value={avatarUrl}
+                      onChange={(e) => handleAvatarUrlChange(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors text-sm"
+                    />
+                  </div>
+                )}
+                
+                <h3 className="text-2xl font-bold text-gray-800">
+                  {isLoading ? 'Loading...' : 
+                    (currentUser?.full_name || currentUser?.name || currentUser?.email?.split('@')[0] || 'User')
+                  }
+                </h3>
                 <p className="text-gray-600">Wellness Enthusiast</p>
               </div>
 
@@ -237,7 +363,7 @@ const WelcomeCard = ({ onTogglePanel }) => {
               </div>
 
               {/* User Info */}
-              <div className="space-y-4">
+              <div className="space-y-4 mb-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
                   <div className="bg-gray-50 rounded-lg px-4 py-2 text-gray-800">
@@ -258,25 +384,175 @@ const WelcomeCard = ({ onTogglePanel }) => {
                 </div>
               </div>
 
+              {/* Social Media Settings Section */}
+              <div className="border-t border-gray-200 pt-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold text-gray-800">Social Media Links</h3>
+                  {!isEditMode && (
+                    <button
+                      onClick={handleEditProfile}
+                      className="flex items-center space-x-2 text-emerald-600 hover:text-emerald-700 transition-colors"
+                    >
+                      <FaEdit className="text-sm" />
+                      <span className="text-sm">Edit</span>
+                    </button>
+                  )}
+                </div>
+
+                {isEditMode ? (
+                  /* Edit Mode - Input Fields */
+                  <div className="space-y-4">
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <FaFacebook className="text-blue-600" />
+                        <span>Facebook</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://facebook.com/yourprofile"
+                        value={socialMedia.facebook}
+                        onChange={(e) => handleSocialMediaChange('facebook', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <FaTwitter className="text-blue-400" />
+                        <span>Twitter</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://twitter.com/yourhandle"
+                        value={socialMedia.twitter}
+                        onChange={(e) => handleSocialMediaChange('twitter', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <FaInstagram className="text-pink-600" />
+                        <span>Instagram</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://instagram.com/yourprofile"
+                        value={socialMedia.instagram}
+                        onChange={(e) => handleSocialMediaChange('instagram', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <FaLinkedin className="text-blue-700" />
+                        <span>LinkedIn</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://linkedin.com/in/yourprofile"
+                        value={socialMedia.linkedin}
+                        onChange={(e) => handleSocialMediaChange('linkedin', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <FaYoutube className="text-red-600" />
+                        <span>YouTube</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://youtube.com/c/yourchannel"
+                        value={socialMedia.youtube}
+                        onChange={(e) => handleSocialMediaChange('youtube', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2">
+                        <SiTiktok className="text-black" />
+                        <span>TikTok</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://tiktok.com/@yourhandle"
+                        value={socialMedia.tiktok}
+                        onChange={(e) => handleSocialMediaChange('tiktok', e.target.value)}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  /* View Mode - Display Links */
+                  <div className="space-y-3">
+                    {[
+                      { platform: 'facebook', icon: FaFacebook, color: 'text-blue-600', label: 'Facebook' },
+                      { platform: 'twitter', icon: FaTwitter, color: 'text-blue-400', label: 'Twitter' },
+                      { platform: 'instagram', icon: FaInstagram, color: 'text-pink-600', label: 'Instagram' },
+                      { platform: 'linkedin', icon: FaLinkedin, color: 'text-blue-700', label: 'LinkedIn' },
+                      { platform: 'youtube', icon: FaYoutube, color: 'text-red-600', label: 'YouTube' },
+                      { platform: 'tiktok', icon: SiTiktok, color: 'text-black', label: 'TikTok' }
+                    ].map(({ platform, icon: Icon, color, label }) => (
+                      <div key={platform} className="flex items-center justify-between py-2">
+                        <div className="flex items-center space-x-3">
+                          <Icon className={`${color} text-lg`} />
+                          <span className="text-gray-700">{label}</span>
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {socialMedia[platform] || 'Not set'}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {/* Action Buttons */}
               <div className="flex space-x-3 mt-6">
-                <button
-                  onClick={() => setShowProfileModal(false)}
-                  className="flex-1 bg-emerald-600 text-white py-2 px-4 rounded-lg hover:bg-emerald-700 transition-colors"
-                >
-                  Edit Profile
-                </button>
-                <button
-                  onClick={() => setShowProfileModal(false)}
-                  className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors"
-                >
-                  Close
-                </button>
+                {isEditMode ? (
+                  <>
+                    <button
+                      onClick={handleSaveSocialMedia}
+                      className="flex-1 bg-emerald-600 text-white py-2 px-4 rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center space-x-2"
+                    >
+                      <FaSave className="text-sm" />
+                      <span>Save Changes</span>
+                    </button>
+                    <button
+                      onClick={() => setIsEditMode(false)}
+                      className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={handleEditProfile}
+                      className="flex-1 bg-emerald-600 text-white py-2 px-4 rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center space-x-2"
+                    >
+                      <FaEdit className="text-sm" />
+                      <span>Edit Profile</span>
+                    </button>
+                    <button
+                      onClick={() => setShowProfileModal(false)}
+                      className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors"
+                    >
+                      Close
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
         </div>
       )}
+
+
     </>
   );
 };

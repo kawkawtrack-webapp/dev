@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatDate, formatTime } from '../utils';
 import { InlineLoader } from '../components/LoadingSpinner';
 import { 
   // Core icons
@@ -1417,8 +1418,8 @@ const WellnessJournalPage = () => {
       const newEntry = {
         id: generateId(),
         ...currentEntry,
-        date: new Date().toISOString().split('T')[0],
-        time: new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' }),
+        date: formatDate(new Date()),
+        time: formatTime(new Date()),
         wordCount: currentEntry.content.trim().split(/\s+/).length,
         tags: currentEntry.tags.filter(tag => tag.trim() !== '')
       };

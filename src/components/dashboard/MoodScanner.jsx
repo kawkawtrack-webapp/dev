@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { analyzeEmotion, analyzeEmotionFromVideo, EMOTIONS, getEmotionRecommendations } from '../../services/emotionDetection';
 import { analyzeMoodWithAgentix } from '../../services/agentixService';
+import { formatTimestamp } from '../../utils/dateUtils';
 
 const MoodScanner = () => {
   const [currentMode, setCurrentMode] = useState('select'); // 'select', 'camera', 'upload', 'results'
@@ -387,7 +388,7 @@ const MoodScanner = () => {
         {/* Analysis Metadata */}
         <div className="bg-surface-variant rounded-theme p-3 text-xs text-text-tertiary">
           <div className="flex items-center justify-between">
-            <span>Analysis completed at {new Date(analysisResult.timestamp).toLocaleTimeString()}</span>
+            <span>Analysis completed at {formatTimestamp(analysisResult.timestamp)}</span>
             <span className="flex items-center gap-1">
               <Clock className="w-3 h-3" />
               {analysisResult.metadata?.processingTime || '1.5s'}

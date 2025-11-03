@@ -3,7 +3,7 @@
  * Integrates with backend nutrition APIs (Malaysian + International)
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 // Configuration constants
 const CONFIG = {
@@ -346,3 +346,4 @@ class NutritionApiService {
 }
 
 export default new NutritionApiService();
+

@@ -29,7 +29,7 @@ from .agents import (
 )
 
 # Backward compatibility - keep the old emotion detection service import
-from .emotion_detection_service import EmotionDetectionService as LegacyEmotionDetectionService
+# from .emotion_detection_service import EmotionDetectionService as LegacyEmotionDetectionService
 
 __all__ = [
     # AI & ML

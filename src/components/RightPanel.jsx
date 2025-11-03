@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import {
+  Rocket,
+  Smile,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Sparkle,
+  Activity,
+} from 'lucide-react';
 
 import NewMoodScannerModal from './modals/NewMoodScannerModal';
 
@@ -11,7 +19,7 @@ const UpgradeCard = () => (
         className="p-4 bg-[#76c14b]/10 rounded-lg text-center mb-4"
     >
         <div className="w-12 h-12 bg-[#76c14b]/20 text-[#76c14b] rounded-full flex items-center justify-center mx-auto">
-            <Icons.Rocket />
+            <Rocket />
         </div>
         <h4 className="font-bold mt-3">Upgrade to Pro</h4>
         <p className="text-xs mt-1">Get access to all features and premium content.</p>
@@ -27,7 +35,7 @@ const MoodTracker = () => {
 
     return (
         <div className="mt-4">
-            <h3 className="font-semibold mb-2 flex items-center text-text-primary"><Icons.JoyMood className="mr-2 text-warning"/>Mood Tracker</h3>
+            <h3 className="font-semibold mb-2 flex items-center text-text-primary"><Smile className="mr-2 text-warning"/>Mood Tracker</h3>
             <p className="text-sm text-text-secondary mb-4">How are you feeling today?</p>
             <div className="grid grid-cols-3 gap-2">
                 {moods.map(m => (
@@ -61,7 +69,7 @@ const MoodTracker = () => {
     );
 };
 
-const Calendar = () => {
+const CalendarComponent = () => {
     const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     const dates = [30, 31, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 1, 2, 3];
     const today = 12;
@@ -69,7 +77,7 @@ const Calendar = () => {
     return (
         <div className="mt-4">
             <div className="flex items-center justify-between mb-2">
-                <h3 className="font-semibold flex items-center text-text-primary"><Icons.Calendar className="mr-2" />October 2025</h3>
+                <h3 className="font-semibold flex items-center text-text-primary"><Calendar className="mr-2" />October 2025</h3>
             </div>
             <div className="grid grid-cols-7 gap-y-2 text-center text-xs text-text-tertiary">
                 {days.map((day, index) => <div key={`day-${index}`}>{day}</div>)}
@@ -102,7 +110,7 @@ const RightPanel = () => {
         <motion.div 
             animate={{ width: isOpen ? '24rem' : '5rem' }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="bg-surface rounded-theme flex flex-col py-4 px-3 shadow-theme border border-surface-border relative"
+            className="bg-gray-100 rounded-theme flex flex-col py-4 px-3 shadow-theme border border-surface-border relative"
             style={{ minHeight: '400px' }}
         >
             {/* Toggle Button - Similar to Sidebar */}
@@ -112,7 +120,7 @@ const RightPanel = () => {
                     className={`flex items-center ${!isOpen ? 'justify-center' : ''} p-3 my-1 rounded-lg transition-colors duration-200 relative group w-full text-gray-600 hover:bg-gray-100`}
                 >
                     <span className={!isOpen ? '' : 'flex-shrink-0'}>
-                        {isOpen ? <Icons.ChevronRight /> : <Icons.ChevronLeft />}
+                        {isOpen ? <ChevronRight /> : <ChevronLeft />}
                     </span>
                     <AnimatePresence>
                         {isOpen && (
@@ -154,7 +162,7 @@ const RightPanel = () => {
                             }`}
                             title="Calendar"
                         >
-                            <Icons.Calendar className="w-6 h-6" />
+                            <Calendar style={{ fontSize: '36px' }} />
                             <span className="text-[10px] font-semibold mt-0.5">12</span>
                         </button>
 
@@ -167,7 +175,7 @@ const RightPanel = () => {
                             }`}
                             title="Mood Tracker"
                         >
-                            <Icons.JoyMood className="w-6 h-6" />
+                            <Smile style={{ fontSize: '36px' }} />
                             <span className="text-sm">😊</span>
                         </button>
 
@@ -180,7 +188,7 @@ const RightPanel = () => {
                             }`}
                             title="AI Insights"
                         >
-                            <Icons.Sparkle className="w-6 h-6" />
+                            <Sparkle style={{ fontSize: '36px' }} />
                             <span className="text-[9px] font-semibold mt-0.5">AI</span>
                         </button>
 
@@ -193,7 +201,7 @@ const RightPanel = () => {
                             }`}
                             title="Events"
                         >
-                            <Icons.Activities className="w-6 h-6" />
+                            <Activity className="w-6 h-6" />
                             <span className="text-[9px] font-semibold mt-0.5">Events</span>
                         </button>
 
@@ -240,7 +248,7 @@ const RightPanel = () => {
                         
                         <div id="ai-section" className="mt-4 border-t border-surface-border pt-4">
                             <h3 className="font-semibold mb-2 flex items-center text-text-primary">
-                                <Icons.Sparkle className="mr-2 text-danger"/>AI Insights
+                                <Sparkle className="mr-2 text-danger"/>AI Insights
                             </h3>
                             <div className="text-sm text-text-secondary bg-surface-hover p-3 rounded-theme space-y-2">
                                 <p><strong className="text-text-primary">Nutrition:</strong> Your mood seems lower on days with less protein. Try Greek yogurt or almonds.</p>
@@ -256,7 +264,7 @@ const RightPanel = () => {
                         <div className="border-t border-surface-border my-4"></div>
 
                         <div id="calendar-section">
-                            <Calendar />
+                            <CalendarComponent />
                         </div>
 
                         <div id="events-section" className="mt-4">

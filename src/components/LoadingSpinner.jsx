@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import LoadingScreen from './LoadingScreen';
 
 const LoadingSpinner = ({ 
   size = 'medium', 
-  text = 'Loading...', 
+  text = 'Loading...',
   fullScreen = false,
   className = '' 
 }) => {
@@ -50,13 +51,9 @@ const LoadingSpinner = ({
   );
 };
 
-// Page Loading Component - for full page loading states
-export const PageLoader = ({ text = 'Loading page...' }) => (
-  <LoadingSpinner 
-    size="large" 
-    text={text} 
-    className="min-h-[400px]" 
-  />
+// Page Loading Component - for full page loading states with Lottie animation
+export const PageLoader = ({ text = 'Loading your wellness journey...' }) => (
+  <LoadingScreen message={text} />
 );
 
 // Inline Loading Component - for smaller loading states

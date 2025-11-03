@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import { Search, Sun, Moon, Bell, Settings, UserCircle, Star, Sparkle, Utensils, Smile, Bot } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
-import mealIcon from "../assets/meal.png";
-import moodIcon from "../assets/mood.png";
-import AIicon from "../assets/ai.png";
 import MealScannerModal from './MealScannerModal';
 import AvatarSettingsModal from './AvatarSettingsModal';
 import NewMoodScannerModal from './modals/NewMoodScannerModal';
 import AIBuddyChatModal from './modals/AIBuddyChatModal';
+import { formatTimestamp } from '../utils/dateUtils';
 
 
 const Header = ({ onLogout, onNavClick }) => {
@@ -105,7 +103,7 @@ const Header = ({ onLogout, onNavClick }) => {
     <>
       <header className="flex items-center justify-between h-20 px-8 bg-surface/80 backdrop-blur-sm sticky top-0 z-20 border-b border-surface-border">
         <div className="relative">
-          <Icons.Search className="absolute top-1/2 left-4 -translate-y-1/2 text-text-tertiary" />
+          <Search className="absolute top-1/2 left-4 -translate-y-1/2 text-text-tertiary" />
           <input
             type="text"
             placeholder="Search..."
@@ -119,9 +117,9 @@ const Header = ({ onLogout, onNavClick }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsFoodScannerOpen(true)}
-            className="btn btn--success btn--xl"
+            className="btn btn--xl bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white"
           >
-            <img src={mealIcon} alt="" className="btn-icon mr-2" />
+            <Utensils style={{ fontSize: '60px' }} className="btn-icon mr-2 text-white hover:text-gray-200" />
             Meal Scanner
           </motion.button>
 
@@ -129,9 +127,9 @@ const Header = ({ onLogout, onNavClick }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsNewMoodScannerOpen(true)}
-            className="btn btn--secondary btn--xl"
+            className="btn btn--xl bg-gradient-to-r from-purple-400 to-pink-500 hover:from-purple-500 hover:to-pink-600 text-white"
           >
-            <img src={moodIcon} alt="" className="btn-icon mr-2" />
+            <Smile style={{ fontSize: '60px' }} className="btn-icon mr-2 text-white hover:text-gray-200" />
             Mood Scanner
           </motion.button>
 
@@ -139,9 +137,9 @@ const Header = ({ onLogout, onNavClick }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsAIAssistantOpen(true)}
-            className="btn btn--primary btn--xl"
+            className="btn btn--xl bg-gradient-to-r from-indigo-400 to-purple-500 hover:from-indigo-500 hover:to-purple-600 text-white"
           >
-            <img src={AIicon} alt="" className="btn-icon mr-2" />
+            <Bot style={{ fontSize: '60px' }} className="btn-icon mr-2 text-white hover:text-gray-200" />
             AI Buddy
           </motion.button>
         </div>
@@ -154,7 +152,7 @@ const Header = ({ onLogout, onNavClick }) => {
             onClick={toggleTheme}
             className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme"
           >
-            {isDarkMode ? <Icons.Sun /> : <Icons.Moon />}
+            {isDarkMode ? <Sun /> : <Moon />}
           </motion.button>
 
           <div className="relative" ref={notificationRef}>
@@ -164,7 +162,7 @@ const Header = ({ onLogout, onNavClick }) => {
               onClick={() => setIsNotificationOpen(!isNotificationOpen)}
               className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme relative"
             >
-              <Icons.Bell />
+              <Bell />
               {unreadCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-danger text-on-danger text-xs rounded-full flex items-center justify-center">
                   {unreadCount > 9 ? '9+' : unreadCount}
@@ -226,13 +224,15 @@ const Header = ({ onLogout, onNavClick }) => {
           </div>
 
           <div className="relative" ref={profileRef}>
-            <button onClick={() => setIsProfileOpen(!isProfileOpen)}>
-              <img
-                className="w-14 h-14 rounded-full object-cover ring-4 ring-success/50 hover:ring-success transition-theme"
-                src={userAvatar}
-                alt="User Avatar"
-              />
-            </button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className="flex items-center gap-3 p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme"
+            >
+              <UserCircle />
+              <span className="hidden md:block text-sm font-medium">{user?.name || 'User'}</span>
+            </motion.button>
             <AnimatePresence>
               {isProfileOpen && (
                 <motion.div 
@@ -249,7 +249,7 @@ const Header = ({ onLogout, onNavClick }) => {
                     }}
                     className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.Settings className="mr-3" /> Avatar Setting
+                    <Settings className="mr-3" /> Avatar Setting
                   </button>
                   <button
                     onClick={() => {
@@ -259,7 +259,7 @@ const Header = ({ onLogout, onNavClick }) => {
                     }}
                     className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.UserCircle className="mr-3" /> User Profile
+                    <UserCircle className="mr-3" /> User Profile
                   </button>
                   <button
                     onClick={() => {
@@ -269,7 +269,7 @@ const Header = ({ onLogout, onNavClick }) => {
                     }}
                     className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.Star className="mr-3" /> Subs Status
+                    <Star className="mr-3" /> Subs Status
                   </button>
                   <button
                     onClick={onLogout}
@@ -401,7 +401,7 @@ const Header = ({ onLogout, onNavClick }) => {
 
                       <div className="p-4 bg-surface-hover rounded-theme">
                         <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                          <Icons.Sparkle className="text-primary" />
+                          <Sparkle className="text-primary" />
                           AI Nutritional Insights
                         </h3>
                         <ul className="space-y-2 text-sm text-text-secondary">
@@ -430,12 +430,12 @@ const Header = ({ onLogout, onNavClick }) => {
                         <h3 className="text-2xl font-bold text-text-primary mb-2">
                           You're feeling {scanResults.mood?.split(' ')[1]}
                         </h3>
-                        <p className="text-text-secondary">Logged at {new Date(scanResults.timestamp).toLocaleTimeString()}</p>
+                        <p className="text-text-secondary">Logged at {formatTimestamp(scanResults.timestamp)}</p>
                       </div>
 
                       <div className="p-4 bg-surface-hover rounded-theme">
                         <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                          <Icons.Sparkle className="text-secondary" />
+                          <Sparkle className="text-secondary" />
                           Personalized Recommendations
                         </h3>
                         <ul className="space-y-3 text-sm text-text-secondary">

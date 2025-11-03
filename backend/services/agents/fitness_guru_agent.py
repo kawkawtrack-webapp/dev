@@ -159,19 +159,15 @@ health concerns, redirect to Health Conscious Guru. Focus on encouraging active,
 
     def __init__(self, api_key: Optional[str] = None):
         """
-        Initialize Fitness Guru Agent
+        Initializes the Fitness Guru Agent.
 
         Args:
             api_key: Gemini API key (defaults to environment variable)
         """
-        self.api_key = api_key or os.getenv(
-            "GEMINI_API_KEY", "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA"
-        )
-
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for Fitness Guru Agent")
 
-        # Configure Gemini
         genai.configure(api_key=self.api_key)
 
         # Initialize model with specific configuration for fitness guru
@@ -676,3 +672,4 @@ def get_fitness_guru_agent() -> FitnessGuruAgent:
         _fitness_guru_agent = FitnessGuruAgent()
 
     return _fitness_guru_agent
+

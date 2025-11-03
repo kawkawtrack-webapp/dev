@@ -15,7 +15,7 @@ const LOG_LEVELS = {
 };
 
 // Current log level (set based on environment)
-const CURRENT_LOG_LEVEL = process.env.NODE_ENV === 'production'
+const CURRENT_LOG_LEVEL = import.meta.env.MODE === 'production'
   ? LOG_LEVELS.ERROR
   : LOG_LEVELS.DEBUG;
 
@@ -132,7 +132,7 @@ class FrontendLogger {
     }
 
     // Send to backend in production (implement as needed)
-    if (process.env.NODE_ENV === 'production' && level === 'ERROR') {
+    if (import.meta.env.MODE === 'production' && level === 'ERROR') {
       this.sendToBackend(logEntry);
     }
   }
@@ -366,8 +366,9 @@ export default logger;
 export { LOG_LEVELS, COLORS };
 
 // Make logger available globally in development
-if (process.env.NODE_ENV === 'development') {
+if (import.meta.env.MODE === 'development') {
   window.logger = logger;
   window.exportLogs = () => logger.exportLogs();
   window.clearLogs = () => logger.clearLogs();
 }
+

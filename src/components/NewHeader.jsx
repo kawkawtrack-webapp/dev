@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import { Search, Sun, Moon, Bell, ChevronDown, User, Settings, HelpCircle, LogOut, Bot, Utensils, Smile } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
-import mealIcon from "../assets/meal.png";
-import moodIcon from "../assets/mood.png";
-import AIicon from "../assets/ai.png";
+import { useAuth } from '../contexts/AuthContext';
 import AvatarSettingsModal from './AvatarSettingsModal';
 import FoodScannerModal from './modals/FoodScannerModal';
 import NewMoodScannerModal from './modals/NewMoodScannerModal';
@@ -13,6 +11,7 @@ import ResultsModal from './modals/ResultsModal';
 
 const NewHeader = ({ onLogout }) => {
   const { isDarkMode, toggleTheme } = useTheme();
+  const { user, isLoading, logout } = useAuth();
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [unreadCount] = useState(3);
@@ -27,10 +26,17 @@ const NewHeader = ({ onLogout }) => {
   const [isResultsModalOpen, setIsResultsModalOpen] = useState(false);
   const [scanResults, setScanResults] = useState(null);
 
-  // Avatar state
+  // Avatar state - use user's avatar from context or fallback
   const [userAvatar, setUserAvatar] = useState(() => {
     return localStorage.getItem('userAvatar') || "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
   });
+
+  // Update avatar when user data changes
+  useEffect(() => {
+    if (user && user.avatar_url) {
+      setUserAvatar(user.avatar_url);
+    }
+  }, [user]);
 
   const notificationRef = useRef(null);
   const profileRef = useRef(null);
@@ -106,7 +112,7 @@ const NewHeader = ({ onLogout }) => {
     <>
       <header className="flex items-center justify-between h-20 px-8 bg-surface/80 backdrop-blur-sm sticky top-0 z-20 border-b border-surface-border">
         <div className="relative">
-          <Icons.Search className="absolute top-1/2 left-4 -translate-y-1/2 text-text-tertiary" />
+          <Search className="absolute top-1/2 left-4 -translate-y-1/2 text-text-tertiary" />
           <input
             type="text"
             placeholder="Search..."
@@ -122,7 +128,7 @@ const NewHeader = ({ onLogout }) => {
             onClick={() => setIsFoodScannerOpen(true)}
             className="btn btn--success btn--xl"
           >
-            <img src={mealIcon} alt="" className="btn-icon mr-2" />
+            <Utensils className="btn-icon mr-2" />
             Meal Scanner
           </motion.button>
 
@@ -132,7 +138,7 @@ const NewHeader = ({ onLogout }) => {
             onClick={() => setIsMoodScannerOpen(true)}
             className="btn btn--secondary btn--xl"
           >
-            <img src={moodIcon} alt="" className="btn-icon mr-2" />
+            <Smile className="btn-icon mr-2" />
             Mood Scanner
           </motion.button>
 
@@ -142,7 +148,7 @@ const NewHeader = ({ onLogout }) => {
             onClick={() => setIsAIAssistantOpen(true)}
             className="btn btn--primary btn--xl"
           >
-            <img src={AIicon} alt="" className="btn-icon mr-2" />
+            <Bot className="btn-icon mr-2" />
             AI Buddy
           </motion.button>
         </div>
@@ -155,7 +161,7 @@ const NewHeader = ({ onLogout }) => {
             onClick={toggleTheme}
             className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme"
           >
-            {isDarkMode ? <Icons.Sun /> : <Icons.Moon />}
+            {isDarkMode ? <Sun /> : <Moon />}
           </motion.button>
 
           <div className="relative" ref={notificationRef}>
@@ -165,7 +171,7 @@ const NewHeader = ({ onLogout }) => {
               onClick={() => setIsNotificationOpen(!isNotificationOpen)}
               className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme relative"
             >
-              <Icons.Bell />
+              <Bell />
               {unreadCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-danger text-on-danger text-xs rounded-full flex items-center justify-center">
                   {unreadCount > 9 ? '9+' : unreadCount}
@@ -234,10 +240,12 @@ const NewHeader = ({ onLogout }) => {
                 className="w-10 h-10 rounded-full object-cover border-2 border-primary"
               />
               <div>
-                <p className="font-semibold text-sm text-text-primary">Alex Turner</p>
+                <p className="font-semibold text-sm text-text-primary">
+                  {user ? user.full_name || user.email : 'Loading...'}
+                </p>
                 <p className="text-xs text-text-secondary">Premium User</p>
               </div>
-              <Icons.ChevronDown className={`transition-transform ${isProfileOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`transition-transform ${isProfileOpen ? 'rotate-180' : ''}`} />
             </motion.button>
 
             <AnimatePresence>
@@ -250,29 +258,36 @@ const NewHeader = ({ onLogout }) => {
                   className="absolute right-0 mt-2 w-64 rounded-theme-lg shadow-theme-lg border z-50 bg-surface border-surface-border"
                 >
                   <div className="p-4 border-b border-surface-border">
-                    <p className="font-semibold text-text-primary">Alex Turner</p>
-                    <p className="text-sm text-text-secondary">alex.turner@example.com</p>
+                    <p className="font-semibold text-text-primary">
+                      {user ? user.full_name || user.email : 'Loading...'}
+                    </p>
+                    <p className="text-sm text-text-secondary">
+                      {user ? user.email : 'Loading...'}
+                    </p>
                   </div>
                   <div className="p-2">
                     <button className="w-full text-left px-3 py-2 rounded-theme-md hover:bg-surface-hover transition-theme flex items-center">
-                      <Icons.User className="mr-3" /> Profile
+                      <User className="mr-3" /> Profile
                     </button>
                     <button 
                       onClick={() => setIsAvatarSettingsOpen(true)}
                       className="w-full text-left px-3 py-2 rounded-theme-md hover:bg-surface-hover transition-theme flex items-center"
                     >
-                      <Icons.Settings className="mr-3" /> Avatar Settings
+                      <Settings className="mr-3" /> Avatar Settings
                     </button>
                     <button className="w-full text-left px-3 py-2 rounded-theme-md hover:bg-surface-hover transition-theme flex items-center">
-                      <Icons.Help className="mr-3" /> Help & Support
+                      <HelpCircle className="mr-3" /> Help & Support
                     </button>
                   </div>
                   <div className="p-2 border-t border-surface-border">
                     <button 
-                      onClick={onLogout}
+                      onClick={() => {
+                        logout();
+                        onLogout();
+                      }}
                       className="w-full text-left px-3 py-2 rounded-theme-md hover:bg-danger/10 text-danger transition-theme flex items-center"
                     >
-                      <Icons.Logout className="mr-3" /> Logout
+                      <LogOut className="mr-3" /> Logout
                     </button>
                   </div>
                 </motion.div>

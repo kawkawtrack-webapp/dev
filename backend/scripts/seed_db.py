@@ -12,7 +12,7 @@ from db.database import engine
 from models import (
     User, Badge, Meal, MealImage, FoodItem, NutritionData,
     UserHealthMetric, NutritionGoal, DailyNutritionSummary,
-    MoodTracking, WaterIntake, ExerciseActivity, UserBadge, UserPreference
+    MoodTracking, WaterIntake, ExerciseLog, UserBadge, UserPreference
 )
 import hashlib
 
@@ -133,21 +133,20 @@ def seed_database():
         
         # Create sample exercise activities
         exercises = [
-            {"name": "Morning Run", "type": "cardio", "duration": 30, "calories": 300, "intensity": "moderate"},
-            {"name": "Weight Training", "type": "strength", "duration": 45, "calories": 250, "intensity": "high"},
-            {"name": "Yoga Session", "type": "flexibility", "duration": 60, "calories": 150, "intensity": "low"},
-            {"name": "Cycling", "type": "cardio", "duration": 40, "calories": 350, "intensity": "moderate"},
+            {"name": "Morning Run", "type": "cardio", "duration": 30, "calories": 300},
+            {"name": "Weight Training", "type": "strength", "duration": 45, "calories": 250},
+            {"name": "Yoga Session", "type": "flexibility", "duration": 60, "calories": 150},
+            {"name": "Cycling", "type": "cardio", "duration": 40, "calories": 350},
         ]
         
         for i, exercise in enumerate(exercises):
-            exercise_entry = ExerciseActivity(
+            exercise_entry = ExerciseLog(
                 user_id=sample_user.id,
-                activity_name=exercise["name"],
-                activity_type=exercise["type"],
+                exercise_name=exercise["name"],
+                exercise_type=exercise["type"],
                 duration_minutes=exercise["duration"],
                 calories_burned=exercise["calories"],
-                intensity=exercise["intensity"],
-                date=datetime.now() - timedelta(days=i)
+                recorded_at=datetime.now() - timedelta(days=i)
             )
             db.add(exercise_entry)
         

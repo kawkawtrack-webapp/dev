@@ -4,28 +4,28 @@ import base64
 import json
 from typing import Dict, List, Optional
 from PIL import Image
-import google.generativeai as genai
+
+# LangChain imports
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.output_parsers import StrOutputParser
+
 from ..nutrition.malaysian_food_database import malaysian_food_db, SpiceLevel, MealType
 from ..edamam_client import EdamamClient
 
 
 class GeminiMealRecognitionService:
     """
-    Meal recognition service using Google Gemini AI for food analysis
+    Meal recognition service using LangChain Google Gemini AI for food analysis
     """
 
     def __init__(self):
-        self.api_key = os.getenv(
-            "GEMINI_API_KEY", "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA"
-        )
+        self.api_key = os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY environment variable is required")
 
         # Use model from environment variable or default to the configured one
-        self.model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-
-        # Configure Gemini
-        genai.configure(api_key=self.api_key)
+        self.model_name = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 
         # Initialize Edamam Client
         self.edamam_client = EdamamClient(
@@ -33,16 +33,19 @@ class GeminiMealRecognitionService:
             app_key=os.getenv("EDAMAM_APP_KEY")
         )
 
-        # Initialize Gemini model
-        self.model = genai.GenerativeModel(
-            model_name=self.model_name,
-            generation_config={
-                "temperature": 0.3,
-                "top_p": 0.8,
-                "top_k": 40,
-                "max_output_tokens": 8192,
-            },
+        # Initialize LangChain ChatGoogleGenerativeAI for vision tasks
+        self.llm = ChatGoogleGenerativeAI(
+            model=self.model_name,
+            google_api_key=self.api_key,
+            temperature=0.3,
+            top_p=0.8,
+            top_k=40,
+            max_output_tokens=8192,
+            convert_system_message_to_human=True
         )
+
+        # Initialize output parser
+        self.output_parser = StrOutputParser()
 
     def analyze_meal_image(self, image_data: bytes) -> Dict:
         """
@@ -339,17 +342,31 @@ class GeminiMealRecognitionService:
 
             print(f"🤖 Gemini AI Analysis Request - ID: {unique_id}")
 
-            # Prepare image for Gemini
-            image_part = {"mime_type": "image/jpeg", "data": buffered.getvalue()}
+            # Prepare image for LangChain vision
+            import base64
+            image_base64 = base64.b64encode(buffered.getvalue()).decode()
+            
+            # Create vision message for LangChain
+            message = HumanMessage(
+                content=[
+                    {"type": "text", "text": prompt_with_unique},
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:image/jpeg;base64,{image_base64}"
+                        }
+                    }
+                ]
+            )
 
-            # Generate content with image and prompt with retry logic
+            # Generate content with image and prompt using LangChain with retry logic
             max_retries = 2
             retry_delay = 5  # seconds
             
             for attempt in range(max_retries + 1):
                 try:
-                    print(f"🔄 Attempt {attempt + 1}/{max_retries + 1} for Gemini AI request")
-                    response = self.model.generate_content([prompt_with_unique, image_part])
+                    print(f"🔄 Attempt {attempt + 1}/{max_retries + 1} for LangChain Gemini AI request")
+                    response = self.llm.invoke([message])
                     break  # Success, exit retry loop
                 except Exception as e:
                     error_message = str(e)
@@ -369,10 +386,10 @@ class GeminiMealRecognitionService:
                         # Max retries reached
                         raise e
 
-            # Parse the JSON response
-            response_text = response.text.strip()
+            # Parse the JSON response from LangChain
+            response_text = response.content.strip()
 
-            print(f"🤖 Gemini AI Response - ID: {unique_id}")
+            print(f"🤖 LangChain Gemini AI Response - ID: {unique_id}")
             print(f"📄 Response length: {len(response_text)} characters")
             print(f"📝 First 200 chars: {response_text[:200]}...")
 
@@ -599,11 +616,12 @@ class GeminiMealRecognitionService:
             Provide up to 5 most relevant matches.
             """
 
-            # Make API call to Gemini
-            response = self.model.generate_content(prompt)
+            # Make API call using LangChain
+            message = HumanMessage(content=prompt)
+            response = self.llm.invoke([message])
 
-            # Parse the response
-            response_text = response.text
+            # Parse the response from LangChain
+            response_text = response.content
 
             # Clean up the response text
             if response_text.startswith("```json"):
@@ -645,16 +663,30 @@ class GeminiMealRecognitionService:
             For example: 150
             """
 
-            # Make API call to Gemini
+            # Make API call using LangChain
             try:
-                # Upload image to Gemini
-                image_part = {"mime_type": "image/jpeg", "data": buffered.getvalue()}
+                # Prepare image for LangChain vision
+                import base64
+                image_base64 = base64.b64encode(buffered.getvalue()).decode()
+                
+                # Create vision message for LangChain
+                message = HumanMessage(
+                    content=[
+                        {"type": "text", "text": prompt},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/jpeg;base64,{image_base64}"
+                            }
+                        }
+                    ]
+                )
 
-                # Generate content with image and prompt
-                response = self.model.generate_content([prompt, image_part])
+                # Generate content with image and prompt using LangChain
+                response = self.llm.invoke([message])
 
-                # Extract the response content
-                response_text = response.text.strip()
+                # Extract the response content from LangChain
+                response_text = response.content.strip()
 
                 # Extract number from response
                 weight = float("".join(filter(str.isdigit, response_text)))

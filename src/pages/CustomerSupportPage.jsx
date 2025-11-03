@@ -7,6 +7,7 @@ import {
   MessageSquare, FileText, Settings, Bell, Shield, Zap, Heart,
   Award, Target, Globe, Smartphone, Laptop, Headphones, Coffee
 } from 'lucide-react';
+import { formatTimestamp, formatDate, formatTime } from "../utils/dateUtils";
 
 const CustomerSupportPage = () => {
   // Main navigation state
@@ -1057,3 +1058,4 @@ const CustomerSupportPage = () => {
 };
 
 export default CustomerSupportPage;
+

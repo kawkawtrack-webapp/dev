@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
-import { Icons } from '../assets';
+import { UserCircle, Edit } from 'lucide-react';
 import UserProfileModal from '../components/modals/UserProfileModal';
 
 const UserProfilePage = () => {
@@ -41,7 +41,7 @@ const UserProfilePage = () => {
                   className="w-full h-full rounded-full object-cover"
                 />
               ) : (
-                <Icons.UserCircle className="w-12 h-12 text-white" />
+                <UserCircle className="w-12 h-12 text-white" />
               )}
             </div>
             <div>
@@ -58,7 +58,7 @@ const UserProfilePage = () => {
             onClick={() => setIsModalOpen(true)}
             className="btn btn--primary"
           >
-            <Icons.Edit className="w-4 h-4 mr-2" />
+            <Edit className="w-4 h-4 mr-2" />
             Edit Profile
           </button>
         </div>

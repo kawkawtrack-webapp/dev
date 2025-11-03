@@ -2,6 +2,29 @@
 /* Design System: Playful, clean, airy with rounded corners and soft shadows */
 /* Based on InsightsPage as the reference standard */
 
+[data-theme="tech-fit"] {
+  --primary: #84CC16;
+  --primary-hover: #6aae11;
+  --primary-light: #f1f9e8;
+  --on-primary: #1F2937;
+
+  --accent: #0EA5E9;
+  --accent-hover: #0b8ac9;
+  --accent-light: #e7f6fd;
+  --on-accent: #ffffff;
+
+  --surface: #E5E7EB;
+  --surface-variant: #F9FAFB;
+  --surface-hover: #d1d5db;
+  --surface-border: #9ca3af;
+
+  --text-primary: #1F2937;
+  --text-secondary: #4b5563;
+
+  --background: #F9FAFB;
+  --background-alt: #E5E7EB;
+}
+
 :root {
   /* Color Tokens - Light Theme */
   --primary: #27be5f;

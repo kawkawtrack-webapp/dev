@@ -11,7 +11,7 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
+const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -21,65 +21,60 @@ export const AuthProvider = ({ children }) => {
   // Check for existing token on app load
   useEffect(() => {
     const checkAuthStatus = async () => {
-      const storedToken = localStorage.getItem('access_token');
-      const storedDemoMode = localStorage.getItem('demo_mode');
-      
-      // Check if user was in demo mode
-      if (storedDemoMode === 'true') {
-        const storedProfile = localStorage.getItem('demoUserProfile');
-        const storedAvatar = localStorage.getItem('userAvatar');
+      console.log('🛡️ AuthContext: Starting authentication check...');
+      setIsLoading(true);
+      try {
+        const storedToken = localStorage.getItem('access_token');
+        const storedDemoMode = localStorage.getItem('demo_mode');
         
-        let userWithProfile = demoUser;
-        
-        // Load saved profile data if available
-        if (storedProfile) {
+        console.log('🔍 AuthContext: Retrieved from localStorage', { storedToken, storedDemoMode });
+
+        // Check if user was in demo mode
+        if (storedDemoMode === 'true') {
+          console.log('🎭 AuthContext: Demo mode detected. Logging in as demo user...');
+          await loginAsDemo();
+          // This will be set to false inside loginAsDemo or after it completes
+          console.log('✅ AuthContext: Demo login process initiated.');
+        } else if (storedToken) {
+          console.log('🔑 AuthContext: Token found. Verifying token with server...');
           try {
-            userWithProfile = JSON.parse(storedProfile);
-          } catch (error) {
-            console.error('Error parsing stored profile:', error);
-          }
-        }
-        
-        // Apply avatar if available
-        if (storedAvatar) {
-          userWithProfile = { ...userWithProfile, avatar: storedAvatar };
-        }
-        
-        setUser(userWithProfile);
-        setIsAuthenticated(true);
-        setIsDemoMode(true);
-        setIsLoading(false);
-        return;
-      }
-      
-      if (storedToken) {
-        try {
-          const response = await fetch('/api/auth/profile', {
-            headers: {
-              'Authorization': `Bearer ${storedToken}`
+            const response = await fetch('/api/auth/profile', {
+              headers: {
+                'Authorization': `Bearer ${storedToken}`
+              }
+            });
+            
+            console.log('📡 AuthContext: Server response status:', response.status);
+
+            if (response.ok) {
+              const userData = await response.json();
+              console.log('👤 AuthContext: User data received from server:', userData);
+              const storedAvatar = localStorage.getItem('userAvatar');
+              const userWithAvatar = storedAvatar 
+                ? { ...userData, avatar: storedAvatar }
+                : userData;
+              setUser(userWithAvatar);
+              setToken(storedToken);
+              setIsAuthenticated(true);
+              console.log('✅ AuthContext: User authenticated successfully.');
+            } else {
+              console.warn('⚠️ AuthContext: Token verification failed. Status:', response.status);
+              // Token is invalid, remove it
+              localStorage.removeItem('access_token');
+              setIsAuthenticated(false);
             }
-          });
-          
-          if (response.ok) {
-            const userData = await response.json();
-            const storedAvatar = localStorage.getItem('userAvatar');
-            const userWithAvatar = storedAvatar 
-              ? { ...userData, avatar: storedAvatar }
-              : userData;
-            setUser(userWithAvatar);
-            setToken(storedToken);
-            setIsAuthenticated(true);
-          } else {
-            // Token is invalid, remove it
+          } catch (error) {
+            console.error('❌ AuthContext: Auth check failed with error:', error);
             localStorage.removeItem('access_token');
+            setIsAuthenticated(false);
           }
-        } catch (error) {
-          console.error('Auth check failed:', error);
-          localStorage.removeItem('access_token');
+        } else {
+          console.log('🤷 AuthContext: No token or demo mode found.');
         }
+      } finally {
+        setIsLoading(false);
+        console.log('🏁 AuthContext: Authentication check finished.');
       }
-      
-      setIsLoading(false);
     };
 
     checkAuthStatus();
@@ -99,7 +94,7 @@ export const AuthProvider = ({ children }) => {
   const loginAsDemo = async () => {
     try {
       // First, seed demo data if not exists
-      const seedResponse = await fetch('http://localhost:8000/demo/seed-demo-data', {
+      const seedResponse = await fetch('/api/demo/seed-demo-data', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +114,7 @@ export const AuthProvider = ({ children }) => {
       }
       
       // Fetch comprehensive demo user data from backend
-      const userResponse = await fetch(`http://localhost:8000/demo/user/${demoUserId}`);
+      const userResponse = await fetch(`/api/demo/user/${demoUserId}`);
       
       if (userResponse.ok) {
         const demoData = await userResponse.json();
@@ -223,6 +218,7 @@ export const AuthProvider = ({ children }) => {
       sessionStorage.removeItem('hasRedirectedToDashboard');
       sessionStorage.removeItem('intentionalLandingNavigation');
     }
+    setIsLoading(false); // Ensure loading is false after all operations
   };
 
   const logout = () => {
@@ -255,7 +251,7 @@ export const AuthProvider = ({ children }) => {
         return Promise.resolve(updatedUser);
       } else {
         // In real mode, make API call to update profile
-        const response = await fetch('http://localhost:8000/auth/profile', {
+        const response = await fetch('/api/auth/profile', {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -282,6 +278,33 @@ export const AuthProvider = ({ children }) => {
     setUser(prev => ({ ...prev, avatar: avatarUrl }));
   };
 
+  const register = async (userData) => {
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData)
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        // Auto-login after successful registration
+        if (result.access_token && result.user) {
+          login(result.user, result.access_token);
+        }
+        return result;
+      } else {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Registration failed');
+      }
+    } catch (error) {
+      console.error('Registration error:', error);
+      throw error;
+    }
+  };
+
   const value = {
     user,
     token,
@@ -291,6 +314,7 @@ export const AuthProvider = ({ children }) => {
     login,
     loginAsDemo,
     logout,
+    register,
     updateProfile,
     updateAvatar
   };
@@ -301,3 +325,5 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
+
+export { AuthProvider };

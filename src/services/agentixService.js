@@ -1,6 +1,6 @@
 
 const AGENTIX_API_URL = 'https://api.agentix.ai/v1/vision/analyze';
-const AGENTIX_API_KEY = process.env.REACT_APP_AGENTIX_API_KEY || 'your_fallback_api_key';
+const AGENTIX_API_KEY = import.meta.env.VITE_AGENTIX_API_KEY || 'your_fallback_api_key';
 
 export const analyzeMoodWithAgentix = async (imageData) => {
   try {

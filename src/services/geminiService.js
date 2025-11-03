@@ -6,25 +6,30 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Configuration from environment variables
-const GEMINI_API_KEY =
-  process.env.REACT_APP_GEMINI_API_KEY ||
-  "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA";
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 const GEMINI_MODEL =
-  process.env.REACT_APP_GEMINI_MODEL || "gemini-2.5-flash";
+  import.meta.env.VITE_GEMINI_MODEL || "gemini-2.0-flash";
 
 // Import logger if available
 let logger;
 try {
-  logger = require("../utils/logger").default;
+  // Use dynamic import for logger
+  import("../utils/logger").then(loggerModule => {
+    logger = loggerModule.default;
+  }).catch(() => {
+    // Fallback already set below
+  });
 } catch (e) {
   // Fallback to console if logger not available
-  logger = {
-    info: console.log,
-    error: console.error,
-    warn: console.warn,
-    debug: console.log,
-  };
 }
+
+// Set fallback logger immediately
+logger = {
+  info: console.log,
+  error: console.error,
+  warn: console.warn,
+  debug: console.log,
+};
 
 class GeminiService {
   constructor() {
@@ -36,10 +41,16 @@ class GeminiService {
     this.rateLimitReset = Date.now() + 3600000; // 1 hour from now
 
     if (!this.apiKey) {
-      logger.warn("Gemini API key not configured");
+      logger.error("CRITICAL: Gemini API key is missing. Please set VITE_GEMINI_API_KEY in your .env file.");
+      this.genAI = null;
     } else {
-      this.genAI = new GoogleGenerativeAI(this.apiKey);
-      logger.info(`Gemini service initialized with model: ${this.model}`);
+      try {
+        this.genAI = new GoogleGenerativeAI(this.apiKey);
+        logger.info(`Gemini service initialized with model: ${this.model}`);
+      } catch (e) {
+        logger.error("CRITICAL: Failed to initialize Gemini AI. Check your API key and network.", e);
+        this.genAI = null;
+      }
     }
   }
 
@@ -505,3 +516,5 @@ export const suggestRecipes = (ingredients, restrictions, preferences) =>
 export const getUsageStats = () => geminiService.getUsageStats();
 
 export default geminiService;
+
+

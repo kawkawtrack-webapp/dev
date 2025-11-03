@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
-import { Icons } from '../../assets';
+import { FaCheck, FaUserCircle, FaTimes, FaInfoCircle, FaSpinner } from 'react-icons/fa';
 
 const UserProfileModal = ({ isOpen, onClose, onSave }) => {
   const { user, updateProfile, isDemoMode } = useAuth();
@@ -263,7 +263,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                     <div className="text-sm text-text-secondary">{level.description}</div>
                   </div>
                   {formData.activity_level === level.value && (
-                    <Icons.Check className="w-5 h-5 text-primary" />
+                    <FaCheck className="w-5 h-5 text-primary" />
                   )}
                 </label>
               ))}
@@ -297,7 +297,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                       }}
                     />
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center" style={{display: 'none'}}>
-                      <Icons.UserCircle className="w-8 h-8 text-white" />
+                      <FaUserCircle className="w-8 h-8 text-white" />
                     </div>
                   </button>
                 ))}
@@ -382,7 +382,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                   onClick={onClose}
                   className="text-text-secondary hover:text-text-primary transition-theme"
                 >
-                  <Icons.X className="w-6 h-6" />
+                  <FaTimes className="w-6 h-6" />
                 </button>
               </div>
 
@@ -425,7 +425,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
               {/* Demo Mode Notice */}
               {isDemoMode && (
                 <div className="mb-4 p-3 bg-yellow-100 border border-yellow-400 text-yellow-700 rounded-theme">
-                  <Icons.Info className="w-4 h-4 inline mr-2" />
+                  <FaInfoCircle className="w-4 h-4 inline mr-2" />
                   You're in demo mode. Changes will be saved locally only.
                 </div>
               )}
@@ -456,7 +456,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                     >
                       {isSaving ? (
                         <>
-                          <Icons.Loading className="w-4 h-4 mr-2 animate-spin" />
+                          <FaSpinner className="w-4 h-4 mr-2 animate-spin" />
                           Saving...
                         </>
                       ) : (

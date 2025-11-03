@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import {
     FaGoogle,
     FaFacebook,
@@ -25,7 +26,6 @@ import {
     FaInstagram,
     FaLinkedin,
     FaYoutube,
-    FaPlay,
     FaPhone,
     FaMapMarkerAlt,
     FaRocket,
@@ -38,11 +38,12 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import LoginModal from '../components/modals/LoginModal';
 
-const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
-    const { loginAsDemo, login } = useAuth();
+
+const LandingPage = ({ onLoginClick, onSignupClick }) => {
+    const { login } = useAuth();
+    const navigate = useNavigate();
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
     const [loginModalMode, setLoginModalMode] = useState('login');
-    const [featuresOpen, setFeaturesOpen] = useState(false);
 
     const handleOpenLogin = () => {
         setLoginModalMode('login');
@@ -54,16 +55,11 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
         setIsLoginModalOpen(true);
     };
 
-    // Handle login success from modal
-    const handleLoginSuccess = (userData, accessToken) => {
-        console.log('🎯 LandingPage handleLoginSuccess called');
-        login(userData, accessToken);
+    const handleLoginSuccess = () => {
         setIsLoginModalOpen(false);
-        // Navigate to dashboard
-        if (onNavigate) {
-            onNavigate('Dashboard');
-        }
+        navigate('/dashboard');
     };
+    
 
     const features = [
         {
@@ -253,25 +249,6 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                                     <FaArrowRight />
                                 </button>
                             </div>
-                            <button
-                                onClick={async () => {
-                                    try {
-                                        await loginAsDemo();
-                                        onNavigate('Dashboard');
-                                    } catch (error) {
-                                        console.error('Demo login failed:', error);
-                                    }
-                                }}
-                                className="group flex items-center space-x-3 text-gray-600 hover:text-green-600 transition-colors"
-                            >
-                                <div className="w-12 h-12 bg-green-100 group-hover:bg-green-200 rounded-full flex items-center justify-center transition-colors">
-                                    <FaPlay className="text-green-600 ml-1" />
-                                </div>
-                                <div className="text-left">
-                                    <p className="font-semibold">Start Demo</p>
-                                    <p className="text-sm">Explore without signing up</p>
-                                </div>
-                            </button>
                             <div className="mt-8 flex items-center space-x-8">
                                 <div>
                                     <p className="text-3xl font-bold text-gray-900">50K+</p>
@@ -707,6 +684,8 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                 onLogin={handleLoginSuccess}
             />
 
+
+
             {/* Emphasized Footer */}
             <footer className="bg-gray-900 text-white">
                 {/* Main Footer Content */}
@@ -724,16 +703,16 @@ const LandingPage = ({ onNavigate, onLoginClick, onSignupClick }) => {
                                     Your complete wellness companion powered by AI. Track meals, monitor health, and achieve your fitness goals with personalized insights.
                                 </p>
                                 <div className="flex space-x-4">
-                                    <a href="https://twitter.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
                                         <FaTwitter />
                                     </a>
-                                    <a href="https://facebook.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
                                         <FaFacebook />
                                     </a>
-                                    <a href="https://instagram.com/kawkawtrack" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
                                         <FaInstagram />
                                     </a>
-                                    <a href="https://linkedin.com/company/kawkawtrack" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
                                         <FaLinkedin />
                                     </a>
                                 </div>

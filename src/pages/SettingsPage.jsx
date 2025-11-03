@@ -3,10 +3,11 @@ import {
   Settings, User, Bell, Shield, Palette, Monitor, Moon, Sun,
   MessageCircle, Phone, Mail, Send, Facebook, Twitter, Instagram,
   Linkedin, Youtube, Github, Globe, Camera, Edit3, Save, X,
-  ChevronRight, Toggle, Volume2, VolumeX, Smartphone, Laptop,
+  ChevronRight, ToggleLeft, Volume2, VolumeX, Smartphone, Laptop,
   HelpCircle, FileText, Lock, Eye, EyeOff, Download, Upload,
   CreditCard, Trash2, Plus, Check, AlertTriangle, Info
 } from 'lucide-react';
+import { formatTime } from '../utils/dateUtils';
 
 const SettingsPage = () => {
   // Main navigation state
@@ -107,7 +108,7 @@ const SettingsPage = () => {
         id: chatMessages.length + 1,
         sender: 'user',
         message: newMessage,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: formatTime(new Date())
       };
       setChatMessages([...chatMessages, message]);
       setNewMessage('');

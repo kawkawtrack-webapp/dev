@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Icons } from '../assets';
-import { chat as generateResponse } from "../services/geminiService";
+import { Home, Heart, Activity, Brain, Award, Utensils, Smile, Sparkle, Bot, Lightbulb, ChevronRight, X, User, MessageCircle, Loader2, Send } from 'lucide-react';
+import { chat } from "../services/geminiService";
 
 const AIBuddyPage = () => {
   // Simple timestamp function to avoid potential Date object issues
   const getTimestamp = () => {
-    return "12:00:00"; // Static timestamp to prevent re-render loops
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
   // Stable ID generator to avoid re-render issues
@@ -35,7 +35,7 @@ const AIBuddyPage = () => {
       id: 'overview',
       title: 'Health Overview',
       description: 'Comprehensive view of your wellness progress',
-      icon: <Icons.Home />,
+      icon: <Home />,
       color: 'from-blue-500 to-blue-600',
       bgColor: 'from-blue-50 to-blue-100'
     },
@@ -43,7 +43,7 @@ const AIBuddyPage = () => {
       id: 'nutrition',
       title: 'Nutrition Analysis',
       description: 'Meal patterns and nutritional insights',
-      icon: <Icons.MealTracking />,
+      icon: <Heart />,
       color: 'from-green-500 to-green-600',
       bgColor: 'from-green-50 to-green-100'
     },
@@ -51,7 +51,7 @@ const AIBuddyPage = () => {
       id: 'wellness',
       title: 'Mental Wellness',
       description: 'Mood patterns and mental health tracking',
-      icon: <Icons.JoyMood />,
+      icon: <Brain />,
       color: 'from-purple-500 to-purple-600',
       bgColor: 'from-purple-50 to-purple-100'
     },
@@ -59,7 +59,7 @@ const AIBuddyPage = () => {
       id: 'activities',
       title: 'Activity Insights',
       description: 'Physical activities and fitness achievements',
-      icon: <Icons.Activities />,
+      icon: <Activity />,
       color: 'from-orange-500 to-orange-600',
       bgColor: 'from-orange-50 to-orange-100'
     },
@@ -67,7 +67,7 @@ const AIBuddyPage = () => {
       id: 'insights',
       title: 'AI Recommendations',
       description: 'Personalized suggestions and trends',
-      icon: <Icons.Insight />,
+      icon: <Award />,
       color: 'from-indigo-500 to-indigo-600',
       bgColor: 'from-indigo-50 to-indigo-100'
     }
@@ -108,7 +108,7 @@ const AIBuddyPage = () => {
       
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(healthPrompt);
+      const aiResponse = await chat(healthPrompt);
       
       // Simulate realistic typing delay
       await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
@@ -190,7 +190,7 @@ const AIBuddyPage = () => {
       
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(healthPrompt);
+      const aiResponse = await chat(healthPrompt);
       
       // Simulate realistic typing delay
       await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
@@ -262,7 +262,7 @@ const AIBuddyPage = () => {
               >
                 <div className="flex items-center mb-4">
                   <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center text-white mr-4">
-                    <Icons.MealTracking className="w-6 h-6" />
+                    <Utensils className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="font-bold text-green-800 text-lg">Nutrition Progress</h4>
@@ -293,7 +293,7 @@ const AIBuddyPage = () => {
               >
                 <div className="flex items-center mb-4">
                   <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center text-white mr-4">
-                    <Icons.JoyMood className="w-6 h-6" />
+                    <Smile className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="font-bold text-purple-800 text-lg">Wellness Score</h4>
@@ -325,7 +325,7 @@ const AIBuddyPage = () => {
             >
               <div className="flex items-start">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center text-white mr-4 flex-shrink-0">
-                  <Icons.Sparkle className="w-6 h-6" />
+                  <Sparkle className="w-6 h-6" />
                 </div>
                 <div>
                   <h4 className="font-bold text-indigo-800 text-lg mb-2">AI Recommendation</h4>
@@ -437,7 +437,7 @@ const AIBuddyPage = () => {
         >
           <div className="flex items-center mb-4">
             <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center text-white mr-6 shadow-lg">
-              <Icons.AIBuddy className="w-8 h-8" />
+              <Bot className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">
@@ -463,7 +463,7 @@ const AIBuddyPage = () => {
           >
             <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/50 sticky top-8">
               <div className="flex items-center mb-6">
-                <Icons.Insight className="w-6 h-6 text-indigo-600 mr-3" />
+                <Lightbulb className="w-6 h-6 text-indigo-600 mr-3" />
                 <h2 className="text-xl font-bold text-gray-800">Health Insights</h2>
               </div>
               <div className="space-y-3">
@@ -497,7 +497,7 @@ const AIBuddyPage = () => {
                         </div>
                       </div>
                       {selectedJourney === step.id && (
-                        <Icons.ChevronRight className="w-4 h-4 text-white/80" />
+                        <ChevronRight className="w-4 h-4 text-white/80" />
                       )}
                     </div>
                   </motion.button>
@@ -522,7 +522,7 @@ const AIBuddyPage = () => {
             onClick={() => setIsBuddyPopupOpen(!isBuddyPopupOpen)}
             className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center text-white transition-all duration-300 hover:scale-110 group"
           >
-            <Icons.AIBuddy className="w-8 h-8" />
+            <Bot className="w-8 h-8" />
             <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
           </button>
           
@@ -543,7 +543,7 @@ const AIBuddyPage = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                      <Icons.AIBuddy className="w-5 h-5 text-white" />
+                      <Bot className="w-5 h-5 text-white" />
                     </div>
                     <div>
                       <h3 className="font-bold text-white text-sm">AI Health Assistant</h3>
@@ -554,7 +554,7 @@ const AIBuddyPage = () => {
                     onClick={() => setIsBuddyPopupOpen(false)}
                     className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center text-white transition-colors"
                   >
-                    <Icons.X className="w-4 h-4" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -569,7 +569,7 @@ const AIBuddyPage = () => {
                       transition={{ duration: 0.5 }}
                       className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"
                     >
-                      <Icons.AIBuddy className="w-8 h-8 text-white" />
+                      <Bot className="w-8 h-8 text-white" />
                     </motion.div>
                     <h4 className="text-lg font-bold text-gray-800 mb-2">AI Health Buddy</h4>
                     <p className="text-gray-600 mb-4 text-sm leading-relaxed">
@@ -633,9 +633,9 @@ const AIBuddyPage = () => {
                           : 'bg-gradient-to-br from-indigo-500 to-purple-600 order-2'
                       }`}>
                         {message.type === 'user' ? (
-                          <Icons.User className="w-3 h-3 text-white" />
+                          <User className="w-3 h-3 text-white" />
                         ) : (
-                          <Icons.AIBuddy className="w-3 h-3 text-white" />
+                          <Bot className="w-3 h-3 text-white" />
                         )}
                       </div>
                     </motion.div>
@@ -648,7 +648,7 @@ const AIBuddyPage = () => {
                     className="flex justify-start"
                   >
                     <div className="w-6 h-6 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mr-2">
-                      <Icons.AIBuddy className="w-3 h-3 text-white" />
+                      <Bot className="w-3 h-3 text-white" />
                     </div>
                     <div className="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-white/50 shadow-sm">
                       <div className="flex space-x-1">
@@ -677,7 +677,7 @@ const AIBuddyPage = () => {
                       disabled={isLoading}
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <Icons.MessageCircle className="w-4 h-4 text-gray-400" />
+                      <MessageCircle className="w-4 h-4 text-gray-400" />
                     </div>
                   </div>
                   <button
@@ -686,9 +686,9 @@ const AIBuddyPage = () => {
                     className="px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl hover:from-indigo-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none"
                   >
                     {isLoading ? (
-                      <Icons.Loading className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      <Icons.Send className="w-4 h-4" />
+                      <Send className="w-4 h-4" />
                     )}
                   </button>
                 </div>

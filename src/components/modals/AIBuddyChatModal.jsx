@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Icons } from "../../assets";
-import { chat as generateResponse } from "../../services/geminiService"; // Uses Gemini AI
+import { Bot, User, MessageCircle, Loader2, Send, X } from "lucide-react";
+import { chat } from "../../services/geminiService"; // Uses Gemini AI
 
 const AIBuddyChatModal = ({ isOpen, onClose }) => {
   // Static timestamp function to prevent re-render loops
@@ -66,7 +66,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(currentMessage, healthPrompt);
+      const aiResponse = await chat(currentMessage, healthPrompt);
 
       await new Promise((resolve) =>
         setTimeout(resolve, 1000 + Math.random() * 2000),
@@ -157,7 +157,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(lastFailedMessage, healthPrompt);
+      const aiResponse = await chat(lastFailedMessage, healthPrompt);
 
       await new Promise((resolve) =>
         setTimeout(resolve, 1000 + Math.random() * 2000),
@@ -226,7 +226,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
               <div className="flex items-center justify-between p-6 border-b border-surface-border flex-shrink-0 bg-gradient-to-r from-indigo-500 to-purple-600">
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                    <Icons.AIBuddy className="w-6 h-6 text-white" />
+                    <Bot className="w-6 h-6 text-white" />
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-white">
@@ -274,7 +274,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       transition={{ duration: 0.5 }}
                       className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
                     >
-                      <Icons.AIBuddy className="w-10 h-10 text-white" />
+                      <Bot className="w-10 h-10 text-white" />
                     </motion.div>
                     <h4 className="text-xl font-bold text-text-primary mb-3">
                       Welcome to AI Health Buddy
@@ -349,9 +349,9 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                         }`}
                       >
                         {message.type === "user" ? (
-                          <Icons.User className="w-4 h-4 text-white" />
+                          <User className="w-4 h-4 text-white" />
                         ) : (
-                          <Icons.AIBuddy className="w-4 h-4 text-white" />
+                          <Bot className="w-4 h-4 text-white" />
                         )}
                       </div>
                     </motion.div>
@@ -364,7 +364,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     className="flex justify-start"
                   >
                     <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
-                      <Icons.AIBuddy className="w-4 h-4 text-white" />
+                      <Bot className="w-4 h-4 text-white" />
                     </div>
                     <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm">
                       <div className="flex space-x-1">
@@ -399,7 +399,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       disabled={isLoading}
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <Icons.MessageCircle className="w-5 h-5 text-text-secondary" />
+                        <MessageCircle className="w-5 h-5 text-text-secondary" />
                     </div>
                   </div>
                   <button
@@ -408,9 +408,9 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     className="px-6 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl hover:from-indigo-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none"
                   >
                     {isLoading ? (
-                      <Icons.Loading className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-5 h-5 animate-spin" />
                     ) : (
-                      <Icons.Send className="w-5 h-5" />
+                      <Send className="w-5 h-5" />
                     )}
                   </button>
                 </div>

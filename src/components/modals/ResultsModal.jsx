@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../Icons';
+import { Sparkle } from 'lucide-react';
+import { formatTimestamp } from '../../utils/dateUtils';
 
 const ResultsModal = ({ isOpen, onClose, scanResults }) => {
   return (
@@ -75,7 +76,7 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
 
                     <div className="p-4 bg-surface-hover rounded-theme">
                       <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                        <Icons.Sparkle className="text-primary" />
+                        <Sparkle className="text-primary" />
                         AI Nutritional Insights
                       </h3>
                       <ul className="space-y-2 text-sm text-text-secondary">
@@ -104,12 +105,12 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
                       <h3 className="text-2xl font-bold text-text-primary mb-2">
                         You're feeling {scanResults.mood?.split(' ')[1]}
                       </h3>
-                      <p className="text-text-secondary">Logged at {new Date(scanResults.timestamp).toLocaleTimeString()}</p>
+                      <p className="text-text-secondary">Logged at {formatTimestamp(new Date())}</p>
                     </div>
 
                     <div className="p-4 bg-surface-hover rounded-theme">
                       <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                        <Icons.Sparkle className="text-secondary" />
+                        <Sparkle className="text-secondary" />
                         Personalized Recommendations
                       </h3>
                       <ul className="space-y-3 text-sm text-text-secondary">

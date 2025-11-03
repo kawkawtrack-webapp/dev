@@ -106,19 +106,15 @@ or Fitness Guru).
 
     def __init__(self, api_key: Optional[str] = None):
         """
-        Initialize Food Nutritionist Agent
+        Initializes the Food Nutritionist Agent.
 
         Args:
             api_key: Gemini API key (defaults to environment variable)
         """
-        self.api_key = api_key or os.getenv(
-            "GEMINI_API_KEY", "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA"
-        )
-
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for Food Nutritionist Agent")
 
-        # Configure Gemini
         genai.configure(api_key=self.api_key)
 
         # Initialize model with specific configuration for nutritionist
@@ -508,3 +504,4 @@ def get_food_nutritionist_agent() -> FoodNutritionistAgent:
         _food_nutritionist_agent = FoodNutritionistAgent()
 
     return _food_nutritionist_agent
+

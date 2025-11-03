@@ -236,3 +236,10 @@ dmypy.json
 
 # Datasets
 dataset/
+
+# Playwright reports
+playwright-report/
+
+# Test artifacts
+test_shaidan_login.html
+test_user.json

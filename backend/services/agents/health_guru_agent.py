@@ -134,19 +134,15 @@ and food questions, redirect to Food Nutritionist. For fitness and exercise rout
 
     def __init__(self, api_key: Optional[str] = None):
         """
-        Initialize Health Conscious Guru Agent
+        Initializes the Health Guru Agent.
 
         Args:
             api_key: Gemini API key (defaults to environment variable)
         """
-        self.api_key = api_key or os.getenv(
-            "GEMINI_API_KEY", "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA"
-        )
-
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for Health Guru Agent")
 
-        # Configure Gemini
         genai.configure(api_key=self.api_key)
 
         # Initialize model with specific configuration for health guru
@@ -594,4 +590,4 @@ def get_health_guru_agent() -> HealthGuruAgent:
     if _health_guru_agent is None:
         _health_guru_agent = HealthGuruAgent()
 
-    return _health_guru_agent
+    return _health_guru_agent
