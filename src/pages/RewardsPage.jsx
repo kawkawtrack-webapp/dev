@@ -47,7 +47,7 @@ const RewardsPage = () => {
             Daily Login Rewards
           </h3>
           <div className="grid grid-cols-7 gap-2">
-            {days.map((day, index) => (
+            {days.map((day, index) => 
               <div 
                 key={index}
                 className={`text-center p-2 rounded-lg border-2 ${
@@ -63,7 +63,7 @@ const RewardsPage = () => {
                 {day.bonus && <div className="text-xs text-purple-600">+{day.bonus}</div>}
                 {day.claimed && <div className="text-green-600 text-lg">✓</div>}
               </div>
-            ))}
+            )}
           </div>
         </div>
       );
@@ -89,7 +89,7 @@ const RewardsPage = () => {
           </h3>
           <div className="text-center">
             <div className={`relative w-48 h-48 mx-auto rounded-full border-8 border-gray-300 ${spinWheelActive ? 'animate-spin' : ''}`}>
-              {segments.map((segment, index) => (
+              {segments.map((segment, index) => 
                 <div 
                   key={index}
                   className={`absolute w-24 h-24 ${segment.color} flex items-center justify-center text-white font-bold text-sm`}
@@ -101,7 +101,7 @@ const RewardsPage = () => {
                 >
                   {segment.label}
                 </div>
-              ))}
+              )}
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-8 h-8 bg-gray-100 rounded-full border-4 border-gray-400"></div>
               </div>
@@ -133,7 +133,7 @@ const RewardsPage = () => {
             Treasure Chests
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {chests.map((chest, index) => (
+            {chests.map((chest, index) => 
               <div 
                 key={index}
                 className={`text-center p-4 rounded-xl bg-gradient-to-br ${chest.color} text-white cursor-pointer hover:scale-105 transition-transform ${
@@ -145,20 +145,20 @@ const RewardsPage = () => {
                 <div className="font-bold">{chest.name}</div>
                 <div className="text-sm opacity-90">{chest.cost} pts</div>
                 <div className="text-xs mt-1">{chest.reward}</div>
-                {selectedChest === index && (
+                {selectedChest === index && 
                   <div className="mt-2 animate-bounce">
                     <div className="text-4xl">✨</div>
                     <div className="text-xs">Opening...</div>
                   </div>
-                )}
+                }
               </div>
-            ))}
+            )}
           </div>
         </div>
       );
     };
 
-    const Animations = () => (
+    const Animations = () => 
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
         <h3 className="font-bold text-gray-700 mb-4">Animation Previews</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -184,7 +184,7 @@ const RewardsPage = () => {
           </div>
         </div>
       </div>
-    );
+    ;
 
     return (
       <div className="space-y-6">
@@ -261,7 +261,7 @@ const RewardsPage = () => {
           <div className="w-full bg-gray-200 rounded-full h-3">
             <div
               className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-300"
-              style={{ width: `${(userStats.currentLevelProgress / userStats.nextLevelPoints) * 100}%` }}
+              style={{ width: `${userStats.currentLevelProgress / userStats.nextLevelPoints * 100}%` }}
             />
           </div>
           <div className="text-xs text-gray-500 mt-1">

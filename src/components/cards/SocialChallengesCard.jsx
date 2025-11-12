@@ -5,7 +5,7 @@ import CollapsibleCard from '../CollapsibleCard';
 const SocialChallengesCard = () => {
   const [activeTab, setActiveTab] = useState('Active');
 
-  const TabButton = ({ active, onClick, children }) => (
+  const TabButton = ({ active, onClick, children }) => 
     <button
       onClick={onClick}
       className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
@@ -16,25 +16,25 @@ const SocialChallengesCard = () => {
     >
       {children}
     </button>
-  );
+  ;
 
-  const StatCard = ({ title, value, color = 'bg-gray-100' }) => (
+  const StatCard = ({ title, value, color = 'bg-gray-100' }) => 
     <div className={`${color} p-4 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200`}>
       <div className="text-2xl font-bold text-gray-700">{value}</div>
       <div className="text-sm text-gray-600">{title}</div>
     </div>
-  );
+  ;
 
-  const ProgressBar = ({ percentage, color = 'bg-orange-500' }) => (
+  const ProgressBar = ({ percentage, color = 'bg-orange-500' }) => 
     <div className="w-full bg-gray-200 rounded-full h-2">
       <div 
         className={`${color} h-2 rounded-full transition-all duration-500`}
         style={{ width: `${percentage}%` }}
       ></div>
     </div>
-  );
+  ;
 
-  const CircularProgress = ({ percentage, size = 60 }) => (
+  const CircularProgress = ({ percentage, size = 60 }) => 
     <div className="relative" style={{ width: size, height: size }}>
       <svg className="transform -rotate-90" width={size} height={size}>
         <circle
@@ -62,7 +62,7 @@ const SocialChallengesCard = () => {
         <span className="text-sm font-bold text-gray-700">{percentage}%</span>
       </div>
     </div>
-  );
+  ;
 
   return (
     <CollapsibleCard
@@ -96,11 +96,11 @@ const SocialChallengesCard = () => {
 
       {/* Tabs */}
       <div className="flex space-x-2 mb-6">
-        {['Active', 'Upcoming', 'Leaderboard', 'Community'].map(tab => (
+        {['Active', 'Upcoming', 'Leaderboard', 'Community'].map(tab => 
           <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
             {tab}
           </TabButton>
-        ))}
+        )}
       </div>
 
       {/* Challenge Cards */}

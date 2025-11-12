@@ -1,0 +1,110 @@
+{
+  "start_time": "2025-11-10T20:37:22.065062",
+  "tables_migrated": {
+    "users": {
+      "rows_exported": 20,
+      "rows_imported": 0,
+      "duration_seconds": 0.004099,
+      "success": true
+    },
+    "badges": {
+      "rows_exported": 5,
+      "rows_imported": 0,
+      "duration_seconds": 0.003002,
+      "success": true
+    },
+    "food_items": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.002941,
+      "success": true
+    },
+    "user_preferences": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.003154,
+      "success": true
+    },
+    "nutrition_goals": {
+      "rows_exported": 90,
+      "rows_imported": 0,
+      "duration_seconds": 0.004171,
+      "success": true
+    },
+    "meals": {
+      "rows_exported": 1677,
+      "rows_imported": 0,
+      "duration_seconds": 0.029421,
+      "success": true
+    },
+    "meal_images": {
+      "rows_exported": 4,
+      "rows_imported": 0,
+      "duration_seconds": 0.002514,
+      "success": true
+    },
+    "nutrition_data": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.003445,
+      "success": true
+    },
+    "user_health_metrics": {
+      "rows_exported": 1350,
+      "rows_imported": 0,
+      "duration_seconds": 0.008887,
+      "success": true
+    },
+    "mood_tracking": {
+      "rows_exported": 349,
+      "rows_imported": 0,
+      "duration_seconds": 0.005409,
+      "success": true
+    },
+    "water_intake": {
+      "rows_exported": 416,
+      "rows_imported": 0,
+      "duration_seconds": 0.003907,
+      "success": true
+    },
+    "exercise_logs": {
+      "rows_exported": 221,
+      "rows_imported": 0,
+      "duration_seconds": 0.003541,
+      "success": true
+    },
+    "sleep_tracking": {
+      "rows_exported": 378,
+      "rows_imported": 0,
+      "duration_seconds": 0.005543,
+      "success": true
+    },
+    "daily_nutrition_summaries": {
+      "rows_exported": 450,
+      "rows_imported": 0,
+      "duration_seconds": 0.006442,
+      "success": true
+    },
+    "user_badges": {
+      "rows_exported": 30,
+      "rows_imported": 0,
+      "duration_seconds": 0.003545,
+      "success": true
+    },
+    "message_store": {
+      "rows_exported": 1,
+      "rows_imported": 0,
+      "duration_seconds": 0.002021,
+      "success": true
+    }
+  },
+  "errors": [],
+  "summary": {
+    "total_tables": 16,
+    "successful_tables": 16,
+    "failed_tables": 0,
+    "total_rows_exported": 4991,
+    "total_rows_imported": 0,
+    "success_rate": 100.0
+  }
+}

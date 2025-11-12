@@ -697,7 +697,7 @@ class MalaysianFoodDatabase:
         """Get all foods in the database"""
         return list(self.foods.values())
     
-    def get_food_suggestions(self, meal_type: MealType, spice_preference: SpiceLevel = None) -> List[str]:
+    def get_food_suggestions(self, meal_type: MealType, spice_preference: Optional[SpiceLevel] = None) -> List[str]:
         """Get food suggestions based on meal type and spice preference"""
         foods = self.get_foods_by_meal_type(meal_type)
         
@@ -705,6 +705,58 @@ class MalaysianFoodDatabase:
             foods = [f for f in foods if f.spice_level == spice_preference]
         
         return [f.name for f in foods[:5]]  # Return top 5 suggestions
+    
+    def find_similar_foods(self, food_name: str) -> List[str]:
+        """Find similar Malaysian foods based on name"""
+        food_name_lower = food_name.lower()
+        similar_foods = []
+        
+        for food in self.foods.values():
+            # Check if food name is contained in or contains the search term
+            if (food_name_lower in food.name.lower() or
+                food.name.lower() in food_name_lower or
+                food_name_lower in food.local_name.lower() or
+                food.local_name.lower() in food_name_lower):
+                similar_foods.append(food.name)
+            # Check alternative names
+            elif any(food_name_lower in alt.lower() or alt.lower() in food_name_lower
+                     for alt in food.alternative_names):
+                similar_foods.append(food.name)
+        
+        return similar_foods[:5]  # Return top 5 similar foods
+    
+    def get_regional_variations(self, food_name: str) -> List[str]:
+        """Get regional variations of a Malaysian food"""
+        food_name_lower = food_name.lower()
+        regional_variations = []
+        
+        # Find the food first
+        food_item = self.find_food(food_name)
+        if not food_item:
+            return []
+        
+        # Look for foods with similar ingredients but different regional origins
+        target_ingredients = set([ing.lower() for ing in food_item.key_ingredients])
+        
+        for food in self.foods.values():
+            if food.name.lower() == food_name_lower:
+                continue  # Skip the same food
+            
+            # Check if ingredients overlap significantly (at least 50%)
+            food_ingredients = set([ing.lower() for ing in food.key_ingredients])
+            overlap = len(target_ingredients.intersection(food_ingredients))
+            
+            if overlap > 0 and overlap / len(target_ingredients) >= 0.5:
+                regional_variations.append({
+                    "name": food.name,
+                    "region": food.region,
+                    "description": food.description,
+                    "similarity": overlap / len(target_ingredients)
+                })
+        
+        # Sort by similarity and return names
+        regional_variations.sort(key=lambda x: x["similarity"], reverse=True)
+        return [var["name"] for var in regional_variations[:3]]
 
 
 # Global instance

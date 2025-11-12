@@ -3,6 +3,8 @@
 ## Overview
 KawKaw Track uses Google Gemini AI exclusively for all AI-powered features. This guide will help you configure the APIs correctly.
 
+> **📢 IMPORTANT UPDATE**: This documentation has been superseded by our comprehensive API key configuration guide. For the most up-to-date and detailed instructions, please see [API Key Configuration Guide](../api/API_KEY_CONFIGURATION_GUIDE.md).
+
 ---
 
 ## 🤖 AI Services

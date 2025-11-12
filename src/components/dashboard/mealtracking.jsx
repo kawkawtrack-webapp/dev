@@ -8,6 +8,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import { formatTimestamp } from '../../utils/dateUtils';
 
 /**
  * MealTracking.jsx — Two-card layout
@@ -106,7 +107,7 @@ function download(filename, text) {
 }
 
 // -------------------- Subcomponents -------------------- //
-const TabButton = ({ active, children, onClick }) => (
+const TabButton = ({ active, children, onClick }) => 
   <button
     onClick={onClick}
     className={classNames(
@@ -118,7 +119,7 @@ const TabButton = ({ active, children, onClick }) => (
   >
     {children}
   </button>
-);
+;
 
 const MoodBadge = ({ moodId }) => {
   const mood = MOODS.find((m) => m.id === moodId);
@@ -145,11 +146,11 @@ const MoodSelector = ({ label, value, onChange }) => {
           onChange={(e) => onChange(e.target.value)}
         >
           <option value="">— Select —</option>
-          {MOODS.map((m) => (
+          {MOODS.map((m) => 
             <option key={m.id} value={m.id}>
               {m.emoji} {m.label}
             </option>
-          ))}
+          )}
         </select>
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400">▾</span>
       </div>
@@ -158,7 +159,7 @@ const MoodSelector = ({ label, value, onChange }) => {
   );
 };
 
-const Stat = ({ label, value, unit, sub }) => (
+const Stat = ({ label, value, unit, sub }) => 
   <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
     <div className="text-xs text-zinc-500 mb-1">{label}</div>
     <div className="text-2xl font-semibold">
@@ -167,18 +168,18 @@ const Stat = ({ label, value, unit, sub }) => (
     </div>
     {sub ? <div className="text-xs text-zinc-500 mt-1">{sub}</div> : null}
   </div>
-);
+;
 
-const Progress = ({ value }) => (
+const Progress = ({ value }) => 
   <div className="h-2.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">{/* 25% taller */}
     <div
       className="h-full rounded-full bg-black dark:bg-white transition-all"
       style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
     />
   </div>
-);
+;
 
-const MealItemRow = ({ item }) => (
+const MealItemRow = ({ item }) => 
   <div className="grid grid-cols-12 gap-3 text-sm items-center py-2 border-b border-zinc-100 dark:border-zinc-800">
     <div className="col-span-5 truncate">{item.name}</div>
     <div className="col-span-2 tabular-nums">{item.time}</div>
@@ -192,15 +193,15 @@ const MealItemRow = ({ item }) => (
       </button>
     </div>
   </div>
-);
+;
 
-const EmptyState = ({ icon = "🍽️", title = "Nothing here yet", hint }) => (
+const EmptyState = ({ icon = "🍽️", title = "Nothing here yet", hint }) => 
   <div className="flex flex-col items-center justify-center text-center p-8 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/40 dark:bg-zinc-950/40">
     <div className="text-4xl mb-2">{icon}</div>
     <div className="font-medium">{title}</div>
     {hint && <div className="text-sm text-zinc-500 mt-1">{hint}</div>}
   </div>
-);
+;
 
 const MealCard = ({ type, data, onUpdateMood, itemsFiltered }) => {
   const mealMeta = MEAL_TYPES.find((m) => m.key === type);
@@ -243,13 +244,13 @@ const MealCard = ({ type, data, onUpdateMood, itemsFiltered }) => {
           <div className="col-span-1 text-right"> </div>
         </div>
 
-        {hasItems ? (
+        {hasItems ? 
           <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-            {items.map((item) => (
+            {items.map((item) => 
               <MealItemRow key={item.id} item={item} />
-            ))}
+            )}
           </div>
-        ) : (
+         : 
           <div className="p-5">
             <EmptyState
               icon="📖"
@@ -257,7 +258,7 @@ const MealCard = ({ type, data, onUpdateMood, itemsFiltered }) => {
               hint="Scan or add foods to start tracking this meal."
             />
           </div>
-        )}
+        }
       </div>
     </div>
   );
@@ -265,7 +266,7 @@ const MealCard = ({ type, data, onUpdateMood, itemsFiltered }) => {
 
 // -------------------- Helpers -------------------- //
 const getFunCopy = ({ totals, goals, topSlice }) => {
-  const calPct = Math.round((totals.calories / goals.calories) * 100);
+  const calPct = Math.round(totals.calories / goals.calories * 100);
   const emoji = calPct < 50 ? "🧊" : calPct < 90 ? "🔥" : "🚀";
   const macroNote = totals.protein < goals.protein * 0.6
     ? "Protein party belum start — maybe add eggs, tofu, or grilled chicken."
@@ -342,7 +343,7 @@ export default function MealTracking() {
     })));
     if (!rows.length) return;
     const csv = toCSV(rows);
-    download(`meals-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+    download(`meals-${formatTimestamp(new Date())}.csv`, csv);
   };
 
   const onUpdateMood = (mealKey, which, value) => {
@@ -407,7 +408,7 @@ export default function MealTracking() {
               </div>
               <div className="text-3xl font-semibold tabular-nums">{totals.calories}</div>
               <div className="text-xs text-zinc-500">Remaining {remaining.calories}</div>
-              <div className="mt-3"><Progress value={(totals.calories / goals.calories) * 100} /></div>
+              <div className="mt-3"><Progress value={totals.calories / goals.calories * 100} /></div>
             </div>
             <Stat label="Carbs" value={totals.carbs} unit="g" sub={`Remaining ${remaining.carbs} g`} />
             <Stat label="Protein" value={totals.protein} unit="g" sub={`Remaining ${remaining.protein} g`} />
@@ -416,7 +417,7 @@ export default function MealTracking() {
 
           {/* All meal sections stacked */}
           <div className="space-y-5">
-            {MEAL_TYPES.map((mt) => (
+            {MEAL_TYPES.map((mt) => 
               <MealCard
                 key={mt.key}
                 type={mt.key}
@@ -424,7 +425,7 @@ export default function MealTracking() {
                 onUpdateMood={onUpdateMood}
                 itemsFiltered={filteredMeals?.[mt.key]?.items}
               />
-            ))}
+            )}
           </div>
         </section>
 
@@ -439,9 +440,9 @@ export default function MealTracking() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={byMealTotals} dataKey="calories" nameKey="name" outerRadius={110}>
-                  {byMealTotals.map((e, i) => (
+                  {byMealTotals.map((e, i) => 
                     <Cell key={i} fill={e.fill} />
-                  ))}
+                  )}
                 </Pie>
                 <Tooltip />
                 <Legend />
@@ -454,26 +455,26 @@ export default function MealTracking() {
               {funCopy}
             </p>
             <ul className="mt-3 text-sm list-disc pl-5 space-y-1">
-              {totals.protein < goals.protein && (
+              {totals.protein < goals.protein && 
                 <li>Boost protein: add {""}
                   <span className="font-medium">eggs / tofu / chicken breast / edamame</span> to the next meal.</li>
-              )}
-              {totals.calories > goals.calories * 0.9 && (
+              }
+              {totals.calories > goals.calories * 0.9 && 
                 <li>Calories almost capped — consider {""}
                   <span className="font-medium">veggie-heavy</span> dinner and {""}
                   <span className="font-medium">low-sugar drinks</span>.</li>
-              )}
-              {remaining.carbs < 40 && (
+              }
+              {remaining.carbs < 40 && 
                 <li>Carbs are sufficient — swap to {""}
                   <span className="font-medium">greens</span> or {""}
                   <span className="font-medium">lean protein</span> for balance.</li>
-              )}
-              {topSlice?.name === "Dinner" && (
+              }
+              {topSlice?.name === "Dinner" && 
                 <li>Dinner took the spotlight — keep portions mindful to sleep better. 😴</li>
-              )}
-              {!topSlice || topSlice?.name !== "Dinner" ? (
+              }
+              {!topSlice || topSlice?.name !== "Dinner" ? 
                 <li>Nice distribution so far — keep sipping water and stay kaw‑kaw hydrated. 💧</li>
-              ) : null}
+               : null}
             </ul>
           </div>
         </section>
@@ -484,3 +485,4 @@ export default function MealTracking() {
     </div>
   );
 }
+

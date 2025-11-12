@@ -73,7 +73,7 @@ const VirtualTrainerCard = () => {
 
       {/* Workout Type Selector */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {workoutTypes.map((type) => (
+        {workoutTypes.map((type) => 
           <button
             key={type.id}
             onClick={() => setSelectedWorkout(type.id)}
@@ -86,11 +86,11 @@ const VirtualTrainerCard = () => {
             <div className="text-2xl mb-1">{type.icon}</div>
             <div className="text-sm font-medium text-text-primary">{type.name}</div>
           </button>
-        ))}
+        )}
       </div>
 
       {/* Current Exercise Display */}
-      {currentExerciseData && (
+      {currentExerciseData && 
         <div className="bg-surface rounded-theme p-4">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-semibold text-text-primary">Current Exercise</h3>
@@ -114,7 +114,7 @@ const VirtualTrainerCard = () => {
           </div>
           <div className="text-center text-2xl font-bold text-secondary mb-3">00:{timer.toString().padStart(2, '0')}</div>
         </div>
-      )}
+      }
 
       {/* Control Buttons */}
       <div className="flex space-x-3">
@@ -140,7 +140,7 @@ const VirtualTrainerCard = () => {
       <div className="space-y-3">
         <h3 className="font-semibold text-text-primary">Today's Workout</h3>
         <div className="space-y-2">
-          {currentWorkout.map((exercise, index) => (
+          {currentWorkout.map((exercise, index) => 
             <div
               key={index}
               className={`p-3 rounded-theme border transition-theme ${
@@ -161,7 +161,7 @@ const VirtualTrainerCard = () => {
                 </span>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 

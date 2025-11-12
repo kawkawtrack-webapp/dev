@@ -21,7 +21,7 @@ const PointsDashboard = () => {
 
   const currentXP = 1250;
   const nextLevelXP = 1500;
-  const progressPercent = (currentXP / nextLevelXP) * 100;
+  const progressPercent = currentXP / nextLevelXP * 100;
 
   return (
     <div className="space-y-6">

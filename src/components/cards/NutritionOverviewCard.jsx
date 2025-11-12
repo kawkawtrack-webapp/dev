@@ -1,13 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
-import { demoUser } from '../../data/demo-user-data';
 
 const NutritionOverviewCard = () => {
-    const { user, isDemoMode } = useAuth();
+    const { user } = useAuth();
     
-    // Use demo user data if in demo mode, otherwise use authenticated user or default data
-    const currentUser = isDemoMode ? demoUser : user;
+    // Use authenticated user data
+    const currentUser = user;
     const nutritionGoals = currentUser?.nutritionGoals || {};
     
     const nutrients = [
@@ -20,7 +19,7 @@ const NutritionOverviewCard = () => {
 
     return (
          <div className="space-y-4">
-             {nutrients.map(nutrient => (
+             {nutrients.map(nutrient => 
                  <div key={nutrient.name} className="bg-gray-50 p-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
                      <div className="flex justify-between items-center mb-2">
                          <span className="font-semibold text-gray-700">{nutrient.name}</span>
@@ -30,12 +29,12 @@ const NutritionOverviewCard = () => {
                         <motion.div 
                             className={`h-3 rounded-full ${nutrient.color} shadow-sm`}
                             initial={{ width: 0 }}
-                            animate={{ width: `${(nutrient.value / nutrient.goal) * 100}%` }}
+                            animate={{ width: `${nutrient.value / nutrient.goal * 100}%` }}
                             transition={{ duration: 1, ease: "easeOut" }}
                         />
                      </div>
                  </div>
-             ))}
+             )}
          </div>
     );
 };

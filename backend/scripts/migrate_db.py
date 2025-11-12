@@ -15,40 +15,38 @@ Options:
 """
 
 import sys
+import os
 import argparse
 from sqlalchemy import text
-from db.database import engine, SessionLocal
+
+# Add the parent directory to the Python path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from database import engine, SessionLocal
 from models import Base
 import init_db
-import seed_db
 
 def drop_all_tables():
     """Drop all existing tables"""
     print("🗑️  Dropping all existing tables...")
     
     with engine.connect() as connection:
-        # Get all table names (SQLite compatible)
+        # Get all table names (PostgreSQL compatible)
         result = connection.execute(text("""
-            SELECT name FROM sqlite_master 
-            WHERE type='table' AND name NOT LIKE 'sqlite_%'
+            SELECT tablename FROM pg_tables 
+            WHERE schemaname = 'public'
         """))
         
         tables = [row[0] for row in result]
         
         if tables:
-            # Disable foreign key checks temporarily (SQLite)
-            connection.execute(text("PRAGMA foreign_keys = OFF;"))
-            
-            # Drop all tables
+            # Drop all tables with CASCADE to handle foreign keys
             for table in tables:
                 try:
-                    connection.execute(text(f"DROP TABLE IF EXISTS {table}"))
+                    connection.execute(text(f"DROP TABLE IF EXISTS {table} CASCADE"))
                     print(f"   ✅ Dropped table: {table}")
                 except Exception as e:
                     print(f"   ⚠️  Warning dropping table {table}: {e}")
-            
-            # Re-enable foreign key checks
-            connection.execute(text("PRAGMA foreign_keys = ON;"))
             
             connection.commit()
             print(f"🗑️  Successfully dropped {len(tables)} tables")
@@ -63,12 +61,12 @@ def create_all_tables():
         Base.metadata.create_all(bind=engine)
         print("🏗️  Successfully created all tables")
         
-        # List created tables (SQLite compatible)
+        # List created tables (PostgreSQL compatible)
         with engine.connect() as connection:
             result = connection.execute(text("""
-                SELECT name FROM sqlite_master 
-                WHERE type='table' AND name NOT LIKE 'sqlite_%'
-                ORDER BY name
+                SELECT tablename FROM pg_tables 
+                WHERE schemaname = 'public'
+                ORDER BY tablename
             """))
             
             tables = [row[0] for row in result]
@@ -83,14 +81,8 @@ def create_all_tables():
 def seed_database():
     """Populate database with sample data"""
     print("🌱 Seeding database with sample data...")
-    
-    try:
-        # Run the seed script
-        seed_db.main()
-        print("🌱 Successfully seeded database")
-    except Exception as e:
-        print(f"❌ Error seeding database: {e}")
-        sys.exit(1)
+    print("⚠️  Seeding functionality has been moved to create_comprehensive_mock_data.py")
+    print("   Run: python create_comprehensive_mock_data.py")
 
 def verify_database():
     """Verify the current database state"""
@@ -98,11 +90,11 @@ def verify_database():
     
     try:
         with engine.connect() as connection:
-            # Check if tables exist (SQLite compatible)
+            # Check if tables exist (PostgreSQL compatible)
             result = connection.execute(text("""
-                SELECT name FROM sqlite_master 
-                WHERE type='table' AND name NOT LIKE 'sqlite_%'
-                ORDER BY name
+                SELECT tablename FROM pg_tables 
+                WHERE schemaname = 'public'
+                ORDER BY tablename
             """))
             
             tables = [row[0] for row in result]

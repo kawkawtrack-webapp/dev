@@ -9,12 +9,14 @@ from datetime import datetime, timedelta
 import random
 from db.database import SessionLocal, engine
 from models import User, Base
-import bcrypt
+from passlib.context import CryptContext
 
+# Use the same password context as the auth service
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def get_password_hash(password):
-    """Hash password using bcrypt"""
-    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    """Hash password using passlib (same as auth service)"""
+    return pwd_context.hash(password)
 
 
 def create_mock_users():

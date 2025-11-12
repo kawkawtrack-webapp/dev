@@ -182,7 +182,7 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const renderModeSelector = () => (
+  const renderModeSelector = () => 
     <div className="space-y-6">
       <div className="text-center">
         <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-theme-xl flex items-center justify-center mx-auto mb-4">
@@ -192,12 +192,12 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         <p className="text-text-secondary">Discover your current emotional state with advanced AI analysis</p>
       </div>
 
-      {isAnalyzing && (
+      {isAnalyzing && 
         <div className="mb-4 p-3 bg-primary/10 border border-primary/20 rounded-theme flex items-center justify-center gap-3">
           <div className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin"></div>
           <span className="text-primary text-sm font-medium">Processing your mood scan...</span>
         </div>
-      )}
+      }
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <button
@@ -260,9 +260,9 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         className="hidden"
       />
     </div>
-  );
+  ;
 
-  const renderCameraView = () => (
+  const renderCameraView = () => 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <button
@@ -281,12 +281,12 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         </button>
       </div>
 
-      {error && (
+      {error && 
         <div className="p-4 bg-error/10 border border-error/20 rounded-theme flex items-center gap-3">
           <AlertCircle className="w-5 h-5 text-error" />
           <span className="text-error text-sm">{error}</span>
         </div>
-      )}
+      }
 
       <div className="relative bg-surface rounded-theme-lg overflow-hidden">
         <video
@@ -297,14 +297,14 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         />
         <canvas ref={canvasRef} className="hidden" />
         
-        {isAnalyzing && (
+        {isAnalyzing && 
           <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
             <div className="text-center">
               <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-3"></div>
               <p className="text-white font-medium">Analyzing your mood...</p>
             </div>
           </div>
-        )}
+        }
       </div>
 
       <div className="flex gap-3">
@@ -324,9 +324,9 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         </button>
       </div>
     </div>
-  );
+  ;
 
-  const renderEmojiSelection = () => (
+  const renderEmojiSelection = () => 
     <div className="space-y-6">
       <div className="text-center">
         <h3 className="text-xl font-semibold text-text-primary">Choose Your Mood</h3>
@@ -335,7 +335,7 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
       <div className="text-center">
         <p className="text-text-secondary mb-6">Select the emoji that best represents how you're feeling right now</p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-          {moods.map(mood => (
+          {moods.map(mood => 
             <button
               key={mood.id}
               onClick={() => setSelectedMood(mood.id)}
@@ -348,7 +348,7 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
               <div className="text-4xl mb-3">{mood.emoji}</div>
               <div className="font-semibold text-text-primary text-sm">{mood.label}</div>
             </button>
-          ))}
+          )}
         </div>
       </div>
 
@@ -368,9 +368,9 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         </button>
       </div>
     </div>
-  );
+  ;
 
-  const renderResults = () => (
+  const renderResults = () => 
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="text-xl font-semibold text-text-primary">Mood Analysis Results</h3>
@@ -382,7 +382,7 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
         </button>
       </div>
 
-      {analysisResult && (
+      {analysisResult && 
         <>
           <div className="bg-success/10 border border-success/20 rounded-theme-lg p-6">
             <div className="flex items-center gap-3 mb-4">
@@ -401,22 +401,22 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
               </div>
             </div>
 
-            {analysisResult.recommendations && (
+            {analysisResult.recommendations && 
               <div className="bg-surface rounded-theme p-4">
                 <h5 className="font-semibold text-text-primary mb-2 flex items-center gap-2">
                   <Sparkles className="text-warning" />
                   Personalized Recommendations
                 </h5>
                 <ul className="space-y-2 text-sm text-text-secondary">
-                  {analysisResult.recommendations.map((rec, index) => (
+                  {analysisResult.recommendations.map((rec, index) => 
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-primary mt-1">•</span>
                       <span>{rec}</span>
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
-            )}
+            }
           </div>
 
           <div className="flex gap-4">
@@ -437,9 +437,9 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
             </button>
           </div>
         </>
-      )}
+      }
     </div>
-  );
+  ;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -471,12 +471,12 @@ const NewMoodScannerModal = ({ isOpen, onClose }) => {
 
         <div className="p-6">
           {/* Error Display */}
-          {error && (
+          {error && 
             <div className="p-4 bg-error/10 border border-error/20 rounded-theme flex items-center gap-3 mb-6">
               <AlertCircle className="w-5 h-5 text-error" />
               <span className="text-error text-sm">{error}</span>
             </div>
-          )}
+          }
 
           {/* Mode-based rendering */}
           {currentMode === 'select' && renderModeSelector()}

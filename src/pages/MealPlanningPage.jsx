@@ -98,7 +98,7 @@ const MealPlanningPage = ({ onNavClick }) => {
               { id: 'current', label: 'Current', icon: <Leaf className="w-4 h-4" /> },
               { id: 'saved', label: 'Saved', icon: <Heart className="w-4 h-4" /> },
               { id: 'analysis', label: 'Analysis', icon: <Dumbbell className="w-4 h-4" /> }
-            ].map((tab) => (
+            ].map((tab) => 
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -111,11 +111,11 @@ const MealPlanningPage = ({ onNavClick }) => {
                 {tab.icon}
                 {tab.label}
               </button>
-            ))}
+            )}
           </div>
         </div>
 
-        {activeTab === 'generator' && (
+        {activeTab === 'generator' && 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Preferences Card */}
             <div className="lg:col-span-2">
@@ -263,7 +263,7 @@ const MealPlanningPage = ({ onNavClick }) => {
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Templates</h3>
                 <div className="grid grid-cols-2 gap-4">
-                  {templates.map((template) => (
+                  {templates.map((template) => 
                     <button
                       key={template.id}
                       onClick={() => handleTemplateSelect(template)}
@@ -273,7 +273,7 @@ const MealPlanningPage = ({ onNavClick }) => {
                       <h4 className="font-medium text-gray-900 text-sm">{template.title}</h4>
                       <p className="text-xs text-gray-600 mt-1">{template.description}</p>
                     </button>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -281,7 +281,7 @@ const MealPlanningPage = ({ onNavClick }) => {
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Saved Plans</h3>
                 <div className="space-y-3">
-                  {savedPlans.map((plan) => (
+                  {savedPlans.map((plan) => 
                     <div key={plan.id} className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
                       <div className="flex justify-between items-start">
                         <div>
@@ -291,25 +291,25 @@ const MealPlanningPage = ({ onNavClick }) => {
                         <span className="text-xs text-gray-500">{plan.created}</span>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'current' && (
+        {activeTab === 'current' && 
           <div className="bg-white rounded-xl shadow-lg p-6">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">Current Meal Plan</h3>
             <p className="text-gray-600">Your current meal plan will appear here once generated.</p>
           </div>
-        )}
+        }
 
-        {activeTab === 'saved' && (
+        {activeTab === 'saved' && 
           <div className="bg-white rounded-xl shadow-lg p-6">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">Saved Meal Plans</h3>
             <div className="space-y-4">
-              {savedPlans.map((plan) => (
+              {savedPlans.map((plan) => 
                 <div key={plan.id} className="p-4 border border-gray-200 rounded-lg">
                   <div className="flex justify-between items-center">
                     <div>
@@ -326,17 +326,17 @@ const MealPlanningPage = ({ onNavClick }) => {
                     </div>
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'analysis' && (
+        {activeTab === 'analysis' && 
           <div className="bg-white rounded-xl shadow-lg p-6">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">Meal Plan Analysis</h3>
             <p className="text-gray-600">Analysis of your meal planning patterns and nutrition goals will appear here.</p>
           </div>
-        )}
+        }
       </div>
   );
 };

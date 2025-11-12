@@ -143,7 +143,7 @@ const MealTrackingPage = ({ onNavClick }) => {
       {/* Feature Cards Grid */}
       <div className="px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mealTrackingFeatures.map((feature) => (
+          {mealTrackingFeatures.map((feature) => 
             <div
               key={feature.id}
               onClick={() => handleCardClick(feature.id)}
@@ -171,12 +171,12 @@ const MealTrackingPage = ({ onNavClick }) => {
                 {/* Features List */}
                 <div className="mb-6">
                   <ul className="space-y-2">
-                    {feature.features.map((item, index) => (
+                    {feature.features.map((item, index) => 
                       <li key={index} className="flex items-center gap-3 text-gray-700">
                         <div className="w-2 h-2 bg-gradient-to-r from-green-400 to-blue-500 rounded-full"></div>
                         <span className="text-sm font-medium">{item}</span>
                       </li>
-                    ))}
+                    )}
                   </ul>
                 </div>
 
@@ -188,7 +188,7 @@ const MealTrackingPage = ({ onNavClick }) => {
                 </div>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 

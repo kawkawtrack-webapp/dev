@@ -42,15 +42,15 @@ const QuestBoard = () => {
               <p className="text-sm text-gray-600">{description}</p>
             </div>
           </div>
-          {isFlash && (
+          {isFlash && 
             <div className="flex items-center gap-1 text-orange-600 text-sm font-bold">
               <Clock className="w-4 h-4" />
               {flashTimer.hours}h {flashTimer.minutes}m
             </div>
-          )}
+          }
         </div>
         
-        {progress && (
+        {progress && 
           <div className="mb-3">
             <div className="flex justify-between text-sm mb-1">
               <span className="text-gray-600">Progress</span>
@@ -59,13 +59,13 @@ const QuestBoard = () => {
             <div className="w-full bg-gray-200 rounded-full h-2">
               <div 
                 className="bg-blue-500 h-2 rounded-full transition-all duration-500"
-                style={{ width: `${(progress.current / progress.total) * 100}%` }}
+                style={{ width: `${progress.current / progress.total * 100}%` }}
               ></div>
             </div>
           </div>
-        )}
+        }
         
-        {buttonText && (
+        {buttonText && 
           <button 
             onClick={buttonAction}
             className={`w-full py-2 rounded-lg font-medium transition-colors ${
@@ -76,23 +76,23 @@ const QuestBoard = () => {
           >
             {buttonText}
           </button>
-        )}
+        }
       </div>
     );
   };
 
-  const ChecklistItem = ({ label, completed }) => (
+  const ChecklistItem = ({ label, completed }) => 
     <div className="flex items-center gap-2">
       <div className={`w-4 h-4 rounded border-2 flex items-center justify-center ${completed ? 'bg-green-500 border-green-500' : 'border-gray-300'}`}>
         {completed && <span className="text-white text-xs">✓</span>}
       </div>
       <span className={`text-sm ${completed ? 'text-green-600 line-through' : 'text-gray-700'}`}>{label}</span>
     </div>
-  );
+  ;
 
-  const StreakDays = ({ current, total }) => (
+  const StreakDays = ({ current, total }) => 
     <div className="flex gap-1">
-      {Array.from({ length: total }, (_, i) => (
+      {Array.from({ length: total }, (_, i) => 
         <div 
           key={i}
           className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
@@ -101,9 +101,9 @@ const QuestBoard = () => {
         >
           {i < current ? '✓' : i + 1}
         </div>
-      ))}
+      )}
     </div>
-  );
+  ;
 
   return (
     <div className="space-y-6">

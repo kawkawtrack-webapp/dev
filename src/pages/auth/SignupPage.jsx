@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaUser, FaEnvelope, FaLock, FaEye, FaEyeSlash, FaArrowRight } from 'react-icons/fa';
+import { FaUser, FaEnvelope, FaLock, FaEye, FaEyeSlash, FaArrowRight } from 'react-icons/fa6';
 import { useAuth } from '../../contexts/AuthContext';
 import UserProfileSetup from './UserProfileSetup';
 
@@ -135,7 +135,7 @@ const SignupPage = ({ onLoginClick }) => {
         </div>
 
         {/* Error Message */}
-        {errors.submit && (
+        {errors.submit && 
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -143,7 +143,7 @@ const SignupPage = ({ onLoginClick }) => {
           >
             {errors.submit}
           </motion.div>
-        )}
+        }
 
         {/* Basic Signup Form */}
         <form onSubmit={handleBasicSubmit} className="space-y-6">
@@ -165,9 +165,9 @@ const SignupPage = ({ onLoginClick }) => {
                 placeholder="Enter your email"
               />
             </div>
-            {errors.email && (
+            {errors.email && 
               <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-            )}
+            }
           </div>
 
           {/* Password Field */}
@@ -195,9 +195,9 @@ const SignupPage = ({ onLoginClick }) => {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
-            {errors.password && (
+            {errors.password && 
               <p className="text-red-500 text-sm mt-1">{errors.password}</p>
-            )}
+            }
           </div>
 
           {/* Confirm Password Field */}
@@ -225,9 +225,9 @@ const SignupPage = ({ onLoginClick }) => {
                 {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
-            {errors.confirmPassword && (
+            {errors.confirmPassword && 
               <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
-            )}
+            }
           </div>
 
           {/* Continue Button */}

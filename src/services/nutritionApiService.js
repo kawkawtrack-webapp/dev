@@ -1,16 +1,20 @@
 /**
  * Nutrition API Service
  * Integrates with backend nutrition APIs (Malaysian + International)
+ * Optimized for performance with caching and request batching
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
 // Configuration constants
 const CONFIG = {
-  REQUEST_TIMEOUT: 30000, // 30 seconds
+  REQUEST_TIMEOUT: 45000, // 45 seconds timeout
   DEFAULT_SEARCH_LIMIT: 10,
   CACHE_TTL: 5 * 60 * 1000, // 5 minutes
-  MAX_RETRY_ATTEMPTS: 2
+  MAX_RETRY_ATTEMPTS: 3, // Increased retry attempts
+  BATCH_SIZE: 5, // Number of requests to batch together
+  CIRCUIT_BREAKER_THRESHOLD: 5, // Failures before circuit opens
+  CIRCUIT_BREAKER_TIMEOUT: 60000 // 60 seconds before circuit closes again
 };
 
 // Malaysian food keywords (externalized for easy updates)
@@ -36,49 +40,151 @@ class NutritionApiError extends Error {
 class NutritionApiService {
   constructor() {
     this.cache = new Map();
+    this.requestQueue = [];
+    this.isProcessingQueue = false;
+    // Circuit breaker state
+    this.circuitState = {
+      isOpen: false,
+      failureCount: 0,
+      lastFailureTime: null,
+      nextAttemptTime: null
+    };
   }
 
   /**
-   * Make HTTP request with timeout and error handling
+   * Check circuit breaker state
+   * @private
+   */
+  _checkCircuitBreaker() {
+    const now = Date.now();
+    const { isOpen, nextAttemptTime } = this.circuitState;
+
+    if (isOpen) {
+      if (now >= nextAttemptTime) {
+        // Circuit should close, reset state
+        this.circuitState.isOpen = false;
+        this.circuitState.failureCount = 0;
+        this.circuitState.lastFailureTime = null;
+        this.circuitState.nextAttemptTime = null;
+        return false;
+      }
+      return true; // Circuit is still open
+    }
+
+    return false; // Circuit is closed
+  }
+
+  /**
+   * Record circuit breaker failure
+   * @private
+   */
+  _recordCircuitFailure() {
+    const now = Date.now();
+    this.circuitState.failureCount++;
+    this.circuitState.lastFailureTime = now;
+
+    if (this.circuitState.failureCount >= CONFIG.CIRCUIT_BREAKER_THRESHOLD) {
+      this.circuitState.isOpen = true;
+      this.circuitState.nextAttemptTime = now + CONFIG.CIRCUIT_BREAKER_TIMEOUT;
+      console.warn(`Circuit breaker opened after ${this.circuitState.failureCount} failures`);
+    }
+  }
+
+  /**
+   * Record circuit breaker success
+   * @private
+   */
+  _recordCircuitSuccess() {
+    // Reset failure count on success
+    this.circuitState.failureCount = 0;
+    this.circuitState.lastFailureTime = null;
+  }
+
+  /**
+   * Make HTTP request with timeout, retry logic, and circuit breaker
    * @private
    */
   async _fetchWithTimeout(url, options = {}) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT);
-
-    try {
-      const response = await fetch(url, {
-        ...options,
-        signal: controller.signal
-      });
-
-      clearTimeout(timeout);
-
-      if (!response.ok) {
-        throw new NutritionApiError(
-          `API request failed: ${response.statusText}`,
-          response.status
-        );
-      }
-
-      return await response.json();
-    } catch (error) {
-      clearTimeout(timeout);
-      
-      if (error.name === 'AbortError') {
-        throw new NutritionApiError('Request timeout', 408, error);
-      }
-      
-      if (error instanceof NutritionApiError) {
-        throw error;
-      }
-      
+    // Check circuit breaker first
+    if (this._checkCircuitBreaker()) {
       throw new NutritionApiError(
-        `Network error: ${error.message}`,
-        0,
-        error
+        'Service temporarily unavailable due to repeated failures. Please try again later.',
+        503
       );
     }
+
+    let lastError;
+    
+    // Exponential backoff retry logic
+    for (let attempt = 0; attempt <= CONFIG.MAX_RETRY_ATTEMPTS; attempt++) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT);
+
+      try {
+        const response = await fetch(url, {
+          ...options,
+          signal: controller.signal
+        });
+
+        clearTimeout(timeout);
+
+        if (!response.ok) {
+          throw new NutritionApiError(
+            `API request failed: ${response.statusText}`,
+            response.status
+          );
+        }
+
+        const result = await response.json();
+        
+        // Record success and close circuit if it was open
+        this._recordCircuitSuccess();
+        
+        return result;
+      } catch (error) {
+        clearTimeout(timeout);
+        lastError = error;
+
+        // Don't retry on certain errors
+        if (error instanceof NutritionApiError && (
+          error.statusCode === 401 || // Authentication errors
+          error.statusCode === 403 || // Authorization errors
+          error.statusCode === 404 || // Not found errors
+          error.statusCode === 422    // Validation errors
+        )) {
+          this._recordCircuitFailure();
+          throw error;
+        }
+
+        // If this is the last attempt, don't wait
+        if (attempt < CONFIG.MAX_RETRY_ATTEMPTS) {
+          // Calculate exponential backoff with jitter
+          const baseDelay = 1000 * Math.pow(2, attempt);
+          const jitter = Math.random() * 0.1 * baseDelay; // Add 10% jitter
+          const delay = baseDelay + jitter;
+          
+          console.warn(`Request failed (attempt ${attempt + 1}), retrying in ${Math.round(delay)}ms:`, error.message);
+          await new Promise(resolve => setTimeout(resolve, delay));
+        }
+      }
+    }
+
+    // All retries exhausted, record failure and throw error
+    this._recordCircuitFailure();
+    
+    if (lastError instanceof NutritionApiError) {
+      throw lastError;
+    }
+    
+    if (lastError.name === 'AbortError') {
+      throw new NutritionApiError('Request timeout', 408, lastError);
+    }
+    
+    throw new NutritionApiError(
+      `Network error: ${lastError.message}`,
+      0,
+      lastError
+    );
   }
 
   /**
@@ -143,7 +249,7 @@ class NutritionApiService {
       if (portionGrams) params.append('portion_grams', portionGrams);
       if (preferMalaysian) params.append('prefer_malaysian', 'true');
 
-      return await this._fetchWithTimeout(
+      return this._fetchWithTimeout(
         `${API_BASE_URL}/api/food/search-nutrition?${params}`,
         { method: 'GET' } // Changed from POST to GET
       );
@@ -161,7 +267,7 @@ class NutritionApiService {
     const cacheKey = `malaysian:${foodName}`;
     
     return this._getCached(cacheKey, async () => {
-      return await this._fetchWithTimeout(
+      return this._fetchWithTimeout(
         `${API_BASE_URL}/api/food/malaysian/search/${encodeURIComponent(foodName)}`
       );
     });
@@ -192,7 +298,7 @@ class NutritionApiService {
         dietary_preference: dietaryPreference
       });
 
-      return await this._fetchWithTimeout(
+      return this._fetchWithTimeout(
         `${API_BASE_URL}/api/food/malaysian/recommendations?${params}`
       );
     });
@@ -214,7 +320,7 @@ class NutritionApiService {
     const cacheKey = `all-sources:${query}:${limit}`;
     
     return this._getCached(cacheKey, async () => {
-      return await this._fetchWithTimeout(
+      return this._fetchWithTimeout(
         `${API_BASE_URL}/api/food/search-all/${encodeURIComponent(query)}?limit=${limit}`
       );
     });
@@ -233,7 +339,7 @@ class NutritionApiService {
     const cacheKey = `barcode:${barcode}`;
     
     return this._getCached(cacheKey, async () => {
-      return await this._fetchWithTimeout(
+      return this._fetchWithTimeout(
         `${API_BASE_URL}/api/food/barcode/${barcode}`
       );
     });
@@ -346,3 +452,4 @@ class NutritionApiService {
 }
 
 export default new NutritionApiService();
+

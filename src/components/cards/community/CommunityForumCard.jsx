@@ -52,7 +52,7 @@ const CommunityForumCard = () => {
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
+              {categories.map((cat) => 
                 <button 
                   key={cat} 
                   onClick={() => setActiveFilter(cat)}
@@ -64,7 +64,7 @@ const CommunityForumCard = () => {
                 >
                   {cat}
                 </button>
-              ))}
+              )}
             </div>
           </div>
 

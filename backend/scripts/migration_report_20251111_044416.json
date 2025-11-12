@@ -1,0 +1,194 @@
+{
+  "start_time": "2025-11-11T04:43:22.230939",
+  "tables_migrated": {
+    "users": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 6.157647,
+      "success": false
+    },
+    "badges": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.745196,
+      "success": false
+    },
+    "food_items": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.67491,
+      "success": true
+    },
+    "user_preferences": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.672004,
+      "success": true
+    },
+    "nutrition_goals": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.668508,
+      "success": false
+    },
+    "meals": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.691909,
+      "success": false
+    },
+    "meal_images": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.680589,
+      "success": false
+    },
+    "nutrition_data": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 0.669576,
+      "success": true
+    },
+    "user_health_metrics": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.675651,
+      "success": false
+    },
+    "mood_tracking": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.677178,
+      "success": false
+    },
+    "water_intake": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.684606,
+      "success": false
+    },
+    "exercise_logs": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.675119,
+      "success": false
+    },
+    "sleep_tracking": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.694216,
+      "success": false
+    },
+    "daily_nutrition_summaries": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.678286,
+      "success": false
+    },
+    "user_badges": {
+      "rows_exported": 0,
+      "rows_imported": 0,
+      "duration_seconds": 2.66452,
+      "success": false
+    }
+  },
+  "errors": [
+    "Failed to migrate users: string indices must be integers, not 'str'",
+    "Failed to migrate badges: string indices must be integers, not 'str'",
+    "Failed to migrate nutrition_goals: string indices must be integers, not 'str'",
+    "Failed to migrate meals: string indices must be integers, not 'str'",
+    "Failed to migrate meal_images: string indices must be integers, not 'str'",
+    "Failed to migrate user_health_metrics: string indices must be integers, not 'str'",
+    "Failed to migrate mood_tracking: string indices must be integers, not 'str'",
+    "Failed to migrate water_intake: string indices must be integers, not 'str'",
+    "Failed to migrate exercise_logs: string indices must be integers, not 'str'",
+    "Failed to migrate sleep_tracking: string indices must be integers, not 'str'",
+    "Failed to migrate daily_nutrition_summaries: string indices must be integers, not 'str'",
+    "Failed to migrate user_badges: string indices must be integers, not 'str'"
+  ],
+  "summary": {
+    "total_tables": 15,
+    "successful_tables": 3,
+    "failed_tables": 12,
+    "total_rows_exported": 0,
+    "total_rows_imported": 0,
+    "success_rate": 20.0
+  },
+  "verification": {
+    "users": {
+      "local_count": 20,
+      "cloudsql_count": 20,
+      "match": true
+    },
+    "badges": {
+      "local_count": 5,
+      "cloudsql_count": 5,
+      "match": true
+    },
+    "food_items": {
+      "local_count": 0,
+      "cloudsql_count": 0,
+      "match": true
+    },
+    "user_preferences": {
+      "local_count": 0,
+      "cloudsql_count": 0,
+      "match": true
+    },
+    "nutrition_goals": {
+      "local_count": 90,
+      "cloudsql_count": 90,
+      "match": true
+    },
+    "meals": {
+      "local_count": 1677,
+      "cloudsql_count": 1677,
+      "match": true
+    },
+    "meal_images": {
+      "local_count": 4,
+      "cloudsql_count": 0,
+      "match": false
+    },
+    "nutrition_data": {
+      "local_count": 0,
+      "cloudsql_count": 0,
+      "match": true
+    },
+    "user_health_metrics": {
+      "local_count": 1350,
+      "cloudsql_count": 1350,
+      "match": true
+    },
+    "mood_tracking": {
+      "local_count": 349,
+      "cloudsql_count": 349,
+      "match": true
+    },
+    "water_intake": {
+      "local_count": 416,
+      "cloudsql_count": 0,
+      "match": false
+    },
+    "exercise_logs": {
+      "local_count": 221,
+      "cloudsql_count": 0,
+      "match": false
+    },
+    "sleep_tracking": {
+      "local_count": 378,
+      "cloudsql_count": 378,
+      "match": true
+    },
+    "daily_nutrition_summaries": {
+      "local_count": 450,
+      "cloudsql_count": 450,
+      "match": true
+    },
+    "user_badges": {
+      "local_count": 30,
+      "cloudsql_count": 30,
+      "match": true
+    }
+  }
+}

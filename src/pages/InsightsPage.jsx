@@ -54,7 +54,7 @@ const InsightsPage = () => {
 
   const COLORS = ['#f97316', '#3b82f6', '#10b981', '#f59e0b'];
 
-  const renderBodyScoreDashboard = () => (
+  const renderBodyScoreDashboard = () => 
     <div className="space-y-6">
       {/* Header with rounded corners and centered buttons */}
       <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl p-6 shadow-xl">
@@ -170,9 +170,9 @@ const InsightsPage = () => {
         {/* Body Composition Card */}
         <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
           <h3 className="text-lg font-bold text-gray-700 mb-4">Body Composition</h3>
-          {isLoading ? (
+          {isLoading ? 
             <InlineLoader text="Loading body composition data..." size="medium" />
-          ) : (
+           : 
             <ResponsiveContainer width="100%" height={250}>
               <RePieChart>
                 <Pie
@@ -184,30 +184,30 @@ const InsightsPage = () => {
                   paddingAngle={5}
                   dataKey="value"
                 >
-                  {bodyCompositionData.map((entry, index) => (
+                  {bodyCompositionData.map((entry, index) => 
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
+                  )}
                 </Pie>
                 <Tooltip />
               </RePieChart>
             </ResponsiveContainer>
-          )}
+          }
           <div className="grid grid-cols-2 gap-3 mt-4">
-            {bodyCompositionData.map((item, index) => (
+            {bodyCompositionData.map((item, index) => 
               <div key={item.name} className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full`} style={{ backgroundColor: COLORS[index] }} />
                 <span className="text-sm text-gray-600">{item.name}: {item.value}%</span>
               </div>
-            ))}
+            )}
           </div>
         </div>
 
         {/* Weight Trend Card */}
         <div className="bg-gray-100 rounded-2xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
           <h3 className="text-lg font-bold text-gray-700 mb-4">Weight Trend</h3>
-          {isLoading ? (
+          {isLoading ? 
             <InlineLoader text="Loading weight trend data..." size="medium" />
-          ) : (
+           : 
             <ResponsiveContainer width="100%" height={250}>
               <LineChart data={weightData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -224,13 +224,13 @@ const InsightsPage = () => {
                 />
               </LineChart>
             </ResponsiveContainer>
-          )}
+          }
         </div>
       </div>
     </div>
-  );
+  ;
 
-  const renderNutritionDashboard = () => (
+  const renderNutritionDashboard = () => 
     <div className="space-y-6">
       <div className="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-2xl p-6 shadow-xl">
         <div className="text-center mb-6">
@@ -240,7 +240,7 @@ const InsightsPage = () => {
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {nutrientData.map((nutrient, index) => (
+        {nutrientData.map((nutrient, index) => 
           <div key={nutrient.name} className="bg-gray-100 rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between mb-4">
               <nutrient.icon className="w-8 h-8 text-green-500" />
@@ -266,17 +266,17 @@ const InsightsPage = () => {
                   style={{ width: `${nutrient.percentage}%` }}
                 ></div>
               </div>
-              {nutrient.recommendation && (
+              {nutrient.recommendation && 
                 <p className="text-xs text-gray-500 mt-2">{nutrient.recommendation}</p>
-              )}
+              }
             </div>
           </div>
-        ))}
+        )}
       </div>
     </div>
-  );
+  ;
 
-  const renderWellnessDashboard = () => (
+  const renderWellnessDashboard = () => 
     <div className="space-y-6">
       <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-xl">
         <div className="text-center mb-6">
@@ -320,7 +320,7 @@ const InsightsPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
   return (
     <div className="min-h-screen bg-gray-50">

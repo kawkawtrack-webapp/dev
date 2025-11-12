@@ -24,7 +24,7 @@ const MealTrackingNav = ({ onNavClick, currentPage, showBackButton = true, showQ
       <div className="flex items-center justify-between">
         {/* Left side - Back button */}
         <div className="flex items-center gap-4">
-          {showBackButton && (
+          {showBackButton && 
             <button
               onClick={() => onNavClick('MealTracking')}
               className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors duration-200"
@@ -32,11 +32,11 @@ const MealTrackingNav = ({ onNavClick, currentPage, showBackButton = true, showQ
               <ArrowLeft className="w-4 h-4" />
               <span className="font-medium">Back to Hub</span>
             </button>
-          )}
+          }
         </div>
 
         {/* Right side - Quick access buttons */}
-        {showQuickAccess && (
+        {showQuickAccess && 
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 mr-2">Quick Access:</span>
             {quickAccessItems.map((item) => {
@@ -59,7 +59,7 @@ const MealTrackingNav = ({ onNavClick, currentPage, showBackButton = true, showQ
               );
             })}
           </div>
-        )}
+        }
       </div>
     </div>
   );

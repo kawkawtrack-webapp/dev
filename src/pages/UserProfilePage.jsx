@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
-import { Icons } from '../assets';
+import { UserCircle, Edit } from 'lucide-react';
 import UserProfileModal from '../components/modals/UserProfileModal';
 
 const UserProfilePage = () => {
-  const { user, isDemoMode } = useAuth();
+  const { user } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const activityLevels = [
@@ -31,34 +31,29 @@ const UserProfilePage = () => {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-4">
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              {user?.avatar ? (
+              {user?.avatar_url ?
                 <img
-                  src={user.avatar.startsWith('avatar-') 
-                    ? `/avatars/${user.avatar}.png` 
-                    : user.avatar
+                  src={user.avatar_url.startsWith('avatar-')
+                    ? `/avatars/${user.avatar_url}.png`
+                    : user.avatar_url
                   }
                   alt="User Avatar"
                   className="w-full h-full rounded-full object-cover"
                 />
-              ) : (
-                <Icons.UserCircle className="w-12 h-12 text-white" />
-              )}
+               :
+                <UserCircle className="w-12 h-12 text-white" />
+              }
             </div>
             <div>
               <h1 className="text-2xl font-bold text-text-primary">{user?.name || 'User'}</h1>
               <p className="text-text-secondary">{user?.email}</p>
-              {isDemoMode && (
-                <span className="inline-block px-2 py-1 text-xs bg-primary/20 text-primary rounded-full mt-1">
-                  Demo Mode
-                </span>
-              )}
             </div>
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
             className="btn btn--primary"
           >
-            <Icons.Edit className="w-4 h-4 mr-2" />
+            <Edit className="w-4 h-4 mr-2" />
             Edit Profile
           </button>
         </div>
@@ -90,29 +85,29 @@ const UserProfilePage = () => {
               <div>
                 <h3 className="text-sm font-medium text-text-secondary mb-1">Dietary Preferences</h3>
                 <div className="flex flex-wrap gap-2">
-                  {user?.dietary_preferences?.length > 0 ? (
-                    user.dietary_preferences.map(pref => (
+                  {user?.dietary_preferences?.length > 0 ? 
+                    user.dietary_preferences.map(pref => 
                       <span key={pref} className="px-2 py-1 bg-primary/20 text-primary rounded-full text-xs">
                         {pref}
                       </span>
-                    ))
-                  ) : (
+                    )
+                   : 
                     <p className="text-text-primary">None specified</p>
-                  )}
+                  }
                 </div>
               </div>
               <div>
                 <h3 className="text-sm font-medium text-text-secondary mb-1">Health Goals</h3>
                 <div className="flex flex-wrap gap-2">
-                  {user?.health_goals?.length > 0 ? (
-                    user.health_goals.map(goal => (
+                  {user?.health_goals?.length > 0 ? 
+                    user.health_goals.map(goal => 
                       <span key={goal} className="px-2 py-1 bg-secondary/20 text-secondary rounded-full text-xs">
                         {goal}
                       </span>
-                    ))
-                  ) : (
+                    )
+                   : 
                     <p className="text-text-primary">None specified</p>
-                  )}
+                  }
                 </div>
               </div>
             </div>

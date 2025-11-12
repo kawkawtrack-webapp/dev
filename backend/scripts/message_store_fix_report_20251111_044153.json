@@ -1,0 +1,10 @@
+{
+  "fix_time": "2025-11-11T04:41:53.057866",
+  "message_store_status": {
+    "local_exists": true,
+    "cloudsql_exists": false
+  },
+  "fix_applied": true,
+  "test_migration_success": true,
+  "recommendation": "The migration script has been fixed to exclude non-existent tables like message_store"
+}

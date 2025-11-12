@@ -11,7 +11,7 @@ function Achievements() {
       <div className="card col-span-2">
         <h3 className="text-heading mb-4">Achievements & Challenges</h3>
         <ul className="space-y-3">
-          {items.map((it, i) => (
+          {items.map((it, i) => 
             <li key={i} className="flex items-start justify-between p-3 rounded-xl border bg-surface-hover">
               <div>
                 <p className="font-medium text-text-primary">{it.label}</p>
@@ -19,7 +19,7 @@ function Achievements() {
               </div>
               {it.done && <span className="text-caption font-semibold text-success">Completed</span>}
             </li>
-          ))}
+          )}
         </ul>
       </div>
     );

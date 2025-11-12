@@ -155,12 +155,16 @@ echo # ================================
 
 echo.
 echo # Google Gemini Configuration
-echo GEMINI_API_KEY=AIzaSyDWxeAf-Jo_0pWanwFM7Qh3TggmveoXcSw
-echo GEMINI_MODEL=gemini-pro
-echo.
-echo # OpenAI Configuration ^(Optional^)
+echo # ----------------------------------------------------------------------
+echo # Core API Keys (replace with your actual keys)
+echo # ----------------------------------------------------------------------
+echo GEMINI_API_KEY=
+echo REACT_APP_GEMINI_API_KEY=
+
+echo # Optional: OpenAI API Key (if you plan to use OpenAI models)
 echo OPENAI_API_KEY=
-echo OPENAI_MODEL=gpt-3.5-turbo
+
+echo # Optional: Database connection string (defaults to SQLite)
 echo.
 echo # AI Service Settings
 

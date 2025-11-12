@@ -3,10 +3,11 @@ import {
   Settings, User, Bell, Shield, Palette, Monitor, Moon, Sun,
   MessageCircle, Phone, Mail, Send, Facebook, Twitter, Instagram,
   Linkedin, Youtube, Github, Globe, Camera, Edit3, Save, X,
-  ChevronRight, Toggle, Volume2, VolumeX, Smartphone, Laptop,
+  ChevronRight, ToggleLeft, Volume2, VolumeX, Smartphone, Laptop,
   HelpCircle, FileText, Lock, Eye, EyeOff, Download, Upload,
   CreditCard, Trash2, Plus, Check, AlertTriangle, Info
 } from 'lucide-react';
+import { formatTime } from '../utils/dateUtils';
 
 const SettingsPage = () => {
   // Main navigation state
@@ -51,7 +52,7 @@ const SettingsPage = () => {
     email: 'john.doe@example.com',
     phone: '+1 (555) 123-4567',
     bio: 'Health enthusiast focused on wellness and nutrition',
-    avatar: null
+    avatar_url: null
   });
   const [isEditing, setIsEditing] = useState(false);
 
@@ -107,7 +108,7 @@ const SettingsPage = () => {
         id: chatMessages.length + 1,
         sender: 'user',
         message: newMessage,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: formatTime(new Date())
       };
       setChatMessages([...chatMessages, message]);
       setNewMessage('');
@@ -135,7 +136,7 @@ const SettingsPage = () => {
   };
 
   // Render Dashboard Controls
-  const renderDashboardControls = () => (
+  const renderDashboardControls = () => 
     <div className="space-y-6">
       {/* Theme Settings */}
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
@@ -148,7 +149,7 @@ const SettingsPage = () => {
             { id: 'light', label: 'Light', icon: Sun },
             { id: 'dark', label: 'Dark', icon: Moon },
             { id: 'auto', label: 'Auto', icon: Monitor }
-          ].map(({ id, label, icon: Icon }) => (
+          ].map(({ id, label, icon: Icon }) => 
             <button
               key={id}
               onClick={() => setTheme(id)}
@@ -161,7 +162,7 @@ const SettingsPage = () => {
               <Icon className="w-6 h-6 mx-auto mb-2" />
               <span className="text-sm font-medium">{label}</span>
             </button>
-          ))}
+          )}
         </div>
       </div>
 
@@ -172,7 +173,7 @@ const SettingsPage = () => {
           <h3 className="text-lg font-semibold text-gray-700">Notification Preferences</h3>
         </div>
         <div className="space-y-4">
-          {Object.entries(notifications).map(([key, value]) => (
+          {Object.entries(notifications).map(([key, value]) => 
             <div key={key} className="flex items-center justify-between">
               <div>
                 <span className="text-sm font-medium text-gray-700 capitalize">
@@ -200,7 +201,7 @@ const SettingsPage = () => {
                 />
               </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -269,10 +270,10 @@ const SettingsPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Customer Support
-  const renderCustomerSupport = () => (
+  const renderCustomerSupport = () => 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Contact Form */}
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
@@ -354,7 +355,7 @@ const SettingsPage = () => {
         
         {/* Chat Messages */}
         <div className="h-64 overflow-y-auto border border-gray-200 rounded-lg p-4 mb-4 space-y-3">
-          {chatMessages.map((msg) => (
+          {chatMessages.map((msg) => 
             <div
               key={msg.id}
               className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -374,7 +375,7 @@ const SettingsPage = () => {
                 </p>
               </div>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Chat Input */}
@@ -404,7 +405,7 @@ const SettingsPage = () => {
               'Billing Questions',
               'Technical Support',
               'Feature Request'
-            ].map((action) => (
+            ].map((action) => 
               <button
                 key={action}
                 onClick={() => setNewMessage(action)}
@@ -412,15 +413,15 @@ const SettingsPage = () => {
               >
                 {action}
               </button>
-            ))}
+            )}
           </div>
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Social Media
-  const renderSocialMedia = () => (
+  const renderSocialMedia = () => 
     <div className="space-y-6">
       {/* Social Media Links */}
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
@@ -436,7 +437,7 @@ const SettingsPage = () => {
             { platform: 'linkedin', icon: Linkedin, color: 'text-blue-700', label: 'LinkedIn' },
             { platform: 'youtube', icon: Youtube, color: 'text-red-500', label: 'YouTube' },
             { platform: 'github', icon: Github, color: 'text-gray-800', label: 'GitHub' }
-          ].map(({ platform, icon: Icon, color, label }) => (
+          ].map(({ platform, icon: Icon, color, label }) => 
             <div key={platform} className="flex items-center gap-3">
               <Icon className={`w-5 h-5 ${color}`} />
               <div className="flex-1">
@@ -450,7 +451,7 @@ const SettingsPage = () => {
                 />
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -466,7 +467,7 @@ const SettingsPage = () => {
             { key: 'workouts', label: 'Share Workouts', desc: 'Post workout summaries to social media' },
             { key: 'meals', label: 'Share Meals', desc: 'Share healthy meal photos and recipes' },
             { key: 'progress', label: 'Share Progress', desc: 'Share weight and fitness progress updates' }
-          ].map(({ key, label, desc }) => (
+          ].map(({ key, label, desc }) => 
             <div key={key} className="flex items-center justify-between">
               <div>
                 <span className="text-sm font-medium text-gray-700">{label}</span>
@@ -478,14 +479,14 @@ const SettingsPage = () => {
                 <span className="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1" />
               </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Account Settings
-  const renderAccountSettings = () => (
+  const renderAccountSettings = () => 
     <div className="space-y-6">
       {/* Profile Information */}
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
@@ -507,78 +508,78 @@ const SettingsPage = () => {
           {/* Avatar */}
           <div className="flex-shrink-0">
             <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center">
-              {profile.avatar ? (
-                <img src={profile.avatar} alt="Profile" className="w-20 h-20 rounded-full object-cover" />
-              ) : (
+              {profile.avatar_url ?
+                <img src={profile.avatar_url} alt="Profile" className="w-20 h-20 rounded-full object-cover" />
+               :
                 <User className="w-8 h-8 text-gray-400" />
-              )}
+              }
             </div>
-            {isEditing && (
+            {isEditing && 
               <button className="mt-2 text-xs text-gray-600 hover:text-gray-700 flex items-center gap-1">
                 <Camera className="w-3 h-3" />
                 Change Photo
               </button>
-            )}
+            }
           </div>
 
           {/* Profile Fields */}
           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-              {isEditing ? (
+              {isEditing ? 
                 <input
                   type="text"
                   value={profile.name}
                   onChange={(e) => setProfile({...profile, name: e.target.value})}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
-              ) : (
+               : 
                 <p className="text-gray-700">{profile.name}</p>
-              )}
+              }
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-              {isEditing ? (
+              {isEditing ? 
                 <input
                   type="email"
                   value={profile.email}
                   onChange={(e) => setProfile({...profile, email: e.target.value})}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-gray-500"
                 />
-              ) : (
+               : 
                 <p className="text-gray-700">{profile.email}</p>
-              )}
+              }
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
-              {isEditing ? (
+              {isEditing ? 
                 <input
                   type="tel"
                   value={profile.phone}
                   onChange={(e) => setProfile({...profile, phone: e.target.value})}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-gray-500"
                 />
-              ) : (
+               : 
                 <p className="text-gray-700">{profile.phone}</p>
-              )}
+              }
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">Bio</label>
-              {isEditing ? (
+              {isEditing ? 
                 <textarea
                   value={profile.bio}
                   onChange={(e) => setProfile({...profile, bio: e.target.value})}
                   rows={3}
                   className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-gray-500"
                 />
-              ) : (
+               : 
                 <p className="text-gray-700">{profile.bio}</p>
-              )}
+              }
             </div>
           </div>
         </div>
 
-        {isEditing && (
+        {isEditing && 
           <div className="mt-6 flex gap-3">
             <button
               onClick={handleProfileSave}
@@ -594,7 +595,7 @@ const SettingsPage = () => {
               Cancel
             </button>
           </div>
-        )}
+        }
       </div>
 
       {/* Account Actions */}
@@ -625,10 +626,10 @@ const SettingsPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Privacy & Security
-  const renderPrivacySecurity = () => (
+  const renderPrivacySecurity = () => 
     <div className="space-y-6">
       {/* Privacy Settings */}
       <div className="bg-gray-100 rounded-xl p-6 shadow-sm border border-gray-200">
@@ -652,7 +653,7 @@ const SettingsPage = () => {
           {[
             { key: 'dataCollection', label: 'Data Collection', desc: 'Allow collection of usage data for improvements' },
             { key: 'analytics', label: 'Analytics', desc: 'Share anonymous analytics data' }
-          ].map(({ key, label, desc }) => (
+          ].map(({ key, label, desc }) => 
             <div key={key} className="flex items-center justify-between">
               <div>
                 <span className="text-sm font-medium text-gray-900">{label}</span>
@@ -671,7 +672,7 @@ const SettingsPage = () => {
                 />
               </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -693,7 +694,7 @@ const SettingsPage = () => {
           {[
             { key: 'twoFactor', label: 'Two-Factor Authentication', desc: 'Add an extra layer of security' },
             { key: 'loginAlerts', label: 'Login Alerts', desc: 'Get notified of new login attempts' }
-          ].map(({ key, label, desc }) => (
+          ].map(({ key, label, desc }) => 
             <div key={key} className="flex items-center justify-between">
               <div>
                 <span className="text-sm font-medium text-gray-700">{label}</span>
@@ -712,11 +713,11 @@ const SettingsPage = () => {
                 />
               </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Main render function
   const renderActiveTab = () => {
@@ -749,7 +750,7 @@ const SettingsPage = () => {
       {/* Navigation Tabs */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
         <div className="flex overflow-x-auto">
-          {tabs.map(({ id, label, icon: Icon }) => (
+          {tabs.map(({ id, label, icon: Icon }) => 
             <button
               key={id}
               onClick={() => setActiveTab(id)}
@@ -762,7 +763,7 @@ const SettingsPage = () => {
               <Icon className="w-4 h-4" />
               {label}
             </button>
-          ))}
+          )}
         </div>
       </div>
 

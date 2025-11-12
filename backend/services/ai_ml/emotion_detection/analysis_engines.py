@@ -96,10 +96,10 @@ class CustomModelAnalyzer:
     def _load_model(self):
         """Load custom emotion detection model"""
         try:
-            from tensorflow import keras
+            import tensorflow as tf
             model_path = os.path.join(os.path.dirname(__file__), "..", "..", "..", MODEL_PATH)
             if os.path.exists(model_path):
-                return keras.models.load_model(model_path)
+                return tf.keras.models.load_model(model_path)
             else:
                 logger.warning(f"Custom model not found at: {model_path}")
                 return None

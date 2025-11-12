@@ -4,11 +4,17 @@ Database initialization script
 Run this to create all database tables
 """
 
+import sys
+import os
+
+# Add the parent directory to the Python path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from db.database import engine, Base
 from models import (
-    User, Badge, Meal, MealImage, FoodItem, NutritionData,
-    UserHealthMetric, NutritionGoal, DailyNutritionSummary,
-    MoodTracking, WaterIntake, ExerciseActivity, UserBadge, UserPreference
+    User, Badge, UserBadge, MealImage, UserHealthMetric, 
+    NutritionGoal, DailyNutritionSummary, MoodTracking, 
+    WaterIntake, ExerciseLog, SleepTracking
 )
 
 def init_database():

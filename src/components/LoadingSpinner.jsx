@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import LoadingScreen from './LoadingScreen';
 
 const LoadingSpinner = ({ 
   size = 'medium', 
-  text = 'Loading...', 
+  text = 'Loading...',
   fullScreen = false,
   className = '' 
 }) => {
@@ -35,7 +36,7 @@ const LoadingSpinner = ({
             ease: "linear"
           }}
         />
-        {text && (
+        {text && 
           <motion.p 
             className={`text-gray-600 dark:text-gray-400 ${textSizeClasses[size]}`}
             initial={{ opacity: 0 }}
@@ -44,37 +45,33 @@ const LoadingSpinner = ({
           >
             {text}
           </motion.p>
-        )}
+        }
       </div>
     </div>
   );
 };
 
-// Page Loading Component - for full page loading states
-export const PageLoader = ({ text = 'Loading page...' }) => (
-  <LoadingSpinner 
-    size="large" 
-    text={text} 
-    className="min-h-[400px]" 
-  />
-);
+// Page Loading Component - for full page loading states with Lottie animation
+export const PageLoader = ({ text = 'Loading your wellness journey...' }) => 
+  <LoadingScreen message={text} />
+;
 
 // Inline Loading Component - for smaller loading states
-export const InlineLoader = ({ text = 'Loading...', size = 'small' }) => (
+export const InlineLoader = ({ text = 'Loading...', size = 'small' }) => 
   <LoadingSpinner 
     size={size} 
     text={text} 
     className="py-4" 
   />
-);
+;
 
 // Overlay Loading Component - for full screen overlays
-export const OverlayLoader = ({ text = 'Processing...' }) => (
+export const OverlayLoader = ({ text = 'Processing...' }) => 
   <LoadingSpinner 
     size="large" 
     text={text} 
     fullScreen={true} 
   />
-);
+;
 
 export default LoadingSpinner;

@@ -1,0 +1,173 @@
+================================================================================
+CLOUD SQL CONNECTIVITY TEST REPORT
+================================================================================
+Generated: 2025-11-10 15:56:05
+Project: KawKawTrack Web Application
+
+TEST SUMMARY
+----------------------------------------
+Total Tests: 13
+Passed: 2
+Failed: 11
+Skipped: 0
+Success Rate: 15.4%
+Total Duration: 7.17 seconds
+
+OVERALL STATUS: 11 TEST(S) FAILED
+Some connectivity issues need to be resolved before migration.
+
+CONNECTION INFORMATION
+----------------------------------------
+Connection Method: direct_ip
+Connection Name: gaia-capstone6-prd:us-central1:kktweb-app
+Instance Id: kktweb-app
+Database Name: kktweb_app
+User: kkt_user
+Is Cloud Environment: False
+Pool Size: 10
+Max Overflow: 20
+Ssl Mode: require
+
+DETAILED TEST RESULTS
+----------------------------------------
+[FAIL] Environment Variables Check
+   Status: FAIL
+   Message: Missing environment variables: CLOUD_SQL_CONNECTION_NAME, CLOUD_SQL_PUBLIC_IP, CLOUD_SQL_INSTANCE_ID, CLOUD_SQL_DB_NAME, CLOUD_SQL_DB_USER, CLOUD_SQL_DB_PASSWORD
+   Duration: 0.002s
+
+[PASS] Connection Method Detection
+   Status: PASS
+   Message: Correctly detected direct_ip method (cloud_env: False)
+   Duration: 0.000s
+   Details:
+     detected_method: direct_ip
+     is_cloud_env: False
+
+[FAIL] Direct IP Connection
+   Status: FAIL
+   Message: Direct IP connection failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.146s
+
+[FAIL] Database Authentication
+   Status: FAIL
+   Message: Authentication failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.000s
+
+[FAIL] Invalid Credentials Handling
+   Status: FAIL
+   Message: Invalid credentials test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.004s
+
+[FAIL] Database Permissions (CRUD)
+   Status: FAIL
+   Message: Database permissions test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.002s
+
+[FAIL] Connection Pooling
+   Status: FAIL
+   Message: Connection pooling test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.001s
+
+[FAIL] SSL/TLS Connection
+   Status: FAIL
+   Message: SSL connection test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.000s
+
+[FAIL] Connection Timeout
+   Status: FAIL
+   Message: Connection timeout test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.003s
+
+[FAIL] Retry Logic
+   Status: FAIL
+   Message: Retry logic failed: (builtins.NoneType) None
+[SQL: Connection test failed]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 7.008s
+
+[FAIL] Performance Metrics
+   Status: FAIL
+   Message: Performance metrics test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.002s
+
+[FAIL] Batch Operations
+   Status: FAIL
+   Message: Batch operations test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   Duration: 0.000s
+
+[PASS] Connection Information
+   Status: PASS
+   Message: Connection information gathered successfully
+   Duration: 0.000s
+   Details:
+     connection_method: direct_ip
+     connection_name: gaia-capstone6-prd:us-central1:kktweb-app
+     instance_id: kktweb-app
+     database_name: kktweb_app
+     user: kkt_user
+     is_cloud_environment: False
+     pool_size: 10
+     max_overflow: 20
+     ssl_mode: require
+
+RECOMMENDATIONS
+----------------------------------------
+The following issues need to be addressed:
+   • Environment Variables Check: Missing environment variables: CLOUD_SQL_CONNECTION_NAME, CLOUD_SQL_PUBLIC_IP, CLOUD_SQL_INSTANCE_ID, CLOUD_SQL_DB_NAME, CLOUD_SQL_DB_USER, CLOUD_SQL_DB_PASSWORD
+   • Direct IP Connection: Direct IP connection failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Database Authentication: Authentication failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Invalid Credentials Handling: Invalid credentials test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Database Permissions (CRUD): Database permissions test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Connection Pooling: Connection pooling test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • SSL/TLS Connection: SSL connection test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Connection Timeout: Connection timeout test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Retry Logic: Retry logic failed: (builtins.NoneType) None
+[SQL: Connection test failed]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Performance Metrics: Performance metrics test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+   • Batch Operations: Batch operations test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option "command_timeout"
+
+(Background on this error at: https://sqlalche.me/e/20/f405)
+
+Recommended actions:
+   1. Review and fix failed connectivity tests
+   2. Verify Cloud SQL instance configuration
+   3. Check network connectivity and firewall rules
+   4. Validate database credentials and permissions
+   5. Re-run tests after fixing issues
+
+================================================================================

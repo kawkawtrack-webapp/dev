@@ -195,7 +195,7 @@ const AICoachingPage = ({ onNavClick }) => {
               { id: 'goals', label: 'Goals', icon: <Target className="w-4 h-4" /> },
               { id: 'recommendations', label: 'Recommendations', icon: <Brain className="w-4 h-4" /> },
               { id: 'insights', label: 'Insights', icon: <TrendingUp className="w-4 h-4" /> }
-            ].map((tab) => (
+            ].map((tab) => 
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -208,11 +208,11 @@ const AICoachingPage = ({ onNavClick }) => {
                 {tab.icon}
                 {tab.label}
               </button>
-            ))}
+            )}
           </div>
         </div>
 
-        {activeTab === 'chat' && (
+        {activeTab === 'chat' && 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Chat Interface */}
             <div className="lg:col-span-2">
@@ -232,7 +232,7 @@ const AICoachingPage = ({ onNavClick }) => {
 
                 {/* Chat Messages */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                  {messages.map((msg) => (
+                  {messages.map((msg) => 
                     <div
                       key={msg.id}
                       className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -252,7 +252,7 @@ const AICoachingPage = ({ onNavClick }) => {
                         </p>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
 
                 {/* Chat Input */}
@@ -287,7 +287,7 @@ const AICoachingPage = ({ onNavClick }) => {
                     'Suggest a healthy breakfast',
                     'Am I eating enough protein?',
                     'Help me plan dinner'
-                  ].map((question, index) => (
+                  ].map((question, index) => 
                     <button
                       key={index}
                       onClick={() => setMessage(question)}
@@ -298,7 +298,7 @@ const AICoachingPage = ({ onNavClick }) => {
                         <ChevronRight className="w-4 h-4 text-gray-400" />
                       </div>
                     </button>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -328,15 +328,15 @@ const AICoachingPage = ({ onNavClick }) => {
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'goals' && (
+        {activeTab === 'goals' && 
           <div className="space-y-6">
             {/* Active Goals */}
             <div className="bg-gray-100 border border-gray-200 rounded-lg p-6">
               <h3 className="text-xl font-semibold text-gray-700 mb-6">Active Goals</h3>
               <div className="space-y-6">
-                {coachingGoals.map((goal) => (
+                {coachingGoals.map((goal) => 
                   <div key={goal.id} className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="font-semibold text-gray-700">{goal.title}</h4>
@@ -365,7 +365,7 @@ const AICoachingPage = ({ onNavClick }) => {
                       <p className="text-sm font-medium text-gray-700">{goal.nextMilestone}</p>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
@@ -398,7 +398,7 @@ const AICoachingPage = ({ onNavClick }) => {
                     difficulty: 'Medium',
                     impact: 'High'
                   }
-                ].map((goal, index) => (
+                ].map((goal, index) => 
                   <div key={index} className="p-4 border border-gray-200 rounded-lg hover:border-orange-300 cursor-pointer">
                     <h4 className="font-semibold text-gray-900 mb-2">{goal.title}</h4>
                     <p className="text-sm text-gray-600 mb-3">{goal.description}</p>
@@ -411,18 +411,18 @@ const AICoachingPage = ({ onNavClick }) => {
                       </span>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'recommendations' && (
+        {activeTab === 'recommendations' && 
           <div className="space-y-6">
             <div className="bg-gray-100 border border-gray-200 rounded-lg p-6">
               <h3 className="text-xl font-semibold text-gray-700 mb-6">Personalized Recommendations</h3>
               <div className="space-y-6">
-                {aiRecommendations.map((rec) => (
+                {aiRecommendations.map((rec) => 
                   <div key={rec.id} className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
                     <div className="flex items-start justify-between mb-3">
                       <h4 className="font-semibold text-gray-700">{rec.title}</h4>
@@ -456,7 +456,7 @@ const AICoachingPage = ({ onNavClick }) => {
                       </button>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
@@ -486,16 +486,16 @@ const AICoachingPage = ({ onNavClick }) => {
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'insights' && (
+        {activeTab === 'insights' && 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Weekly Insights */}
             <div className="lg:col-span-2">
               <div className="bg-gray-100 border border-gray-200 rounded-lg p-6 mb-6">
                 <h3 className="text-xl font-semibold text-gray-700 mb-6">This Week's Insights</h3>
                 <div className="space-y-4">
-                  {weeklyInsights.map((insight) => (
+                  {weeklyInsights.map((insight) => 
                     <div key={insight.id} className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
                       <div className="flex items-start gap-3">
                         <div className="text-2xl">{insight.title.split(' ')[0]}</div>
@@ -506,16 +506,16 @@ const AICoachingPage = ({ onNavClick }) => {
                           <p className="text-sm text-gray-600 mb-2">{insight.description}</p>
                           <div className="flex items-center justify-between">
                             <span className="text-xs text-gray-500">{insight.date}</span>
-                            {insight.actionable && (
+                            {insight.actionable && 
                               <button className="text-xs text-gray-600 hover:text-gray-700 font-medium">
                                 Take Action →
                               </button>
-                            )}
+                            }
                           </div>
                         </div>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -604,7 +604,7 @@ const AICoachingPage = ({ onNavClick }) => {
               </div>
             </div>
           </div>
-        )}
+        }
       </div>
   );
 };

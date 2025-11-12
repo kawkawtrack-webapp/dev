@@ -44,7 +44,7 @@ const LeaderboardCard = () => {
                   { name: 'Your Team', rank: 2, pts: 2650, pct: 78, highlight: true, icon: <User className="w-4 h-4 text-blue-500" /> },
                   { name: 'Team Beta', rank: 3, pts: 2420, pct: 72, highlight: false, icon: <Lightning className="w-4 h-4 text-purple-500" /> },
                   { name: 'Team Gamma', rank: 4, pts: 2180, pct: 65, highlight: false, icon: <Flame className="w-4 h-4 text-red-500" /> }
-                ].map(team => (
+                ].map(team => 
                   <div key={team.rank} className={`p-4 rounded-xl ${team.highlight ? 'bg-orange-50 border-2 border-orange-500' : 'bg-gray-100 border border-gray-200 shadow-sm'}`}>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
@@ -60,7 +60,7 @@ const LeaderboardCard = () => {
                       </div>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
@@ -75,7 +75,7 @@ const LeaderboardCard = () => {
                   { name: 'ZenMaster42', rank: 1, pts: 890, pct: 95, highlight: false, icon: <Flower className="w-4 h-4 text-purple-500" /> },
                   { name: 'You', rank: 2, pts: 780, pct: 82, highlight: true, icon: <Smile className="w-4 h-4 text-yellow-500" /> },
                   { name: 'MindfulMama', rank: 3, pts: 745, pct: 78, highlight: false, icon: <Flower className="w-4 h-4 text-pink-500" /> }
-                ].map(user => (
+                ].map(user => 
                   <div key={user.rank} className={`p-4 rounded-xl ${user.highlight ? 'bg-orange-50 border-2 border-orange-500' : 'bg-gray-100 border border-gray-200 shadow-sm'}`}>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ const LeaderboardCard = () => {
                       </div>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ const LeaderboardCard = () => {
                 { id: 2, name: 'HealthyDad', emoji: '🏃', level: 12, pts: 3680, streak: 21, achievements: 32, badges: 2, tags: ['Consistency King', 'Wellness Warrior'] },
                 { id: 3, name: 'ZenMaster', emoji: '🧘', level: 18, pts: 5120, streak: 45, achievements: 67, badges: 3, tags: ['Mindfulness Guru', 'Meditation Master'] },
                 { id: 4, name: 'ActiveAmy', emoji: '💃', level: 10, pts: 2940, streak: 14, achievements: 28, badges: 2, tags: ['Step Counter', 'Morning Warrior'] }
-              ].map(champion => (
+              ].map(champion => 
                 <div key={champion.id} className="bg-gray-100 border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow shadow-sm">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="text-3xl">{champion.emoji}</div>
@@ -124,9 +124,9 @@ const LeaderboardCard = () => {
                     <div><span className="font-bold text-blue-600">{champion.badges}</span><br/><span className="text-gray-600">Badges</span></div>
                   </div>
                   <div className="flex flex-wrap gap-2 mb-3">
-                    {champion.tags.map(tag => (
+                    {champion.tags.map(tag => 
                       <span key={tag} className="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded-full shadow-sm">{tag}</span>
-                    ))}
+                    )}
                   </div>
                   <div className="flex gap-2">
                     <button 
@@ -144,7 +144,7 @@ const LeaderboardCard = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </div>

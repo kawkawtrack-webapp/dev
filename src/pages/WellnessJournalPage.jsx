@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatDate, formatTime } from '../utils';
 import { InlineLoader } from '../components/LoadingSpinner';
 import { 
   // Core icons
@@ -189,7 +190,7 @@ const WellnessJournalPage = () => {
   const ProgressRing = ({ percentage, size = 120, strokeWidth = 8 }) => {
     const radius = (size - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
-    const strokeDasharray = `${(percentage / 100) * circumference} ${circumference}`;
+    const strokeDasharray = `${percentage / 100 * circumference} ${circumference}`;
 
     return (
       <div className="relative flex items-center justify-center">
@@ -220,7 +221,7 @@ const WellnessJournalPage = () => {
     );
   };
 
-  const renderMindfulnessPage = () => (
+  const renderMindfulnessPage = () => 
     <div className="space-y-6">
       {/* Header Card with Health Insights Theme */}
       <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl p-6 shadow-xl">
@@ -261,7 +262,7 @@ const WellnessJournalPage = () => {
             { id: 'body-score', label: 'Body Score', icon: Target },
             { id: 'nutrition', label: 'Nutrition', icon: Heart },
             { id: 'wellness', label: 'Wellness', icon: Activity }
-          ].map((tab) => (
+          ].map((tab) => 
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
@@ -274,7 +275,7 @@ const WellnessJournalPage = () => {
               <tab.icon className="w-5 h-5 mr-2" />
               {tab.label}
             </button>
-          ))}
+          )}
         </nav>
       </div>
 
@@ -487,9 +488,9 @@ const WellnessJournalPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
-  const renderWellnessHub = () => (
+  const renderWellnessHub = () => 
     <div className="space-y-6">
       {/* Enhanced Header with Real-time Status */}
       <div className="card bg-gradient-to-r from-success to-primary text-white">
@@ -535,7 +536,7 @@ const WellnessJournalPage = () => {
 
       {/* Sidebar Navigation */}
       <div className="flex space-x-1 bg-surface rounded-lg p-1">
-        {['overview', 'insights', 'details', 'trends'].map((tab) => (
+        {['overview', 'insights', 'details', 'trends'].map((tab) => 
           <button
             key={tab}
             onClick={() => setActiveInsightTab(tab)}
@@ -547,7 +548,7 @@ const WellnessJournalPage = () => {
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Main Content Grid */}
@@ -681,9 +682,9 @@ const WellnessJournalPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
-  const renderSleepManagement = () => (
+  const renderSleepManagement = () => 
     <div className="space-y-6">
       {/* Enhanced Header with Sleep Score */}
       <div className="card bg-gradient-to-r from-primary to-primary-light text-white">
@@ -782,9 +783,9 @@ const WellnessJournalPage = () => {
             </div>
           </div>
           <div className="h-64 mb-4">
-            {isLoading ? (
+            {isLoading ? 
               <InlineLoader text="Loading sleep pattern data..." />
-            ) : (
+             : 
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={sleepData}>
                   <CartesianGrid strokeDasharray="3 3" />
@@ -799,7 +800,7 @@ const WellnessJournalPage = () => {
                   <Bar dataKey="hours" fill="#6366F1" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
-            )}
+            }
           </div>
           
           {/* Sleep Stages Breakdown */}
@@ -1028,9 +1029,9 @@ const WellnessJournalPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
-  const renderConnectedDevices = () => (
+  const renderConnectedDevices = () => 
     <div className="space-y-6">
       {/* Enhanced Header with Device Status Overview */}
       <div className="card bg-gradient-to-r from-primary to-success text-white">
@@ -1409,7 +1410,7 @@ const WellnessJournalPage = () => {
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Journal helper functions
   const saveJournalEntry = () => {
@@ -1417,8 +1418,8 @@ const WellnessJournalPage = () => {
       const newEntry = {
         id: generateId(),
         ...currentEntry,
-        date: new Date().toISOString().split('T')[0],
-        time: new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' }),
+        date: formatDate(new Date()),
+        time: formatTime(new Date()),
         wordCount: currentEntry.content.trim().split(/\s+/).length,
         tags: currentEntry.tags.filter(tag => tag.trim() !== '')
       };
@@ -1458,7 +1459,7 @@ const WellnessJournalPage = () => {
     { value: 'motivated', label: '💪 Motivated', color: 'text-error' }
   ];
 
-  const renderPersonalJournal = () => (
+  const renderPersonalJournal = () => 
     <div className="space-y-6">
       {/* Enhanced Header - Following Wellness Hub Pattern */}
       <div className="card bg-gradient-to-r from-success to-primary text-white">
@@ -1502,7 +1503,7 @@ const WellnessJournalPage = () => {
           { id: 'write', name: 'Write', icon: BookOpen },
           { id: 'entries', name: 'My Entries', icon: Calendar },
           { id: 'insights', name: 'Insights', icon: BarChart3 }
-        ].map((tab) => (
+        ].map((tab) => 
           <button
             key={tab.id}
             onClick={() => setJournalTab(tab.id)}
@@ -1515,11 +1516,11 @@ const WellnessJournalPage = () => {
             <tab.icon className="w-4 h-4" />
             {tab.name}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Tab Content */}
-      {journalTab === 'write' && (
+      {journalTab === 'write' && 
         <div className="card">
           <div className="space-y-4">
             <div>
@@ -1558,9 +1559,9 @@ const WellnessJournalPage = () => {
                   className="input"
                 >
                   <option value="">Select your mood...</option>
-                  {moodOptions.map((mood) => (
+                  {moodOptions.map((mood) => 
                     <option key={mood.value} value={mood.value}>{mood.label}</option>
-                  ))}
+                  )}
                 </select>
               </div>
 
@@ -1599,9 +1600,9 @@ const WellnessJournalPage = () => {
             </div>
           </div>
         </div>
-      )}
+      }
 
-      {journalTab === 'entries' && (
+      {journalTab === 'entries' && 
         <div className="space-y-4">
           {/* Search and Filter */}
           <div className="card">
@@ -1625,9 +1626,9 @@ const WellnessJournalPage = () => {
                   className="input"
                 >
                   <option value="">All Moods</option>
-                  {moodOptions.map((mood) => (
+                  {moodOptions.map((mood) => 
                     <option key={mood.value} value={mood.value}>{mood.label}</option>
-                  ))}
+                  )}
                 </select>
               </div>
             </div>
@@ -1635,7 +1636,7 @@ const WellnessJournalPage = () => {
 
           {/* Journal Entries */}
           <div className="space-y-4">
-            {filteredEntries.length === 0 ? (
+            {filteredEntries.length === 0 ? 
               <div className="card text-center">
                 <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
                 <h3 className="text-lg font-medium text-text-primary mb-2">
@@ -1647,17 +1648,17 @@ const WellnessJournalPage = () => {
                     : 'Try adjusting your search terms or filters'
                   }
                 </p>
-                {journalEntries.length === 0 && (
+                {journalEntries.length === 0 && 
                   <button
                     onClick={() => setJournalTab('write')}
                     className="btn btn--success"
                   >
                     Write First Entry
                   </button>
-                )}
+                }
               </div>
-            ) : (
-              filteredEntries.map((entry) => (
+             : 
+              filteredEntries.map((entry) => 
                 <div key={entry.id} className="card hover:shadow-md transition-shadow">
                   <div className="flex justify-between items-start mb-3">
                     <div>
@@ -1666,11 +1667,11 @@ const WellnessJournalPage = () => {
                         <span>{entry.date}</span>
                         <span>{entry.time}</span>
                         <span>{entry.wordCount} words</span>
-                        {entry.mood && (
+                        {entry.mood && 
                           <span className={`font-medium ${moodOptions.find(m => m.value === entry.mood)?.color || 'text-text-secondary'}`}>
                             {moodOptions.find(m => m.value === entry.mood)?.label || entry.mood}
                           </span>
-                        )}
+                        }
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -1691,26 +1692,26 @@ const WellnessJournalPage = () => {
                   
                   <p className="text-text-secondary mb-3 line-clamp-3">{entry.content}</p>
                   
-                  {entry.tags.length > 0 && (
+                  {entry.tags.length > 0 && 
                     <div className="flex flex-wrap gap-2">
-                      {entry.tags.map((tag, index) => (
+                      {entry.tags.map((tag, index) => 
                         <span
                           key={index}
                           className="px-2 py-1 bg-success/10 text-success text-xs rounded-full"
                         >
                           #{tag}
                         </span>
-                      ))}
+                      )}
                     </div>
-                  )}
+                  }
                 </div>
-              ))
-            )}
+              )
+            }
           </div>
         </div>
-      )}
+      }
 
-      {journalTab === 'insights' && (
+      {journalTab === 'insights' && 
         <div className="space-y-6">
           {/* Writing Statistics */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -1768,7 +1769,7 @@ const WellnessJournalPage = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {moodOptions.map((mood) => {
                 const count = journalEntries.filter(entry => entry.mood === mood.value).length;
-                const percentage = journalEntries.length > 0 ? (count / journalEntries.length) * 100 : 0;
+                const percentage = journalEntries.length > 0 ? count / journalEntries.length * 100 : 0;
                 return (
                   <div key={mood.value} className="text-center">
                     <div className={`text-2xl mb-2 ${mood.color}`}>{mood.label}</div>
@@ -1784,27 +1785,27 @@ const WellnessJournalPage = () => {
           <div className="card">
             <h3 className="text-lg font-semibold text-text-primary mb-4">Writing Activity</h3>
             <div className="space-y-3">
-              {journalEntries.slice(0, 5).map((entry) => (
+              {journalEntries.slice(0, 5).map((entry) => 
                 <div key={entry.id} className="flex items-center justify-between py-2 border-b border-border last:border-b-0">
                   <div>
                     <p className="font-medium text-text-primary">{entry.title}</p>
                     <p className="text-sm text-text-secondary">{entry.date} • {entry.wordCount} words</p>
                   </div>
-                  {entry.mood && (
+                  {entry.mood && 
                     <span className={`text-sm ${moodOptions.find(m => m.value === entry.mood)?.color || 'text-text-secondary'}`}>
                       {moodOptions.find(m => m.value === entry.mood)?.label || entry.mood}
                     </span>
-                  )}
+                  }
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </div>
-      )}
+      }
     </div>
-  );
+  ;
 
-  const renderIntegrationSettings = () => (
+  const renderIntegrationSettings = () => 
     <div className="space-y-6">
       {/* Enhanced Header with Real-time Status - Following Wellness Hub Pattern */}
       <div className="card bg-gradient-to-r from-blue-500 to-blue-600 text-white">
@@ -1898,7 +1899,7 @@ const WellnessJournalPage = () => {
 
       {/* Enhanced Tab Navigation */}
       <div className="flex space-x-1 bg-surface rounded-lg p-1">
-        {['overview', 'analytics', 'sync-status', 'performance'].map((tab) => (
+        {['overview', 'analytics', 'sync-status', 'performance'].map((tab) => 
           <button
             key={tab}
             className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
@@ -1909,7 +1910,7 @@ const WellnessJournalPage = () => {
           >
             {tab.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Integration Analytics Dashboard */}
@@ -2213,7 +2214,7 @@ const WellnessJournalPage = () => {
         </button>
       </div>
     </div>
-  );
+  ;
 
   const renderCurrentPage = () => {
     switch(activePage) {

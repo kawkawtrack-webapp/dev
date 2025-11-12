@@ -1,0 +1,49 @@
+.oauth-button {
+  @apply w-full flex items-center justify-center gap-3 px-4 py-3 
+    border border-gray-300 rounded-lg shadow-sm 
+    text-sm font-medium text-gray-700 
+    bg-white hover:bg-gray-50 
+    transition-all duration-200 ease-in-out
+    focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500;
+}
+
+.oauth-button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.oauth-button:hover:not(:disabled) {
+  @apply transform scale-[1.02] shadow-md;
+}
+
+.oauth-button:active:not(:disabled) {
+  @apply transform scale-[0.98];
+}
+
+.oauth-button__icon {
+  @apply w-5 h-5 transition-transform duration-200;
+}
+
+.oauth-button:hover:not(:disabled) .oauth-button__icon {
+  @apply transform scale-110;
+}
+
+.oauth-divider {
+  @apply relative my-6;
+}
+
+.oauth-divider::before {
+  content: '';
+  @apply absolute inset-0 flex items-center;
+}
+
+.oauth-divider::before > div {
+  @apply w-full border-t border-gray-300;
+}
+
+.oauth-divider__text {
+  @apply relative flex justify-center text-sm font-medium;
+}
+
+.oauth-divider__text span {
+  @apply px-3 bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-600;
+}

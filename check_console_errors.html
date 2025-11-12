@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Error Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .warning { background-color: #fff3cd; color: #856404; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        #console-output {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>API Configuration Verification</h1>
+        
+        <div class="test-section">
+            <h2>Environment Variables Check</h2>
+            <div id="env-check"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>API Connectivity Tests</h2>
+            <button onclick="testBackendConnection()">Test Backend Connection</button>
+            <button onclick="testGeminiAPI()">Test Gemini API</button>
+            <button onclick="testAuthEndpoint()">Test Auth Endpoint</button>
+            <div id="api-results"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Console Output</h2>
+            <div id="console-output"></div>
+            <button onclick="clearConsole()">Clear Console</button>
+        </div>
+    </div>
+
+    <script>
+        // Capture console output
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        const consoleOutput = document.getElementById('console-output');
+        
+        function addToConsole(type, ...args) {
+            const timestamp = new Date().toLocaleTimeString();
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            consoleOutput.textContent += `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('log', ...args);
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('error', ...args);
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole('warn', ...args);
+        };
+        
+        function clearConsole() {
+            consoleOutput.textContent = '';
+        }
+        
+        // Check environment variables
+        function checkEnvironmentVariables() {
+            const envCheck = document.getElementById('env-check');
+            const results = [];
+            
+            // Check for Vite environment variables
+            const geminiKey = import.meta.env.VITE_GEMINI_API_KEY;
+            const apiUrl = import.meta.env.VITE_API_URL;
+            
+            results.push({
+                name: 'VITE_GEMINI_API_KEY',
+                status: geminiKey ? 'success' : 'error',
+                message: geminiKey ? `Found: ${geminiKey.substring(0, 10)}...` : 'Not found'
+            });
+            
+            results.push({
+                name: 'VITE_API_URL',
+                status: apiUrl ? 'success' : 'warning',
+                message: apiUrl || 'Using default (relative paths)'
+            });
+            
+            envCheck.innerHTML = results.map(r => `
+                <div class="status ${r.status}">
+                    <strong>${r.name}:</strong> ${r.message}
+                </div>
+            `).join('');
+        }
+        
+        // Test backend connection
+        async function testBackendConnection() {
+            const resultsDiv = document.getElementById('api-results');
+            console.log('Testing backend connection...');
+            
+            try {
+                const response = await fetch('http://localhost:8000/', {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    console.log('Backend connection successful');
+                    resultsDiv.innerHTML += '<div class="status success">Backend connection: SUCCESS</div>';
+                } else {
+                    console.log(`Backend responded with status: ${response.status}`);
+                    resultsDiv.innerHTML += `<div class="status warning">Backend connection: ${response.status}</div>`;
+                }
+            } catch (error) {
+                console.error('Backend connection failed:', error);
+                resultsDiv.innerHTML += '<div class="status error">Backend connection: FAILED</div>';
+            }
+        }
+        
+        // Test Gemini API (through backend)
+        async function testGeminiAPI() {
+            const resultsDiv = document.getElementById('api-results');
+            console.log('Testing Gemini API through backend...');
+            
+            try {
+                const response = await fetch('/api/test/gemini', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: 'Hello, this is a test'
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Gemini API test successful:', data);
+                    resultsDiv.innerHTML += '<div class="status success">Gemini API: SUCCESS</div>';
+                } else {
+                    console.log(`Gemini API test failed with status: ${response.status}`);
+                    const errorData = await response.text();
+                    console.log('Error response:', errorData);
+                    resultsDiv.innerHTML += `<div class="status warning">Gemini API: ${response.status}</div>`;
+                }
+            } catch (error) {
+                console.error('Gemini API test failed:', error);
+                resultsDiv.innerHTML += '<div class="status error">Gemini API: FAILED</div>';
+            }
+        }
+        
+        // Test auth endpoint
+        async function testAuthEndpoint() {
+            const resultsDiv = document.getElementById('api-results');
+            console.log('Testing auth endpoint...');
+            
+            try {
+                const response = await fetch('/api/auth/status', {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Auth endpoint test successful:', data);
+                    resultsDiv.innerHTML += '<div class="status success">Auth endpoint: SUCCESS</div>';
+                } else {
+                    console.log(`Auth endpoint test failed with status: ${response.status}`);
+                    resultsDiv.innerHTML += `<div class="status warning">Auth endpoint: ${response.status}</div>`;
+                }
+            } catch (error) {
+                console.error('Auth endpoint test failed:', error);
+                resultsDiv.innerHTML += '<div class="status error">Auth endpoint: FAILED</div>';
+            }
+        }
+        
+        // Initialize checks on page load
+        window.addEventListener('load', () => {
+            console.log('Page loaded, starting checks...');
+            checkEnvironmentVariables();
+            
+            // Check for any existing errors
+            window.addEventListener('error', (event) => {
+                console.error('JavaScript error:', event.error);
+            });
+            
+            window.addEventListener('unhandledrejection', (event) => {
+                console.error('Unhandled promise rejection:', event.reason);
+            });
+        });
+    </script>
+</body>
+</html>

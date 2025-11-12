@@ -69,7 +69,7 @@ const squareData = [
 
 // Generate squares with improved animation
 const generateSquares = () => {
-    return shuffle(squareData).map((sq) => (
+    return shuffle(squareData).map((sq) => 
       <motion.div
         key={sq.id}
         layout
@@ -81,7 +81,7 @@ const generateSquares = () => {
           backgroundPosition: "center",
         }}
       ></motion.div>
-    ));
+    );
   };
   
   // Animated Squares Component with improved animation from shuffleCard.jsx

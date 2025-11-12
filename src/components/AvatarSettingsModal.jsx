@@ -1,23 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    FaTimes,
+    FaXmark,
     FaCamera,
     FaUpload,
     FaTrash,
     FaCheck,
-    FaUndo,
-    FaSave,
+    FaArrowRotateLeft,
+    FaFloppyDisk,
     FaUser,
     FaPalette,
-    FaMagic,
+    FaWandMagicSparkles,
     FaArrowLeft
-} from 'react-icons/fa';
+} from 'react-icons/fa6';
 import { useAuth } from '../contexts/AuthContext';
 
 const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
-    const { user, token, updateAvatar, isDemoMode } = useAuth();
-    console.log('AvatarSettingsModal props:', { isOpen, currentAvatar });
+    const { user, token, updateAvatar } = useAuth();
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(currentAvatar || null);
     const [isDragging, setIsDragging] = useState(false);
@@ -97,19 +96,31 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
 
     const handleSave = async () => {
         if (previewUrl && user) {
-            // In demo mode, skip API calls and update locally
-            if (isDemoMode) {
-                updateAvatar(previewUrl);
-                if (onSave) {
-                    onSave(previewUrl);
-                }
-                onClose();
-                return;
-            }
-
             // For authenticated users, try to update in backend
             if (token) {
                 try {
+                    // If it's a file (not a URL), upload it first
+                    if (selectedImage && typeof selectedImage !== 'string') {
+                        const formData = new FormData();
+                        formData.append('avatar', selectedImage);
+                        
+                        const uploadResponse = await fetch('/api/auth/upload-avatar', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: formData
+                        });
+                        
+                        if (uploadResponse.ok) {
+                            const uploadResult = await uploadResponse.json();
+                            setPreviewUrl(uploadResult.avatar_url);
+                        } else {
+                            throw new Error('Failed to upload avatar');
+                        }
+                    }
+                    
+                    // Update profile with avatar URL
                     const response = await fetch('/api/auth/profile', {
                         method: 'PUT',
                         headers: {
@@ -117,7 +128,7 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                             'Authorization': `Bearer ${token}`
                         },
                         body: JSON.stringify({
-                            avatar: previewUrl
+                            avatar_url: previewUrl
                         })
                     });
 
@@ -125,7 +136,7 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                         // Update local auth context
                         updateAvatar(previewUrl);
                         
-                        // Call the original onSave callback if provided
+                        // Call original onSave callback if provided
                         if (onSave) {
                             onSave(previewUrl);
                         }
@@ -149,6 +160,13 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                     }
                     onClose();
                 }
+            } else {
+                // Update avatar locally
+                updateAvatar(previewUrl);
+                if (onSave) {
+                    onSave(previewUrl);
+                }
+                onClose();
             }
         }
     };
@@ -200,7 +218,7 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                                 onClick={onClose}
                                 className="text-white/80 hover:text-white transition"
                             >
-                                <FaTimes size={24} />
+                                <FaXmark size={24} />
                             </button>
                         </div>
                     </div>
@@ -214,18 +232,18 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                                 <div className="flex justify-center">
                                     <div className="relative">
                                         <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-gray-200 shadow-xl">
-                                            {previewUrl ? (
+                                            {previewUrl ? 
                                                 <img
                                                     src={previewUrl}
                                                     alt="Avatar preview"
                                                     className="w-full h-full object-cover"
                                                     style={{ filter: filters.find(f => f.name === filter)?.style }}
                                                 />
-                                            ) : (
+                                             : 
                                                 <div className="w-full h-full bg-gray-100 flex items-center justify-center">
                                                     <FaUser className="text-gray-400 text-6xl" />
                                                 </div>
-                                            )}
+                                            }
                                         </div>
                                         <button
                                             onClick={() => fileInputRef.current?.click()}
@@ -270,14 +288,14 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                             </div>
 
                             {/* Filters Section */}
-                            {previewUrl && (
+                            {previewUrl && 
                                 <div className="mb-8">
                                     <h3 className="text-lg font-semibold mb-4 flex items-center">
-                                        <FaMagic className="mr-2" />
+                                        <FaWandMagicSparkles className="mr-2" />
                                         Filters
                                     </h3>
                                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-                                        {filters.map((f) => (
+                                        {filters.map((f) => 
                                             <button
                                                 key={f.name}
                                                 onClick={() => setFilter(f.name)}
@@ -291,20 +309,20 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                                                     className="w-12 h-12 mx-auto rounded-full overflow-hidden mb-2"
                                                     style={{ filter: f.style }}
                                                 >
-                                                    {previewUrl && (
+                                                    {previewUrl && 
                                                         <img
                                                             src={previewUrl}
                                                             alt={f.label}
                                                             className="w-full h-full object-cover"
                                                         />
-                                                    )}
+                                                    }
                                                 </div>
                                                 <p className="text-xs">{f.label}</p>
                                             </button>
-                                        ))}
+                                        )}
                                     </div>
                                 </div>
-                            )}
+                            }
                         </div>
 
                         {/* Sidebar */}
@@ -313,7 +331,7 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                             <div className="mb-8">
                                 <h3 className="text-lg font-semibold mb-4">Choose from Library</h3>
                                 <div className="grid grid-cols-3 gap-3">
-                                    {predefinedAvatars.map((avatar) => (
+                                    {predefinedAvatars.map((avatar) => 
                                         <button
                                             key={avatar.id}
                                             onClick={() => handlePredefinedSelect(avatar.url)}
@@ -328,35 +346,35 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                                                 alt={avatar.name}
                                                 className="w-full h-24 object-cover group-hover:scale-110 transition-transform"
                                             />
-                                            {previewUrl === avatar.url && (
+                                            {previewUrl === avatar.url && 
                                                 <div className="absolute top-1 right-1 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center">
                                                     <FaCheck size={12} />
                                                 </div>
-                                            )}
+                                            }
                                         </button>
-                                    ))}
+                                    )}
                                 </div>
                             </div>
 
                             {/* Avatar Backgrounds (for when no image) */}
-                            {!previewUrl && (
+                            {!previewUrl && 
                                 <div className="mb-8">
                                     <h3 className="text-lg font-semibold mb-4 flex items-center">
                                         <FaPalette className="mr-2" />
                                         Avatar Background
                                     </h3>
                                     <div className="grid grid-cols-3 gap-3">
-                                        {avatarBackgrounds.map((bg, index) => (
+                                        {avatarBackgrounds.map((bg, index) => 
                                             <button
                                                 key={index}
                                                 className="h-20 rounded-lg overflow-hidden border-2 border-gray-200 hover:border-gray-300 transition"
                                             >
                                                 <div className={`w-full h-full ${bg.color}`}></div>
                                             </button>
-                                        ))}
+                                        )}
                                     </div>
                                 </div>
-                            )}
+                            }
 
                             {/* Actions */}
                             <div className="space-y-3">
@@ -365,14 +383,14 @@ const AvatarSettingsModal = ({ isOpen, onClose, currentAvatar, onSave }) => {
                                     disabled={!previewUrl}
                                     className="w-full bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                                 >
-                                    <FaSave className="mr-2" />
+                                    <FaFloppyDisk className="mr-2" />
                                     Save Changes
                                 </button>
                                 <button
                                     onClick={handleReset}
                                     className="w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition flex items-center justify-center"
                                 >
-                                    <FaUndo className="mr-2" />
+                                    <FaArrowRotateLeft className="mr-2" />
                                     Reset
                                 </button>
                                 <button

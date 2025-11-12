@@ -48,11 +48,11 @@ const BadgeCollection = () => {
         <div className={`absolute top-2 right-2 w-3 h-3 rounded-full bg-gradient-to-r ${rarityColors[rarity]}`}></div>
         
         {/* Equipped indicator */}
-        {isEquipped && (
+        {isEquipped && 
           <div className="absolute -top-2 -right-2 bg-yellow-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
             ✓
           </div>
-        )}
+        }
 
         {/* Badge content */}
         <div className="text-center">
@@ -69,7 +69,7 @@ const BadgeCollection = () => {
           </p>
 
           {/* Progress ring for locked badges */}
-          {!earned && progress && !isSecret && (
+          {!earned && progress && !isSecret && 
             <div className="mt-2">
               <div className="relative w-12 h-12 mx-auto">
                 <svg className="w-12 h-12 transform -rotate-90" viewBox="0 0 36 36">
@@ -92,15 +92,15 @@ const BadgeCollection = () => {
                 </div>
               </div>
             </div>
-          )}
+          }
 
           {/* Sparkle animation for earned badges */}
-          {earned && (
+          {earned && 
             <div className="absolute inset-0 pointer-events-none">
               <Sparkles className="absolute top-1 left-1 w-3 h-3 text-yellow-400 animate-pulse" />
               <Sparkles className="absolute bottom-1 right-1 w-3 h-3 text-yellow-400 animate-pulse delay-500" />
             </div>
-          )}
+          }
         </div>
       </div>
     );
@@ -225,7 +225,7 @@ const BadgeCollection = () => {
       </div>
 
       {/* Badge Categories */}
-      {badgeCategories.map((category, categoryIndex) => (
+      {badgeCategories.map((category, categoryIndex) => 
         <div key={categoryIndex}>
           <h3 className="text-lg font-bold text-blue-900 mb-4 flex items-center gap-2">
             <span className={`${colorMap[category.color]} px-3 py-1 rounded-lg flex items-center gap-2`}>
@@ -234,17 +234,17 @@ const BadgeCollection = () => {
             </span>
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {category.badges.map((badge, badgeIndex) => (
+            {category.badges.map((badge, badgeIndex) => 
               <Badge 
                 key={badgeIndex} 
                 {...badge} 
                 category={category.name.toLowerCase()}
                 canEquip={badge.earned && equippedBadges.length < 3}
               />
-            ))}
+            )}
           </div>
         </div>
-      ))}
+      )}
 
       {/* Badge Features Info */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">

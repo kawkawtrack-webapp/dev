@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaRobot } from 'react-icons/fa';
+import { FaRobot } from 'react-icons/fa6';
 
 const AiAnalysis = () => {
   return (

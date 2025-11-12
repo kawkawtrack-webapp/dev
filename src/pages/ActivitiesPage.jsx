@@ -110,7 +110,7 @@ const ActivitiesPage = () => {
 
         {/* Activities Grid */}
         <div className="space-y-8">
-          {filteredActivities.length > 0 ? (
+          {filteredActivities.length > 0 ? 
             filteredActivities.map(activity => {
               const ActivityComponent = activity.component;
               return (
@@ -119,13 +119,13 @@ const ActivitiesPage = () => {
                 </div>
               );
             })
-          ) : (
+           : 
             <div className="bg-gray-100 rounded-xl shadow-sm border border-gray-200 p-12 text-center hover:shadow-md transition-all duration-300">
               <TrendingUp className="w-16 h-16 text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-gray-600 mb-2">No Activities Found</h3>
               <p className="text-gray-500">Try adjusting your search or filter criteria</p>
             </div>
-          )}
+          }
         </div>
     </div>
   );

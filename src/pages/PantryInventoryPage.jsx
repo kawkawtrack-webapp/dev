@@ -111,7 +111,7 @@ const PantryInventoryPage = ({ onNavClick }) => {
             <h3 className="text-lg font-semibold text-gray-900">Pantry Items</h3>
           </div>
           <div className="divide-y divide-gray-200">
-            {pantryItems.map((item) => (
+            {pantryItems.map((item) => 
               <div key={item.id} className="p-6 hover:bg-gray-50 transition-colors">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -135,7 +135,7 @@ const PantryInventoryPage = ({ onNavClick }) => {
                   </div>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>

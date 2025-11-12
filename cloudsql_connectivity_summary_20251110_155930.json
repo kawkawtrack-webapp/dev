@@ -1,0 +1,145 @@
+{
+  "test_summary": {
+    "total_tests": 13,
+    "passed": 4,
+    "failed": 9,
+    "skipped": 0,
+    "success_rate": 30.76923076923077,
+    "total_duration": 137.239878,
+    "start_time": "2025-11-10T15:57:13.199529",
+    "end_time": "2025-11-10T15:59:30.439407"
+  },
+  "test_results": [
+    {
+      "test_name": "Environment Variables Check",
+      "status": "PASS",
+      "message": "All required environment variables are set",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:57:13.205801",
+      "details": null
+    },
+    {
+      "test_name": "Connection Method Detection",
+      "status": "PASS",
+      "message": "Correctly detected direct_ip method (cloud_env: False)",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:57:13.205801",
+      "details": {
+        "detected_method": "direct_ip",
+        "is_cloud_env": false
+      }
+    },
+    {
+      "test_name": "Direct IP Connection",
+      "status": "FAIL",
+      "message": "Direct IP connection failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.109667778015137,
+      "timestamp": "2025-11-10T15:57:23.315469",
+      "details": null
+    },
+    {
+      "test_name": "Database Authentication",
+      "status": "FAIL",
+      "message": "Authentication failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.007202625274658,
+      "timestamp": "2025-11-10T15:57:33.322671",
+      "details": null
+    },
+    {
+      "test_name": "Invalid Credentials Handling",
+      "status": "FAIL",
+      "message": "Unexpected error with invalid credentials: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.004655361175537,
+      "timestamp": "2025-11-10T15:57:43.327831",
+      "details": null
+    },
+    {
+      "test_name": "Database Permissions (CRUD)",
+      "status": "FAIL",
+      "message": "Database permissions test failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.01569390296936,
+      "timestamp": "2025-11-10T15:57:53.343525",
+      "details": null
+    },
+    {
+      "test_name": "Connection Pooling",
+      "status": "FAIL",
+      "message": "Connection pooling test failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.01511812210083,
+      "timestamp": "2025-11-10T15:58:03.358643",
+      "details": null
+    },
+    {
+      "test_name": "SSL/TLS Connection",
+      "status": "FAIL",
+      "message": "SSL connection test failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.013715505599976,
+      "timestamp": "2025-11-10T15:58:13.372359",
+      "details": null
+    },
+    {
+      "test_name": "Connection Timeout",
+      "status": "PASS",
+      "message": "Connection correctly timed out after 10.00s",
+      "duration": 10.00498342514038,
+      "timestamp": "2025-11-10T15:58:23.377342",
+      "details": {
+        "expected_timeout": 1,
+        "actual_timeout": 10.004384279251099
+      }
+    },
+    {
+      "test_name": "Retry Logic",
+      "status": "FAIL",
+      "message": "Retry logic failed: (builtins.NoneType) None\n[SQL: Connection test failed]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 47.047988414764404,
+      "timestamp": "2025-11-10T15:59:10.425937",
+      "details": null
+    },
+    {
+      "test_name": "Performance Metrics",
+      "status": "FAIL",
+      "message": "Performance metrics test failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.00688648223877,
+      "timestamp": "2025-11-10T15:59:20.433329",
+      "details": null
+    },
+    {
+      "test_name": "Batch Operations",
+      "status": "FAIL",
+      "message": "Batch operations test failed: (psycopg2.OperationalError) connection to server at \"34.72.34.171\", port 5432 failed: timeout expired\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 10.006077766418457,
+      "timestamp": "2025-11-10T15:59:30.439407",
+      "details": null
+    },
+    {
+      "test_name": "Connection Information",
+      "status": "PASS",
+      "message": "Connection information gathered successfully",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:59:30.439407",
+      "details": {
+        "connection_method": "direct_ip",
+        "connection_name": "gaia-capstone6-prd:us-central1:kktweb-app",
+        "instance_id": "kktweb-app",
+        "database_name": "kktweb_app",
+        "user": "kkt_user",
+        "is_cloud_environment": false,
+        "pool_size": 10,
+        "max_overflow": 20,
+        "ssl_mode": "require"
+      }
+    }
+  ],
+  "connection_info": {
+    "connection_method": "direct_ip",
+    "connection_name": "gaia-capstone6-prd:us-central1:kktweb-app",
+    "instance_id": "kktweb-app",
+    "database_name": "kktweb_app",
+    "user": "kkt_user",
+    "is_cloud_environment": false,
+    "pool_size": 10,
+    "max_overflow": 20,
+    "ssl_mode": "require"
+  }
+}

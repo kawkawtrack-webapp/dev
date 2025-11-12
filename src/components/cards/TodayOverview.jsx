@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaRunning, FaAppleAlt, FaBed, FaBrain } from 'react-icons/fa';
+import { FaRunning, FaApple, FaBed, FaBrain } from 'react-icons/fa';
 
 const TodayOverview = () => {
   return (

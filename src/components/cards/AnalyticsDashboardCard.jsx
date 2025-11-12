@@ -2,14 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { PieChart, Pie, Cell, Tooltip, Legend, ScatterChart, Scatter, XAxis, YAxis, ZAxis, ResponsiveContainer } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
-import { demoUser } from '../../data/demo-user-data';
 
 const AnalyticsDashboardCard = () => {
-    const { user, isDemoMode } = useAuth();
+    const { user } = useAuth();
     const [activeTab, setActiveTab] = React.useState('Daily');
     
-    // Use demo user data if in demo mode, otherwise use authenticated user or default data
-    const currentUser = isDemoMode ? demoUser : user;
+    // Use authenticated user data
+    const currentUser = user;
     
     const data = {
         Daily: {
@@ -37,9 +36,9 @@ const AnalyticsDashboardCard = () => {
         <>
             <div className="flex justify-between items-center mb-6">
                 <div className="flex space-x-2">
-                    {['Daily', 'Weekly', 'Monthly'].map(tab => (
+                    {['Daily', 'Weekly', 'Monthly'].map(tab => 
                         <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2 rounded-full font-semibold transition-all duration-200 ${activeTab === tab ? 'btn btn--pastel-orange' : 'btn btn--pastel-blue'}`}>{tab}</button> 
-                    ))}
+                    )}
                 </div>
             </div>
             
@@ -99,9 +98,9 @@ const AnalyticsDashboardCard = () => {
                          <ResponsiveContainer>
                             <PieChart>
                                 <Pie data={currentData.moodDistributionData} cx="50%" cy="50%" labelLine={false} outerRadius={80} fill="#8884d8" dataKey="value">
-                                    {currentData.moodDistributionData.map((entry, index) => (
+                                    {currentData.moodDistributionData.map((entry, index) => 
                                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                    ))}
+                                    )}
                                 </Pie>
                                 <Legend />
                             </PieChart>

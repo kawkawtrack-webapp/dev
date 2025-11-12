@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
-import { Icons } from '../../assets';
+import { FaCheck, FaCircleUser, FaXmark, FaCircleInfo, FaSpinner } from 'react-icons/fa6';
 
 const UserProfileModal = ({ isOpen, onClose, onSave }) => {
-  const { user, updateProfile, isDemoMode } = useAuth();
+  const { user, updateProfile } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -14,13 +14,27 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
     activity_level: 'moderate',
     dietary_preferences: [],
     health_goals: [],
-    avatar: ''
+    avatar_url: ''
   });
+  
+  // Calculate BMI whenever height or weight changes
+  const calculateBMI = (height, weight) => {
+    if (!height || !weight) return null;
+    const heightInMeters = height / 100;
+    const bmi = weight / (heightInMeters * heightInMeters);
+    return bmi.toFixed(1);
+  };
+  
+  const currentBMI = calculateBMI(formData.height, formData.weight);
+  
+  // Avatar state
+  const [avatar, setAvatar] = useState(user?.avatar || null);
+  const [avatarPreview, setAvatarPreview] = useState(user?.avatar || null);
   const [isSaving, setIsSaving] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState({});
 
-  const totalSteps = 4;
+  const totalSteps = 5; // Basic info, Physical metrics, Activity level, Dietary preferences, Health goals & avatar
 
   const activityLevels = [
     { value: 'sedentary', label: 'Sedentary', description: 'Little or no exercise' },
@@ -54,7 +68,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
         activity_level: user.activity_level || 'moderate',
         dietary_preferences: user.dietary_preferences || [],
         health_goals: user.health_goals || [],
-        avatar: user.avatar || 'avatar-1'
+        avatar_url: user.avatar_url || 'avatar-1'
       });
     }
   }, [user, isOpen]);
@@ -103,13 +117,16 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
         }
         break;
       case 3:
-        if (!formData.activity_level) {
-          newErrors.activity_level = 'Please select an activity level';
-        }
-        break;
-      case 4:
-        // Optional step, no validation required
-        break;
+         if (!formData.activity_level) {
+           newErrors.activity_level = 'Please select an activity level';
+         }
+         break;
+        case 4:
+         // Health goals - optional step, no validation required
+         break;
+        case 5:
+         // Avatar - optional step, no validation required
+         break;
     }
     
     setErrors(newErrors);
@@ -126,14 +143,127 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
     setCurrentStep(prev => Math.max(prev - 1, 1));
   };
 
+  const handleAvatarChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Create preview
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAvatarPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+      setAvatar(file);
+    }
+  };
+  
   const handleSave = async () => {
     if (!validateStep(currentStep)) return;
     
     setIsSaving(true);
     try {
-      await updateProfile(formData);
-      if (onSave) onSave(formData);
-      onClose();
+      // Calculate BMI if height and weight are provided
+      const bmi = calculateBMI(formData.height, formData.weight);
+      
+      // Prepare profile data
+      const profileData = {
+        ...formData,
+        bmi: bmi ? parseFloat(bmi) : null,
+        // Convert arrays to JSON strings for backend
+        dietary_preferences: JSON.stringify(formData.dietary_preferences),
+        health_goals: JSON.stringify(formData.health_goals)
+      };
+      
+      // Handle avatar upload separately if it's a file
+      if (avatar && typeof avatar !== 'string') {
+        // First upload avatar
+        const avatarFormData = new FormData();
+        avatarFormData.append('avatar', avatar);
+        
+        try {
+          const avatarResponse = await fetch('/api/auth/upload-avatar', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+            },
+            body: avatarFormData
+          });
+          
+          if (avatarResponse.ok) {
+            const avatarResult = await avatarResponse.json();
+            profileData.avatar_url = avatarResult.avatar_url;
+          }
+        } catch (avatarError) {
+          console.error('Error uploading avatar:', avatarError);
+          // Continue with profile update even if avatar upload fails
+        }
+      }
+      
+      // Update profile - try different endpoints/methods
+      let response;
+      try {
+        // First try PUT to /api/auth/profile
+        response = await fetch('/api/auth/profile', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+          },
+          body: JSON.stringify(profileData)
+        });
+      } catch (error) {
+        console.log('PUT method failed, trying PATCH...');
+      }
+      
+      // If PUT fails, try PATCH
+      if (!response || !response.ok) {
+        try {
+          response = await fetch('/api/auth/profile', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+            },
+            body: JSON.stringify(profileData)
+          });
+        } catch (error) {
+          console.log('PATCH method failed, trying POST to /api/user/profile...');
+        }
+      }
+      
+      // If both PUT and PATCH fail, try POST to /api/user/profile
+      if (!response || !response.ok) {
+        response = await fetch('/api/user/profile', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+          },
+          body: JSON.stringify(profileData)
+        });
+      }
+      
+      if (response.ok) {
+        const updatedUser = await response.json();
+        
+        // Update local auth context
+        if (updateProfile) {
+          await updateProfile(updatedUser);
+        }
+        
+        if (onSave) onSave(updatedUser);
+        onClose();
+      } else {
+        let errorMessage = 'Failed to save profile. Please try again.';
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.detail || errorMessage;
+        } catch (parseError) {
+          console.error('Could not parse error response:', parseError);
+        }
+        
+        console.error('Failed to update profile:', response.status, response.statusText);
+        setErrors({ general: errorMessage });
+      }
     } catch (error) {
       console.error('Error updating profile:', error);
       setErrors({ general: 'Failed to save profile. Please try again.' });
@@ -233,81 +363,39 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                 {errors.weight && <p className="text-red-500 text-sm mt-1">{errors.weight}</p>}
               </div>
             </div>
+            
+            {/* BMI Display */}
+            {currentBMI && (
+              <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="text-lg font-semibold text-blue-900">Your BMI</h4>
+                    <p className="text-sm text-blue-700">Body Mass Index</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-blue-900">{currentBMI}</div>
+                    <div className="text-sm text-blue-700">
+                      {currentBMI < 18.5 ? 'Underweight' :
+                       currentBMI < 25 ? 'Normal weight' :
+                       currentBMI < 30 ? 'Overweight' : 'Obese'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         );
 
       case 3:
         return (
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-text-primary mb-4">Activity Level</h3>
-            <div className="space-y-3">
-              {activityLevels.map((level) => (
-                <label
-                  key={level.value}
-                  className={`flex items-center p-4 rounded-theme border-2 cursor-pointer transition-theme ${
-                    formData.activity_level === level.value
-                      ? 'border-primary bg-primary/10'
-                      : 'border-border hover:border-primary/50'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="activity_level"
-                    value={level.value}
-                    checked={formData.activity_level === level.value}
-                    onChange={handleInputChange}
-                    className="sr-only"
-                  />
-                  <div className="flex-1">
-                    <div className="font-medium text-text-primary">{level.label}</div>
-                    <div className="text-sm text-text-secondary">{level.description}</div>
-                  </div>
-                  {formData.activity_level === level.value && (
-                    <Icons.Check className="w-5 h-5 text-primary" />
-                  )}
-                </label>
-              ))}
-            </div>
-          </div>
-        );
-
-      case 4:
-        return (
           <div className="space-y-6">
+            <h3 className="text-xl font-semibold text-text-primary mb-4">Dietary Preferences</h3>
+            <p className="text-text-secondary mb-4">Select any dietary preferences or restrictions that apply to you (optional)</p>
+            
             <div>
-              <h3 className="text-xl font-semibold text-text-primary mb-4">Choose Your Avatar</h3>
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-4 mb-6">
-                {avatarOptions.map((avatar) => (
-                  <button
-                    key={avatar}
-                    onClick={() => setFormData(prev => ({ ...prev, avatar }))}
-                    className={`w-16 h-16 rounded-full border-4 transition-theme ${
-                      formData.avatar === avatar
-                        ? 'border-primary'
-                        : 'border-border hover:border-primary/50'
-                    }`}
-                  >
-                    <img
-                      src={`/avatars/${avatar}.png`}
-                      alt={`Avatar ${avatar}`}
-                      className="w-full h-full rounded-full object-cover"
-                      onError={(e) => {
-                        e.target.style.display = 'none';
-                        e.target.nextSibling.style.display = 'flex';
-                      }}
-                    />
-                    <div className="w-full h-full rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center" style={{display: 'none'}}>
-                      <Icons.UserCircle className="w-8 h-8 text-white" />
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-medium text-text-primary mb-3">Dietary Preferences (Optional)</h4>
+              <h4 className="text-lg font-medium text-text-primary mb-3">Dietary Preferences</h4>
               <div className="flex flex-wrap gap-2">
-                {dietaryOptions.map((option) => (
+                {dietaryOptions.map((option) => 
                   <button
                     key={option}
                     onClick={() => handleArrayChange('dietary_preferences', option)}
@@ -319,30 +407,132 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                   >
                     {option}
                   </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-medium text-text-primary mb-3">Health Goals (Optional)</h4>
-              <div className="flex flex-wrap gap-2">
-                {healthGoalOptions.map((goal) => (
-                  <button
-                    key={goal}
-                    onClick={() => handleArrayChange('health_goals', goal)}
-                    className={`px-3 py-2 rounded-full text-sm transition-theme ${
-                      formData.health_goals.includes(goal)
-                        ? 'bg-primary text-white'
-                        : 'bg-surface-secondary text-text-secondary hover:bg-primary/20'
-                    }`}
-                  >
-                    {goal}
-                  </button>
-                ))}
+                )}
               </div>
             </div>
           </div>
         );
+
+      case 4:
+        return (
+          <div className="space-y-6">
+            <h3 className="text-xl font-semibold text-text-primary mb-4">Health Goals</h3>
+            <p className="text-text-secondary mb-4">Select your health goals (optional)</p>
+            
+            <div className="flex flex-wrap gap-2">
+              {healthGoalOptions.map((goal) => 
+                <button
+                  key={goal}
+                  onClick={() => handleArrayChange('health_goals', goal)}
+                  className={`px-3 py-2 rounded-full text-sm transition-theme ${
+                    formData.health_goals.includes(goal)
+                      ? 'bg-primary text-white'
+                      : 'bg-surface-secondary text-text-secondary hover:bg-primary/20'
+                  }`}
+                >
+                  {goal}
+                </button>
+              )}
+            </div>
+          </div>
+        );
+
+      case 5:
+        return (
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl font-semibold text-text-primary mb-4">Choose Your Avatar</h3>
+              
+              {/* Avatar Preview */}
+              <div className="flex justify-center mb-6">
+                <div className="relative">
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-gray-200 shadow-xl">
+                    {formData.avatar_url ?
+                      (formData.avatar_url.startsWith('http') ?
+                        <img
+                          src={formData.avatar_url}
+                          alt="Selected avatar"
+                          className="w-full h-full object-cover"
+                        />
+                        :
+                        <img
+                          src={`/avatars/${formData.avatar_url}.png`}
+                          alt="Selected avatar"
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.target.src = `https://ui-avatars.com/api/?name=${formData.name || 'User'}&background=random&size=128`;
+                          }}
+                        />
+                      )
+                      :
+                      <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+                        <FaCircleUser className="text-gray-400 text-6xl" />
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              
+              {/* Predefined Avatars */}
+              <div className="mb-6">
+                <h4 className="text-lg font-medium text-text-primary mb-3">Predefined Avatars</h4>
+                <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
+                  {avatarOptions.map((avatar) =>
+                    <button
+                      key={avatar}
+                      onClick={() => setFormData(prev => ({ ...prev, avatar_url: avatar }))}
+                      className={`w-16 h-16 rounded-full border-4 transition-all transform hover:scale-110 ${
+                        formData.avatar_url === avatar
+                          ? 'border-primary shadow-lg'
+                          : 'border-border hover:border-primary/50'
+                      }`}
+                    >
+                      <img
+                        src={`/avatars/${avatar}.png`}
+                        alt={`Avatar ${avatar}`}
+                        className="w-full h-full rounded-full object-cover"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                          e.target.nextSibling.style.display = 'flex';
+                        }}
+                      />
+                      <div className="w-full h-full rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center" style={{display: 'none'}}>
+                        <FaUserCircle className="w-8 h-8 text-white" />
+                      </div>
+                    </button>
+                  )}
+                </div>
+              </div>
+              
+              {/* Custom Avatar Upload */}
+              <div>
+                <h4 className="text-lg font-medium text-text-primary mb-3">Upload Custom Avatar</h4>
+                <div className="flex items-center space-x-4">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleAvatarChange}
+                    className="hidden"
+                    id="avatar-upload"
+                  />
+                  <label
+                    htmlFor="avatar-upload"
+                    className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 cursor-pointer transition-colors"
+                  >
+                    Choose File
+                  </label>
+                  {avatar && typeof avatar !== 'string' && (
+                    <span className="text-sm text-text-secondary">
+                      Selected: {avatar.name}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+
 
       default:
         return null;
@@ -351,7 +541,7 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -382,14 +572,14 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                   onClick={onClose}
                   className="text-text-secondary hover:text-text-primary transition-theme"
                 >
-                  <Icons.X className="w-6 h-6" />
+                  <FaTimes className="w-6 h-6" />
                 </button>
               </div>
 
               {/* Progress Bar */}
               <div className="mb-6">
                 <div className="flex justify-between mb-2">
-                  {Array.from({ length: totalSteps }, (_, i) => (
+                  {Array.from({ length: totalSteps }, (_, i) => 
                     <div
                       key={i}
                       className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
@@ -400,12 +590,12 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                     >
                       {i + 1}
                     </div>
-                  ))}
+                  )}
                 </div>
                 <div className="w-full bg-surface-secondary rounded-full h-2">
                   <div
                     className="bg-primary h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${(currentStep / totalSteps) * 100}%` }}
+                    style={{ width: `${currentStep / totalSteps * 100}%` }}
                   />
                 </div>
               </div>
@@ -416,19 +606,12 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
               </div>
 
               {/* Error Message */}
-              {errors.general && (
+              {errors.general && 
                 <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-theme">
                   {errors.general}
                 </div>
-              )}
+              }
 
-              {/* Demo Mode Notice */}
-              {isDemoMode && (
-                <div className="mb-4 p-3 bg-yellow-100 border border-yellow-400 text-yellow-700 rounded-theme">
-                  <Icons.Info className="w-4 h-4 inline mr-2" />
-                  You're in demo mode. Changes will be saved locally only.
-                </div>
-              )}
 
               {/* Footer */}
               <div className="flex justify-between">
@@ -441,35 +624,35 @@ const UserProfileModal = ({ isOpen, onClose, onSave }) => {
                 </button>
                 
                 <div className="flex gap-2">
-                  {currentStep < totalSteps ? (
+                  {currentStep < totalSteps ? 
                     <button
                       onClick={handleNext}
                       className="btn btn--primary"
                     >
                       Next
                     </button>
-                  ) : (
+                   : 
                     <button
                       onClick={handleSave}
                       disabled={isSaving}
                       className="btn btn--primary disabled:opacity-50"
                     >
-                      {isSaving ? (
+                      {isSaving ? 
                         <>
-                          <Icons.Loading className="w-4 h-4 mr-2 animate-spin" />
+                          <FaSpinner className="w-4 h-4 mr-2 animate-spin" />
                           Saving...
                         </>
-                      ) : (
+                       : 
                         'Save Profile'
-                      )}
+                      }
                     </button>
-                  )}
+                  }
                 </div>
               </div>
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };

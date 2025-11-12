@@ -51,6 +51,16 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
     dataProcessingConsent: false
   });
   
+  // Calculate BMI whenever height or weight changes
+  const calculateBMI = (height, weight) => {
+    if (!height || !weight) return null;
+    const heightInMeters = height / 100;
+    const bmi = weight / (heightInMeters * heightInMeters);
+    return bmi.toFixed(1);
+  };
+  
+  const currentBMI = calculateBMI(formData.height, formData.weight);
+  
   const [errors, setErrors] = useState({});
   const [selectedAvatar, setSelectedAvatar] = useState(null);
   const fileInputRef = useRef(null);
@@ -322,11 +332,11 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">Select gender</option>
-                  {genderOptions.map(option => (
+                  {genderOptions.map(option => 
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>
-                  ))}
+                  )}
                 </select>
               </div>
               
@@ -393,7 +403,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                 Activity Level *
               </label>
               <div className="space-y-3">
-                {activityLevels.map(level => (
+                {activityLevels.map(level => 
                   <div
                     key={level.value}
                     onClick={() => handleInputChange('activityLevel', level.value)}
@@ -408,12 +418,12 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                         <h4 className="font-medium text-gray-900">{level.label}</h4>
                         <p className="text-sm text-gray-600">{level.description}</p>
                       </div>
-                      {formData.activityLevel === level.value && (
+                      {formData.activityLevel === level.value && 
                         <Check className="w-5 h-5 text-blue-500" />
-                      )}
+                      }
                     </div>
                   </div>
-                ))}
+                )}
               </div>
               {errors.activityLevel && <p className="text-red-500 text-sm mt-1">{errors.activityLevel}</p>}
             </div>
@@ -423,7 +433,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                 Health Goals *
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {healthGoals.map(goal => (
+                {healthGoals.map(goal => 
                   <div
                     key={goal.value}
                     onClick={() => handleInputChange('healthGoals', goal.value)}
@@ -436,12 +446,12 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                     <div className="flex items-center space-x-3">
                       <span className="text-2xl">{goal.icon}</span>
                       <span className="font-medium text-gray-900">{goal.label}</span>
-                      {formData.healthGoals === goal.value && (
+                      {formData.healthGoals === goal.value && 
                         <Check className="w-5 h-5 text-blue-500 ml-auto" />
-                      )}
+                      }
                     </div>
                   </div>
-                ))}
+                )}
               </div>
               {errors.healthGoals && <p className="text-red-500 text-sm mt-1">{errors.healthGoals}</p>}
             </div>
@@ -456,11 +466,11 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="">Select dietary preference</option>
-                {dietaryPreferences.map(pref => (
+                {dietaryPreferences.map(pref => 
                   <option key={pref.value} value={pref.value}>
                     {pref.label}
                   </option>
-                ))}
+                )}
               </select>
             </div>
             
@@ -503,15 +513,15 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
             <div className="flex flex-col items-center space-y-6">
               <div className="relative">
                 <div className="w-32 h-32 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                  {selectedAvatar || formData.avatarUrl ? (
+                  {selectedAvatar || formData.avatarUrl ? 
                     <img
                       src={selectedAvatar || formData.avatarUrl}
                       alt="Avatar"
                       className="w-full h-full object-cover"
                     />
-                  ) : (
+                   : 
                     <User className="w-16 h-16 text-gray-400" />
-                  )}
+                  }
                 </div>
                 <button
                   onClick={() => fileInputRef.current?.click()}
@@ -542,7 +552,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                   Or choose from presets
                 </h3>
                 <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-                  {predefinedAvatars.map((avatar, index) => (
+                  {predefinedAvatars.map((avatar, index) => 
                     <div
                       key={index}
                       onClick={() => {
@@ -561,7 +571,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                         className="w-full h-full rounded-full object-cover"
                       />
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
@@ -654,14 +664,14 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
               </ul>
             </div>
             
-            {errors.submit && (
+            {errors.submit && 
               <div className="bg-red-50 border border-red-200 rounded-lg p-4">
                 <div className="flex items-center space-x-2">
                   <AlertCircle className="w-5 h-5 text-red-500" />
                   <p className="text-red-700">{errors.submit}</p>
                 </div>
               </div>
-            )}
+            }
           </div>
         );
 
@@ -676,7 +686,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
         {/* Progress Steps */}
         <div className="mb-8">
           <div className="flex items-center justify-between">
-            {steps.map((step, index) => (
+            {steps.map((step, index) => 
               <div key={step.id} className="flex items-center">
                 <div
                   className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
@@ -685,24 +695,24 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                       : 'bg-white border-gray-300 text-gray-400'
                   }`}
                 >
-                  {currentStep > step.id ? (
+                  {currentStep > step.id ? 
                     <Check className="w-5 h-5" />
-                  ) : (
+                   : 
                     <step.icon className="w-5 h-5" />
-                  )}
+                  }
                 </div>
-                {index < steps.length - 1 && (
+                {index < steps.length - 1 && 
                   <div
                     className={`w-full h-1 mx-4 ${
                       currentStep > step.id ? 'bg-blue-500' : 'bg-gray-300'
                     }`}
                   />
-                )}
+                }
               </div>
-            ))}
+            )}
           </div>
           <div className="flex justify-between mt-2">
-            {steps.map(step => (
+            {steps.map(step => 
               <div key={step.id} className="text-center">
                 <p className={`text-sm font-medium ${
                   currentStep >= step.id ? 'text-blue-600' : 'text-gray-400'
@@ -710,7 +720,7 @@ const UserProfileSetup = ({ onComplete, onBack }) => {
                   {step.title}
                 </p>
               </div>
-            ))}
+            )}
           </div>
         </div>
 

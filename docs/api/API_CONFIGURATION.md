@@ -7,6 +7,8 @@ KawKaw Track uses a streamlined API configuration focused on:
 - **Malaysian Food APIs** - Primary databases for meal scanner
 - **International APIs** - Available for analysis only
 
+> **📢 IMPORTANT UPDATE**: This documentation has been superseded by our comprehensive API key configuration guide. For the most up-to-date and detailed instructions, please see [API Key Configuration Guide](./API_KEY_CONFIGURATION_GUIDE.md).
+
 ---
 
 ## 🤖 AI Services Configuration

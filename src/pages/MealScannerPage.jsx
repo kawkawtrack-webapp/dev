@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import MealTrackingNav from "../components/MealTrackingNav";
 import geminiService from "../services/geminiService";
+import { compressImage, validateImage, getImageSize } from "../utils/imageCompression";
 
 // Results Modal Component
 const AnalysisResultsModal = ({
@@ -69,7 +70,7 @@ const AnalysisResultsModal = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 rounded-t-2xl">
+        <div className="sticky top-0 bg-gradient-to-r from-health-peach to-health-sage text-white p-8 rounded-t-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Sparkles className="w-8 h-8" />
@@ -82,7 +83,8 @@ const AnalysisResultsModal = ({
             </div>
             <button
               onClick={onClose}
-              className="bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full p-2 transition-all"
+              className="btn-pastel-enhanced btn-health-lavender-enhanced btn-pastel-icon-sm rounded-full"
+              aria-label="Close analysis results"
             >
               <X className="w-6 h-6" />
             </button>
@@ -91,18 +93,18 @@ const AnalysisResultsModal = ({
 
         <div className="p-6 space-y-6">
           {/* Image Preview */}
-          {imagePreview && (
-            <div className="rounded-xl overflow-hidden border-2 border-orange-200">
+          {imagePreview && 
+            <div className="rounded-xl overflow-hidden border-2 border-health-peach">
               <img
                 src={imagePreview}
                 alt="Analyzed meal"
                 className="w-full h-64 object-cover"
               />
             </div>
-          )}
+          }
 
           {/* Health Score */}
-          <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 border border-green-200">
+          <div className="bg-gradient-to-br from-health-mint to-health-sky rounded-xl p-8 border border-health-mint">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <Award className="w-8 h-8 text-green-600" />
@@ -130,20 +132,20 @@ const AnalysisResultsModal = ({
             </div>
             <div className="w-full bg-gray-200 rounded-full h-3">
               <div
-                className="bg-gradient-to-r from-green-400 to-green-600 h-3 rounded-full transition-all duration-500"
+                className="bg-gradient-to-r from-health-mint to-health-sage h-3 rounded-full transition-all duration-500"
                 style={{ width: `${healthAnalysis.health_score || 75}%` }}
               ></div>
             </div>
           </div>
 
           {/* Total Nutrition Summary */}
-          <div className="bg-white rounded-xl border-2 border-gray-200 p-6">
+          <div className="bg-white rounded-xl border-2 border-gray-200 p-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
               <BarChart className="w-6 h-6 text-orange-500" />
               Total Nutrition Summary
             </h3>
             {/* Compact Nutrition Grid */}
-            <div className="bg-gradient-to-r from-orange-50 to-purple-50 rounded-xl p-4 border border-gray-200">
+            <div className="bg-gradient-to-r from-health-peach to-health-lavender rounded-xl p-6 border border-health-peach">
               <div className="grid grid-cols-2 gap-4">
                 {/* Primary Macros */}
                 <div className="space-y-3">
@@ -187,7 +189,7 @@ const AnalysisResultsModal = ({
               </div>
 
               {/* Optional Fiber Display (only if significant) */}
-              {totalNutrition.fiber && totalNutrition.fiber > 2 && (
+              {totalNutrition.fiber && totalNutrition.fiber > 2 && 
                 <div className="mt-3 pt-3 border-t border-gray-200">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium text-gray-600">
@@ -198,19 +200,19 @@ const AnalysisResultsModal = ({
                     </span>
                   </div>
                 </div>
-              )}
+              }
             </div>
           </div>
 
           {/* Meal Time Section */}
-          {results.meal_context && (
-            <div className="bg-white rounded-xl border-2 border-gray-200 p-6">
+          {results.meal_context && 
+            <div className="bg-white rounded-xl border-2 border-gray-200 p-8">
               <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <span className="text-2xl">🕐</span>
                 Meal Time
               </h3>
 
-              {editingMealTime ? (
+              {editingMealTime ? 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -219,15 +221,15 @@ const AnalysisResultsModal = ({
                     <select
                       value={selectedMealTime}
                       onChange={(e) => onMealTimeChange(e.target.value)}
-                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none"
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-health-sky focus:outline-none"
                     >
                       <option value="">Select a meal time...</option>
-                      {availableMealTimes.map((mealTime) => (
+                      {availableMealTimes.map((mealTime) => 
                         <option key={mealTime.type} value={mealTime.type}>
                           {mealTime.emoji} {mealTime.label} -{" "}
                           {mealTime.description}
                         </option>
-                      ))}
+                      )}
                     </select>
                   </div>
 
@@ -235,24 +237,26 @@ const AnalysisResultsModal = ({
                     <button
                       onClick={onSaveMealTime}
                       disabled={!selectedMealTime}
-                      className="bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                      className="btn-pastel-enhanced btn-health-mint-enhanced btn-pastel-rounded flex items-center gap-2"
+                      aria-label="Save meal time"
                     >
                       <Save className="w-4 h-4" />
                       Save
                     </button>
                     <button
                       onClick={onCancelEditingMealTime}
-                      className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                      className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-rounded flex items-center gap-2"
+                      aria-label="Cancel editing meal time"
                     >
                       <XCircle className="w-4 h-4" />
                       Cancel
                     </button>
                   </div>
                 </div>
-              ) : (
+               : 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="bg-orange-50 rounded-lg p-3 border border-orange-200">
+                    <div className="bg-health-peach rounded-lg p-3 border border-health-peach">
                       <span className="text-2xl">
                         {results.meal_context.meal_time_info?.emoji || "🍽️"}
                       </span>
@@ -269,54 +273,55 @@ const AnalysisResultsModal = ({
                       <div className="text-sm text-gray-600">
                         {results.meal_context.meal_time_info?.description ||
                           "Meal time"}
-                        {results.meal_context.auto_detected && (
+                        {results.meal_context.auto_detected && 
                           <span className="ml-2 text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
                             Auto-detected
                           </span>
-                        )}
+                        }
                       </div>
-                      {results.meal_context.timestamp && (
+                      {results.meal_context.timestamp && 
                         <div className="text-xs text-gray-500 mt-1">
                           {new Date(
                             results.meal_context.timestamp,
                           ).toLocaleString()}
                         </div>
-                      )}
+                      }
                     </div>
                   </div>
                   <button
                     onClick={onStartEditingMealTime}
-                    className="bg-orange-100 hover:bg-orange-200 text-orange-700 px-3 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                    className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-sm flex items-center gap-2"
+                    aria-label="Edit meal time"
                   >
                     <Edit2 className="w-4 h-4" />
                     Edit
                   </button>
                 </div>
-              )}
+              }
             </div>
-          )}
+          }
 
           {/* Detected Foods */}
-          <div className="bg-white rounded-xl border-2 border-gray-200 p-6">
+          <div className="bg-white rounded-xl border-2 border-gray-200 p-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
               <Eye className="w-6 h-6 text-orange-500" />
               Detected Foods ({detectedFoods.length})
             </h3>
             <div className="space-y-3">
-              {detectedFoods.map((food, index) => (
+              {detectedFoods.map((food, index) => 
                 <div
                   key={index}
-                  className={`bg-gradient-to-r ${food.is_malaysian_food ? "from-amber-50 via-white to-orange-50" : "from-gray-50 to-white"} rounded-lg p-4 border-2 ${food.is_malaysian_food ? "border-amber-200" : "border-gray-200"} hover:border-orange-300 transition-all shadow-sm hover:shadow-md`}
+                  className={`bg-gradient-to-r ${food.is_malaysian_food ? "from-health-peach via-white to-health-sage" : "from-gray-50 to-white"} rounded-lg p-6 border-2 ${food.is_malaysian_food ? "border-health-peach" : "border-gray-200"} hover:border-health-sky transition-all shadow-sm hover:shadow-md`}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
-                      {editingFoodIndex === index ? (
+                      {editingFoodIndex === index ? 
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
                             value={tempFoodName}
                             onChange={(e) => setTempFoodName(e.target.value)}
-                            className="font-bold text-gray-800 text-lg bg-white border-2 border-orange-300 rounded-lg px-3 py-1 flex-1 focus:outline-none focus:border-orange-500"
+                            className="font-bold text-gray-800 text-lg bg-white border-2 border-health-sky rounded-lg px-3 py-1 flex-1 focus:outline-none focus:border-health-sky"
                             placeholder="Enter food name"
                             autoFocus
                             onKeyPress={(e) => {
@@ -329,20 +334,22 @@ const AnalysisResultsModal = ({
                           />
                           <button
                             onClick={() => handleSaveClick(index)}
-                            className="p-1 text-green-600 hover:text-green-700 hover:bg-green-50 rounded transition-colors"
+                            className="btn-pastel-enhanced btn-health-mint-enhanced btn-pastel-icon-sm"
                             title="Save changes"
+                            aria-label="Save food name changes"
                           >
                             <Save className="w-4 h-4" />
                           </button>
                           <button
                             onClick={handleCancelClick}
-                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded transition-colors"
+                            className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-icon-sm"
                             title="Cancel editing"
+                            aria-label="Cancel editing food name"
                           >
                             <XCircle className="w-4 h-4" />
                           </button>
                         </div>
-                      ) : (
+                       : 
                         <div className="flex items-center gap-2">
                           <h4 className="font-bold text-gray-800 text-lg capitalize flex-1">
                             {food.is_malaysian_food && "🇲🇾 "}
@@ -350,79 +357,80 @@ const AnalysisResultsModal = ({
                           </h4>
                           <button
                             onClick={() => handleEditClick(index)}
-                            className="p-1 text-orange-500 hover:text-orange-600 hover:bg-orange-50 rounded transition-colors"
+                            className="btn-pastel-enhanced btn-health-sky-enhanced btn-pastel-icon-sm"
                             title="Edit food name"
+                            aria-label="Edit food name"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                         </div>
-                      )}
-                      {food.name_malay && (
+                      }
+                      {food.name_malay && 
                         <p className="text-sm text-gray-600 italic mt-1">
                           {food.name_malay}
                         </p>
-                      )}
+                      }
 
                       {/* Food Summary/Insight */}
-                      {food.enhanced && (
-                        <p className="text-sm text-gray-700 mt-2 bg-orange-50 border border-orange-100 rounded-lg p-2">
+                      {food.enhanced && 
+                        <p className="text-sm text-gray-700 mt-2 bg-health-peach border border-health-peach rounded-lg p-2">
                           {food.is_malaysian_food
                             ? `A delicious ${food.spice_level ? food.spice_level + " spiced" : ""} Malaysian dish${food.halal ? " (Halal)" : ""}! Rich in nutrients and full of authentic flavors.`
                             : `A healthy choice with ${food.nutrition?.protein ? food.nutrition.protein + "g of protein" : "balanced nutrients"}. ${food.nutrition?.calories < 300 ? "Light and nutritious!" : food.nutrition?.protein > 20 ? "Great for protein intake!" : "Enjoy!"}`}
                         </p>
-                      )}
+                      }
 
                       <div className="flex flex-wrap gap-1 mt-2">
-                        {food.category && (
-                          <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full">
+                        {food.category && 
+                          <span className="text-xs bg-health-peach text-orange-700 px-2 py-1 rounded-full">
                             {food.category}
                           </span>
-                        )}
-                        {food.halal && (
+                        }
+                        {food.halal && 
                           <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
                             ✓ Halal
                           </span>
-                        )}
-                        {food.spice_level && (
+                        }
+                        {food.spice_level && 
                           <span className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">
                             🌶️ {food.spice_level}
                           </span>
-                        )}
-                        {food.enhanced && (
+                        }
+                        {food.enhanced && 
                           <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
                             ✨ Enhanced
                           </span>
-                        )}
-                        {food.source && (
+                        }
+                        {food.source && 
                           <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">
                             📚 {food.source}
                           </span>
-                        )}
+                        }
                       </div>
                     </div>
-                    {food.confidence && (
+                    {food.confidence && 
                       <div className="text-right">
                         <div className="text-sm font-bold text-green-600">
                           {Math.round(food.confidence * 100)}%
                         </div>
                         <div className="text-xs text-gray-500">Confidence</div>
                       </div>
-                    )}
+                    }
                   </div>
 
-                  {food.estimated_portion_grams && (
+                  {food.estimated_portion_grams && 
                     <div className="text-sm text-gray-600 mb-2">
                       📏 Estimated portion:{" "}
                       <span className="font-semibold">
                         {food.estimated_portion_grams}g
                       </span>
                     </div>
-                  )}
+                  }
 
                   {/* Food Nutrition */}
-                  {food.nutrition && (
+                  {food.nutrition && 
                     <div className="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-gray-200">
-                      <div className="text-center p-2 bg-gradient-to-br from-orange-50 to-white rounded-lg">
+                      <div className="text-center p-2 bg-gradient-to-br from-health-peach to-white rounded-lg">
                         <div className="text-sm font-bold text-orange-600">
                           {Math.round(food.nutrition.calories || 0)}
                         </div>
@@ -430,7 +438,7 @@ const AnalysisResultsModal = ({
                           cal
                         </div>
                       </div>
-                      {food.nutrition.protein > 0 && (
+                      {food.nutrition.protein > 0 && 
                         <div className="text-center p-2 bg-gradient-to-br from-blue-50 to-white rounded-lg">
                           <div className="text-sm font-bold text-blue-600">
                             {Math.round(food.nutrition.protein)}g
@@ -439,7 +447,7 @@ const AnalysisResultsModal = ({
                             protein
                           </div>
                         </div>
-                      )}
+                      }
                       <div className="text-center p-2 bg-gradient-to-br from-yellow-50 to-white rounded-lg">
                         <div className="text-sm font-bold text-yellow-600">
                           {Math.round(food.nutrition.carbohydrates || 0)}g
@@ -457,10 +465,10 @@ const AnalysisResultsModal = ({
                         </div>
                       </div>
                     </div>
-                  )}
+                  }
 
                   {/* Allergens */}
-                  {food.allergens && food.allergens.length > 0 && (
+                  {food.allergens && food.allergens.length > 0 && 
                     <div className="mt-3 flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-red-500" />
                       <div className="text-sm text-red-600">
@@ -468,84 +476,84 @@ const AnalysisResultsModal = ({
                         {food.allergens.join(", ")}
                       </div>
                     </div>
-                  )}
+                  }
 
                   {/* Dietary Tags */}
-                  {food.dietary_tags && food.dietary_tags.length > 0 && (
+                  {food.dietary_tags && food.dietary_tags.length > 0 && 
                     <div className="mt-2 flex flex-wrap gap-1">
-                      {food.dietary_tags.map((tag, idx) => (
+                      {food.dietary_tags.map((tag, idx) => 
                         <span
                           key={idx}
                           className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full"
                         >
                           {tag}
                         </span>
-                      ))}
+                      )}
                     </div>
-                  )}
+                  }
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
           {/* Health Insights */}
-          {healthInsights && Object.keys(healthInsights).length > 0 && (
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+          {healthInsights && Object.keys(healthInsights).length > 0 && 
+            <div className="bg-gradient-to-br from-health-sky to-health-lavender rounded-xl p-8 border border-health-sky">
               <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <TrendingUp className="w-6 h-6 text-blue-500" />
                 Health Insights & Recommendations
               </h3>
               <div className="space-y-3">
                 {healthInsights.strengths &&
-                  healthInsights.strengths.length > 0 && (
+                  healthInsights.strengths.length > 0 && 
                     <div>
                       <h4 className="font-semibold text-green-700 mb-2 flex items-center gap-2">
                         <CheckCircle className="w-5 h-5" />
                         Strengths
                       </h4>
                       <ul className="list-disc list-inside space-y-1 text-gray-700">
-                        {healthInsights.strengths.map((strength, idx) => (
+                        {healthInsights.strengths.map((strength, idx) => 
                           <li key={idx} className="text-sm">
                             {strength}
                           </li>
-                        ))}
+                        )}
                       </ul>
                     </div>
-                  )}
+                  }
 
                 {healthInsights.concerns &&
-                  healthInsights.concerns.length > 0 && (
+                  healthInsights.concerns.length > 0 && 
                     <div>
                       <h4 className="font-semibold text-orange-700 mb-2 flex items-center gap-2">
                         <AlertCircle className="w-5 h-5" />
                         Areas to Watch
                       </h4>
                       <ul className="list-disc list-inside space-y-1 text-gray-700">
-                        {healthInsights.concerns.map((concern, idx) => (
+                        {healthInsights.concerns.map((concern, idx) => 
                           <li key={idx} className="text-sm">
                             {concern}
                           </li>
-                        ))}
+                        )}
                       </ul>
                     </div>
-                  )}
+                  }
 
                 {healthInsights.recommendations &&
-                  healthInsights.recommendations.length > 0 && (
+                  healthInsights.recommendations.length > 0 && 
                     <div>
                       <h4 className="font-semibold text-blue-700 mb-2 flex items-center gap-2">
                         <Info className="w-5 h-5" />
                         Recommendations
                       </h4>
                       <div className="space-y-3">
-                        {healthInsights.recommendations.map((rec, idx) => (
+                        {healthInsights.recommendations.map((rec, idx) => 
                           <div key={idx}>
-                            {typeof rec === "string" ? (
+                            {typeof rec === "string" ? 
                               <div className="text-sm text-gray-700 flex items-start gap-2">
                                 <span className="text-blue-500 mt-1">•</span>
                                 <span>{rec}</span>
                               </div>
-                            ) : rec.type === "malaysian_foods" ? (
+                             : rec.type === "malaysian_foods" ? 
                               <div className="bg-green-50 rounded-lg p-3 border border-green-200">
                                 <h5 className="font-semibold text-green-800 mb-1">
                                   {rec.title}
@@ -554,7 +562,7 @@ const AnalysisResultsModal = ({
                                   {rec.description}
                                 </p>
                                 <div className="grid grid-cols-1 gap-2">
-                                  {rec.foods.map((food, foodIdx) => (
+                                  {rec.foods.map((food, foodIdx) => 
                                     <div
                                       key={foodIdx}
                                       className="bg-white rounded p-2 border border-green-100"
@@ -564,48 +572,48 @@ const AnalysisResultsModal = ({
                                           <span className="font-medium text-gray-800">
                                             {food.name}
                                           </span>
-                                          {food.name_malay && (
+                                          {food.name_malay && 
                                             <span className="text-sm text-gray-600 italic ml-2">
                                               ({food.name_malay})
                                             </span>
-                                          )}
+                                          }
                                         </div>
-                                        {food.nutrition && (
+                                        {food.nutrition && 
                                           <div className="text-xs text-gray-600">
                                             {Math.round(
                                               food.nutrition.calories || 0,
                                             )}{" "}
                                             cal
                                           </div>
-                                        )}
+                                        }
                                       </div>
-                                      {food.description && (
+                                      {food.description && 
                                         <p className="text-xs text-gray-600 mt-1">
                                           {food.description}
                                         </p>
-                                      )}
+                                      }
                                     </div>
-                                  ))}
+                                  )}
                                 </div>
                               </div>
-                            ) : (
+                             : 
                               <div className="text-sm text-gray-700 flex items-start gap-2">
                                 <span className="text-blue-500 mt-1">•</span>
                                 <span>{rec.title || rec}</span>
                               </div>
-                            )}
+                            }
                           </div>
-                        ))}
+                        )}
                       </div>
                     </div>
-                  )}
+                  }
               </div>
             </div>
-          )}
+          }
 
           {/* Enhancement Statistics */}
-          {results.enhancement_stats && (
-            <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-xl p-4 border border-blue-200">
+          {results.enhancement_stats && 
+            <div className="bg-gradient-to-r from-health-sky to-health-mint rounded-xl p-6 border border-health-sky">
               <h4 className="text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span className="text-blue-600">✨</span>
                 Nutrition Data Enhancement
@@ -618,49 +626,50 @@ const AnalysisResultsModal = ({
                   </div>
                   <div className="text-xs text-gray-600">Foods Enhanced</div>
                 </div>
-                {results.enhancement_stats.malaysian_foods > 0 && (
+                {results.enhancement_stats.malaysian_foods > 0 && 
                   <div>
                     <div className="text-lg font-bold text-green-600">
                       {results.enhancement_stats.malaysian_foods}
                     </div>
                     <div className="text-xs text-gray-600">🇲🇾 Malaysian</div>
                   </div>
-                )}
+                }
                 <div className="md:col-span-2">
                   <div className="text-xs text-gray-600 mb-1">
                     Data Sources:
                   </div>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {results.enhancement_stats.data_sources.map(
-                      (source, idx) => (
+                      (source, idx) => 
                         <span
                           key={idx}
                           className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
                         >
                           {source}
                         </span>
-                      ),
+                      ,
                     )}
                   </div>
                 </div>
               </div>
             </div>
-          )}
+          }
 
           {/* Analysis Notes */}
-          {results.analysis_notes && (
+          {results.analysis_notes && 
             <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
               <p className="text-sm text-gray-600 italic">
                 {results.analysis_notes}
               </p>
             </div>
-          )}
+          }
 
           {/* Action Buttons */}
           <div className="flex gap-3 pt-4 border-t">
             <button
               onClick={onClose}
-              className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2"
+              className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-lg flex-1 flex items-center justify-center gap-2"
+              aria-label="Close analysis results"
             >
               <CheckCircle className="w-5 h-5" />
               Got It!
@@ -670,7 +679,8 @@ const AnalysisResultsModal = ({
                 // TODO: Implement save to diary
                 alert("Saving to diary...");
               }}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2"
+              className="btn-pastel-enhanced btn-health-sky-enhanced btn-pastel-lg flex-1 flex items-center justify-center gap-2"
+              aria-label="Save meal to diary"
             >
               Save to Diary
             </button>
@@ -740,8 +750,15 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
   // Meal time editing handlers
   const handleStartEditingMealTime = async () => {
     try {
+      // Get authentication token
+      const token = localStorage.getItem('token');
+      
       // Fetch available meal times from API
-      const response = await fetch("/api/food/meal-times");
+      const response = await fetch("/api/food/meal-times", {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
       const data = await response.json();
       if (data.success) {
         setAvailableMealTimes(data.meal_times);
@@ -757,12 +774,16 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
     if (!selectedMealTime || !scanResults?.meal?.id) return;
 
     try {
+      // Get authentication token
+      const token = localStorage.getItem('token');
+      
       const response = await fetch(
         `/api/food/meals/${scanResults.meal.id}/meal-time`,
         {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
+            'Authorization': `Bearer ${token}`,
           },
           body: JSON.stringify({
             meal_type: selectedMealTime,
@@ -799,23 +820,65 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
     setSelectedMealTime(mealTime);
   };
 
-  const handleImageSelect = (event) => {
+  const handleImageSelect = async (event) => {
     const file = event.target.files[0];
     if (file) {
-      setSelectedImage(file);
-      setError(null);
-      setScanResults(null);
+      try {
+        // Validate image first
+        const validation = validateImage(file);
+        if (!validation.isValid) {
+          setError(validation.message);
+          return;
+        }
 
-      // Create preview
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        setImagePreview(e.target.result);
-      };
-      reader.readAsDataURL(file);
+        setSelectedImage(file);
+        setError(null);
+        setScanResults(null);
+
+        // Show compression info for large files
+        if (file.size > 2 * 1024 * 1024) { // 2MB
+          console.log(`📸 Compressing image from ${getImageSize(file)} to optimize upload...`);
+        }
+
+        // Compress image before processing
+        const compressedFile = await compressImage(file, {
+          maxWidth: 1200,
+          maxHeight: 1200,
+          quality: 0.8,
+          outputFormat: 'jpeg'
+        });
+
+        // Create preview
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setImagePreview(e.target.result);
+        };
+        reader.readAsDataURL(compressedFile);
+
+        // Log compression results
+        const originalSize = getImageSize(file);
+        const compressedSize = getImageSize(compressedFile);
+        console.log(`📸 Image compressed: ${originalSize} → ${compressedSize}`);
+      } catch (error) {
+        console.error("Image processing error:", error);
+        setError("Failed to process image. Please try another image.");
+        setSelectedImage(null);
+      }
     }
   };
 
   const analyzeWithAI = async (imageFile) => {
+    // Create AbortController for timeout handling
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+      setError("Analysis timed out. Please try again with a smaller or clearer image.");
+    }, 60000); // 60-second timeout
+
+    // Network quality detection
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSlowNetwork = connection && (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g');
+    
     try {
       setIsUploading(true);
       setError(null);
@@ -828,11 +891,22 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
       formData.append("user_id", "123"); // Demo user ID
       formData.append("notes", "Analyzed via meal scanner");
 
-      // Make API request
+      // Get authentication token
+      const token = localStorage.getItem('token');
+      
+      // Make API request with timeout and network quality detection
       const response = await fetch("/api/food/scan-meal", {
         method: "POST",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
         body: formData,
+        signal: controller.signal,
+        // Add timeout for slow networks
+        ...(isSlowNetwork && { priority: 'low' })
       });
+
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
         throw new Error(`API request failed: ${response.statusText}`);
@@ -991,8 +1065,14 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
         formData.append("user_id", "123"); // Send as numeric string to match backend int expectation
         formData.append("notes", "Scanned via meal scanner");
 
-        const backendResponse = await fetch("/api/food/scan-meal", {
+        // Get authentication token
+        const token = localStorage.getItem('token');
+        
+        const backendResponse = await fetch("/api/food/scan_malaysian_meal_with_medical_safety", {
           method: "POST",
+          headers: {
+            'Authorization': `Bearer ${token}`,
+          },
           body: formData,
         });
 
@@ -1023,8 +1103,20 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
       setScanResults(formattedResults);
       setShowResultsModal(true);
     } catch (error) {
-      console.error("Error analyzing meal:", error);
-      setError(error.message || "Failed to analyze image. Please try again.");
+      clearTimeout(timeoutId);
+      
+      // Handle different error types
+      if (error.name === 'AbortError') {
+        setError("Analysis timed out. Please try again with a smaller or clearer image.");
+      } else if (error.message && error.message.includes('NetworkError')) {
+        setError("Network connection failed. Please check your internet connection and try again.");
+      } else if (error.message && error.message.includes('Failed to fetch')) {
+        setError("Unable to connect to the server. Please try again later.");
+      } else {
+        console.error("Error analyzing meal:", error);
+        setError(error.message || "Failed to analyze image. Please try again.");
+      }
+      
       setScanResults(null);
     } finally {
       setIsUploading(false);
@@ -1078,7 +1170,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
     }
   }, [stream]);
 
-  const capturePhoto = useCallback(() => {
+  const capturePhoto = useCallback(async () => {
     if (!videoRef.current || !canvasRef.current) return;
 
     const video = videoRef.current;
@@ -1090,19 +1182,40 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
     context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
     canvas.toBlob(
-      (blob) => {
+      async (blob) => {
         if (blob) {
           const file = new File([blob], "camera-capture.jpg", {
             type: "image/jpeg",
           });
-          setSelectedImage(file);
-
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            setImagePreview(e.target.result);
-          };
-          reader.readAsDataURL(file);
-
+          
+          try {
+            // Compress camera capture
+            const compressedFile = await compressImage(file, {
+              maxWidth: 1200,
+              maxHeight: 1200,
+              quality: 0.8,
+              outputFormat: 'jpeg'
+            });
+            
+            setSelectedImage(compressedFile);
+    
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              setImagePreview(e.target.result);
+            };
+            reader.readAsDataURL(compressedFile);
+    
+            console.log(`📸 Camera capture compressed: ${getImageSize(file)} → ${getImageSize(compressedFile)}`);
+          } catch (error) {
+            console.error("Camera capture compression error:", error);
+            setSelectedImage(file); // Fallback to original
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              setImagePreview(e.target.result);
+            };
+            reader.readAsDataURL(file);
+          }
+    
           stopCamera();
         }
       },
@@ -1136,9 +1249,9 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
   return (
     <div className={embedded ? "" : "min-h-screen bg-gray-50 p-6"}>
       <div className="max-w-7xl mx-auto">
-        {!embedded && (
+        {!embedded && 
           <MealTrackingNav onNavClick={onNavClick} activePage="MealScanner" />
-        )}
+        }
 
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -1154,19 +1267,19 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Scanner Card */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-xl shadow-lg p-6">
+            <div className="bg-white rounded-xl shadow-lg p-8">
               <div className="flex items-center justify-between mb-4">
-                <span className="bg-orange-100 text-orange-800 text-sm font-medium px-3 py-1 rounded-full flex items-center gap-2">
+                <span className="bg-health-peach text-orange-800 text-sm font-medium px-3 py-1 rounded-full flex items-center gap-2">
                   <Sparkles className="w-4 h-4" />
                   AI-Powered Analysis
                 </span>
               </div>
 
               {/* Viewfinder */}
-              <div className="relative bg-black rounded-lg h-80 flex items-center justify-center mb-6 overflow-hidden">
-                <div className="absolute inset-4 border-2 border-orange-500 rounded-lg opacity-50 z-10"></div>
+              <div className="relative bg-black rounded-lg h-80 flex items-center justify-center mb-8 overflow-hidden">
+              <div className="absolute inset-4 border-2 border-health-sky rounded-lg opacity-50 z-10"></div>
 
-                {isCameraActive && (
+                {isCameraActive && 
                   <video
                     ref={videoRef}
                     autoPlay
@@ -1174,11 +1287,11 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                     muted
                     className="w-full h-full object-cover rounded-lg"
                   />
-                )}
+                }
 
                 <canvas ref={canvasRef} className="hidden" />
 
-                {imagePreview && !isCameraActive ? (
+                {imagePreview && !isCameraActive ? 
                   <div className="relative w-full h-full p-4">
                     <img
                       src={imagePreview}
@@ -1187,14 +1300,15 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                     />
                     <button
                       onClick={clearImage}
-                      className="absolute top-6 right-6 bg-red-500 text-white rounded-full p-2 hover:bg-red-600 z-20"
+                      className="btn-pastel-enhanced btn-health-lavender-enhanced btn-pastel-icon-sm rounded-full absolute top-6 right-6 z-20"
+                      aria-label="Clear selected image"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
-                ) : isScanning || isUploading ? (
+                 : isScanning || isUploading ? 
                   <div className="text-center z-10">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-health-sky mx-auto mb-4"></div>
                     <p className="text-white text-lg">
                       {isUploading
                         ? "Analyzing with AI..."
@@ -1204,7 +1318,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                       This may take a few seconds
                     </p>
                   </div>
-                ) : !isCameraActive && !imagePreview ? (
+                 : !isCameraActive && !imagePreview ? 
                   <div className="text-center z-10">
                     <Eye className="w-16 h-16 text-orange-500 mx-auto mb-4" />
                     <p className="text-white text-lg">
@@ -1214,28 +1328,30 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                       We'll analyze it using AI
                     </p>
                   </div>
-                ) : null}
+                 : null}
 
-                {isCameraActive && (
+                {isCameraActive && 
                   <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
                     <div className="flex items-center gap-4">
                       <button
                         onClick={stopCamera}
-                        className="bg-red-500 text-white rounded-full p-3 hover:bg-red-600 transition-colors"
+                        className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-icon rounded-full"
                         title="Stop Camera"
+                        aria-label="Stop camera"
                       >
                         <Square className="h-6 w-6" />
                       </button>
                       <button
                         onClick={capturePhoto}
-                        className="bg-white text-gray-800 rounded-full p-4 hover:bg-gray-100 transition-colors shadow-lg"
+                        className="btn-pastel-enhanced btn-health-mint-enhanced btn-pastel-icon-lg rounded-full"
                         title="Capture Photo"
+                        aria-label="Capture photo"
                       >
                         <Camera className="h-8 w-8" />
                       </button>
                     </div>
                   </div>
-                )}
+                }
               </div>
 
               <input
@@ -1246,19 +1362,20 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                 className="hidden"
               />
 
-              {error && (
+              {error && 
                 <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg flex items-center gap-2">
                   <AlertCircle className="w-5 h-5" />
                   {error}
                 </div>
-              )}
+              }
 
               {/* Action Buttons */}
               <div className="grid grid-cols-3 gap-4">
                 <button
                   onClick={handleScan}
                   disabled={isScanning || isUploading || !selectedImage}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-pastel-enhanced btn-health-peach-enhanced btn-pastel-rounded flex items-center justify-center gap-2"
+                  aria-label={isUploading ? "Analyzing image" : "Analyze meal image"}
                 >
                   <Scan className="w-5 h-5" />
                   {isUploading ? "Analyzing..." : "Analyze Now"}
@@ -1266,19 +1383,21 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                 <button
                   onClick={handleTakePhoto}
                   disabled={isScanning || isUploading}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="btn-pastel-enhanced btn-health-mint-enhanced btn-pastel-rounded flex items-center justify-center gap-2"
+                  aria-label={isCameraActive ? "Capture photo" : "Open camera"}
                 >
-                  {isCameraActive ? (
+                  {isCameraActive ?
                     <Square className="w-5 h-5" />
-                  ) : (
+                   :
                     <Camera className="w-5 h-5" />
-                  )}
+                  }
                   {isCameraActive ? "Capture" : "Camera"}
                 </button>
                 <button
                   onClick={handleUploadClick}
                   disabled={isScanning || isUploading}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors border border-blue-600 disabled:opacity-50"
+                  className="btn-pastel-enhanced btn-health-sky-enhanced btn-pastel-rounded flex items-center justify-center gap-2"
+                  aria-label="Upload meal image"
                 >
                   <Upload className="w-5 h-5" />
                   Upload
@@ -1287,7 +1406,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
             </div>
 
             {/* Features Card */}
-            <div className="bg-white rounded-xl shadow-lg p-6 mt-6">
+            <div className="bg-white rounded-xl shadow-lg p-8 mt-8">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
                 AI-Powered Features
               </h3>
@@ -1323,7 +1442,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
           {/* Right Column */}
           <div className="space-y-6">
             {/* Accuracy Card */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
+            <div className="bg-white rounded-xl shadow-lg p-8">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
                 AI Accuracy
               </h3>
@@ -1334,7 +1453,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div
-                    className="bg-orange-500 h-2 rounded-full"
+                    className="bg-health-sky h-2 rounded-full"
                     style={{ width: "95%" }}
                   ></div>
                 </div>
@@ -1342,7 +1461,7 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
             </div>
 
             {/* Info Card */}
-            <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-6 border border-orange-200">
+            <div className="bg-gradient-to-br from-health-peach to-health-sage rounded-xl p-8 border border-health-peach">
               <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-orange-500" />
                 Powered by AI
@@ -1394,4 +1513,4 @@ const MealScannerPage = ({ onNavClick, embedded = false, onClose }) => {
   );
 };
 
-export default MealScannerPage;
+export default MealScannerPage;

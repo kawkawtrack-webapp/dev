@@ -16,16 +16,16 @@ const PageTemplate = ({ title, subtitle, children }) => {
       >
         <Header sidebarOpen={sidebarOpen} />
         <main className="flex-1 px-6 pt-24 pb-10 max-w-7xl mx-auto w-full">
-          {title && (
+          {title && 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-slate-800">
               {title}
             </h1>
-          )}
-          {subtitle && (
+          }
+          {subtitle && 
             <p className="text-lg md:text-xl text-slate-600 mb-8">
               {subtitle}
             </p>
-          )}
+          }
           {children}
         </main>
       </div>

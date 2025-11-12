@@ -43,29 +43,29 @@ const RewardsStore = () => {
             
             {/* Price */}
             <div className="flex items-center gap-2 mt-2">
-              {isFlashSale && originalPrice && (
+              {isFlashSale && originalPrice && 
                 <span className="text-sm text-gray-500 line-through">{originalPrice} pts</span>
-              )}
+              }
               <span className="font-bold text-lg text-orange-600">{points} pts</span>
-              {isFlashSale && (
+              {isFlashSale && 
                 <span className="bg-orange-500 text-white text-xs px-2 py-1 rounded font-bold">
-                  {Math.round(((originalPrice - points) / originalPrice) * 100)}% off
+                  {Math.round((originalPrice - points) / originalPrice * 100)}% off
                 </span>
-              )}
+              }
             </div>
 
             {/* Stock or Timer */}
-            {stock && (
+            {stock && 
               <div className="text-sm text-gray-600 mt-1">
                 Stock: <span className="font-bold">{stock} left</span>
               </div>
-            )}
-            {timer && (
+            }
+            {timer && 
               <div className="flex items-center gap-1 text-orange-600 text-sm font-bold mt-1">
                 <Clock className="w-4 h-4" />
                 {timer}
               </div>
-            )}
+            }
           </div>
         </div>
 
@@ -83,7 +83,7 @@ const RewardsStore = () => {
     );
   };
 
-  const MysteryBox = () => (
+  const MysteryBox = () => 
     <div className="border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg p-4 hover:shadow-lg transition-all">
       <div className="flex items-start gap-3 mb-3">
         <div className="text-2xl">🎁</div>
@@ -99,11 +99,11 @@ const RewardsStore = () => {
       <div className="mb-3">
         <div className="text-xs text-gray-500 mb-2">Possible rewards:</div>
         <div className="grid grid-cols-3 gap-1">
-          {['🎵', '☕', '🥜', '⌚', '💪', '🎁'].map((emoji, index) => (
+          {['🎵', '☕', '🥜', '⌚', '💪', '🎁'].map((emoji, index) => 
             <div key={index} className="bg-white bg-opacity-50 backdrop-blur-sm rounded p-2 text-center text-lg filter blur-sm">
               {emoji}
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -111,7 +111,7 @@ const RewardsStore = () => {
         Open Mystery Box
       </button>
     </div>
-  );
+  ;
 
   const bronzeRewards = [
     {
@@ -263,7 +263,7 @@ const RewardsStore = () => {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2">
-        {filters.map(filter => (
+        {filters.map(filter => 
           <button
             key={filter}
             onClick={() => setSelectedFilter(filter)}
@@ -275,7 +275,7 @@ const RewardsStore = () => {
           >
             {filter}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Bronze Tier */}
@@ -285,9 +285,9 @@ const RewardsStore = () => {
           <span className="text-sm text-gray-600">&lt;1000 pts</span>
         </h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {bronzeRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => (
+          {bronzeRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => 
             <RewardCard key={index} {...reward} />
-          ))}
+          )}
         </div>
       </div>
 
@@ -298,9 +298,9 @@ const RewardsStore = () => {
           <span className="text-sm text-gray-600">1000-2500 pts</span>
         </h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {silverRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => (
+          {silverRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => 
             <RewardCard key={index} {...reward} />
-          ))}
+          )}
         </div>
       </div>
 
@@ -311,9 +311,9 @@ const RewardsStore = () => {
           <span className="text-sm text-gray-600">2500-5000 pts</span>
         </h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {goldRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => (
+          {goldRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => 
             <RewardCard key={index} {...reward} />
-          ))}
+          )}
         </div>
       </div>
 
@@ -324,9 +324,9 @@ const RewardsStore = () => {
           <span className="text-sm text-gray-600">5000+ pts</span>
         </h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {platinumRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => (
+          {platinumRewards.filter(reward => selectedFilter === 'All' || filteredRewards.includes(reward)).map((reward, index) => 
             <RewardCard key={index} {...reward} />
-          ))}
+          )}
         </div>
       </div>
 
@@ -334,9 +334,9 @@ const RewardsStore = () => {
       <div>
         <h3 className="text-lg font-bold text-blue-900 mb-4">Special Offers</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {specialRewards.map((reward, index) => (
+          {specialRewards.map((reward, index) => 
             <RewardCard key={index} {...reward} />
-          ))}
+          )}
           <MysteryBox />
         </div>
       </div>

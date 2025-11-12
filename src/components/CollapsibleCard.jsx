@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import { ChevronDown } from 'lucide-react';
 
 const CollapsibleCard = ({ title, icon, children, defaultOpen = true }) => {
     const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -16,11 +16,11 @@ const CollapsibleCard = ({ title, icon, children, defaultOpen = true }) => {
                     animate={{ rotate: isOpen ? 0 : -180 }}
                     className="text-gray-500 dark:text-gray-400"
                 >
-                    <Icons.ChevronDown />
+                    <ChevronDown />
                 </motion.div>
             </div>
             <AnimatePresence>
-            {isOpen && (
+            {isOpen && 
                 <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
@@ -31,7 +31,7 @@ const CollapsibleCard = ({ title, icon, children, defaultOpen = true }) => {
                      {children}
                     </div>
                 </motion.div>
-            )}
+            }
             </AnimatePresence>
         </div>
     );

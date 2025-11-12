@@ -94,10 +94,10 @@ const MindfulnessCard = () => {
         </div>
 
         {/* Sessions Tab */}
-        {activeTab === 'sessions' && (
+        {activeTab === 'sessions' && 
           <div className="space-y-6">
             {/* Current Session Player */}
-            {currentSession && (
+            {currentSession && 
               <div className="bg-gray-50 rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-all duration-300">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -120,7 +120,7 @@ const MindfulnessCard = () => {
                 <div className="w-full bg-gray-200 rounded-full h-2 mb-4 shadow-inner">
                   <div
                     className="bg-purple-500 h-2 rounded-full transition-all duration-300 shadow-sm"
-                    style={{ width: `${(sessionTime / (currentSession.duration * 60)) * 100}%` }}
+                    style={{ width: `${sessionTime / (currentSession.duration * 60) * 100}%` }}
                   />
                 </div>
                 
@@ -140,11 +140,11 @@ const MindfulnessCard = () => {
                   </button>
                 </div>
               </div>
-            )}
+            }
 
             {/* Category Filter */}
             <div className="flex space-x-2">
-              {['all', 'breathing', 'meditation', 'mindfulness'].map(category => (
+              {['all', 'breathing', 'meditation', 'mindfulness'].map(category => 
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
@@ -156,7 +156,7 @@ const MindfulnessCard = () => {
                 >
                   {category}
                 </button>
-              ))}
+              )}
             </div>
 
             {/* Session Grid */}
@@ -194,10 +194,10 @@ const MindfulnessCard = () => {
               })}
             </div>
           </div>
-        )}
+        }
 
         {/* Progress Tab */}
-        {activeTab === 'progress' && (
+        {activeTab === 'progress' && 
           <div className="space-y-6">
             {/* Weekly Stats */}
             <div>
@@ -233,16 +233,16 @@ const MindfulnessCard = () => {
                 <div className="w-full bg-gray-200 rounded-full h-3 shadow-inner">
                   <div
                     className="bg-purple-500 h-3 rounded-full transition-all duration-300 shadow-sm"
-                    style={{ width: `${(stats.weeklyGoal / 7) * 100}%` }}
+                    style={{ width: `${stats.weeklyGoal / 7 * 100}%` }}
                   />
                 </div>
               </div>
             </div>
           </div>
-        )}
+        }
 
         {/* Achievements Tab */}
-        {activeTab === 'achievements' && (
+        {activeTab === 'achievements' && 
           <div className="space-y-6">
             <h3 className="font-bold text-gray-700">Recent Achievements</h3>
             <div className="space-y-3">
@@ -269,7 +269,7 @@ const MindfulnessCard = () => {
               </div>
             </div>
           </div>
-        )}
+        }
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaBullseye, FaDumbbell, FaFire } from 'react-icons/fa';
+import { FaBullseye, FaDumbbell, FaFire } from 'react-icons/fa6';
 
 const Goal = () => {
   return (

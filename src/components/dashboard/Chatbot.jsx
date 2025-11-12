@@ -62,7 +62,7 @@ function Chatbot() {
         </button>
       </div>
       <div className="flex-grow p-4 overflow-y-auto">
-        {messages.map((msg, index) => (
+        {messages.map((msg, index) => 
           <div
             key={index}
             className={`flex ${msg.from === "user" ? "justify-end" : "justify-start"} mb-4`}
@@ -73,14 +73,14 @@ function Chatbot() {
               {msg.text}
             </div>
           </div>
-        ))}
-        {isLoading && (
+        )}
+        {isLoading && 
           <div className="flex justify-start mb-4">
             <div className="bg-slate-200 text-slate-800 p-3 rounded-lg max-w-xs">
               Typing...
             </div>
           </div>
-        )}
+        }
       </div>
       <div className="p-4 border-t">
         <div className="flex items-center">

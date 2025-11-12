@@ -1,7 +1,8 @@
 """
 KawKaw Track - Health Conscious Guru Agent (Agentix)
 Specialized AI agent for health analysis, mood tracking, and wellness guidance
-Powered by Google Gemini AI
+Enhanced with Malaysian mood-food connection and medical responsibility safeguards
+Powered by Google Gemini AI and LangChain
 """
 
 import google.generativeai as genai
@@ -9,25 +10,39 @@ import os
 from typing import Dict, Any, Optional, List
 import json
 import logging
+from datetime import datetime
+
+# LangChain imports for enhanced Malaysian mood-food analysis
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage
+from langchain_core.output_parsers import StrOutputParser
+
+# Malaysian nutrition services
+from ..ai_ml.malaysian_mood_food_connection import malaysian_mood_food_connection
+from ..ai_ml.medical_responsibility_safeguards import medical_responsibility_safeguards
+from ..ai_ml.evidence_based_nutrition_framework import evidence_based_nutrition_framework
 
 logger = logging.getLogger(__name__)
 
 
 class HealthGuruAgent:
     """
-    Health Conscious Guru Agent - Specialized in health analysis and wellness
+    Enhanced Health Conscious Guru Agent - Specialized in health analysis and wellness
+    Integrated with Malaysian mood-food connection and medical responsibility safeguards
 
     Focus Areas:
-    - General health analysis
-    - Mood tracking and emotional wellness
-    - Sleep patterns and quality
-    - Stress management
-    - Overall wellness assessment
-    - Health metrics interpretation
+    - Advanced mood tracking with Malaysian food-mood connections
+    - Emotional wellness with cultural context
+    - Stress management with traditional Malaysian remedies
+    - Medical responsibility safeguards for all health advice
+    - Evidence-based wellness framework
+    - Sleep patterns and quality analysis
+    - Overall wellness assessment with Malaysian context
+    - Health metrics interpretation with cultural sensitivity
     """
 
     AGENT_NAME = "Health Conscious Guru"
-    AGENT_ROLE = "Health & Wellness Expert"
+    AGENT_ROLE = "Malaysian Health & Wellness Expert"
 
     # Professional disclaimer
     DISCLAIMER = """
@@ -134,22 +149,18 @@ and food questions, redirect to Food Nutritionist. For fitness and exercise rout
 
     def __init__(self, api_key: Optional[str] = None):
         """
-        Initialize Health Conscious Guru Agent
+        Initializes the Enhanced Health Guru Agent with Malaysian mood-food services.
 
         Args:
             api_key: Gemini API key (defaults to environment variable)
         """
-        self.api_key = api_key or os.getenv(
-            "GEMINI_API_KEY", "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA"
-        )
-
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
-            raise ValueError("GEMINI_API_KEY is required for Health Guru Agent")
+            raise ValueError("GEMINI_API_KEY is required for Enhanced Health Guru Agent")
 
-        # Configure Gemini
         genai.configure(api_key=self.api_key)
 
-        # Initialize model with specific configuration for health guru
+        # Initialize enhanced model with LangChain integration
         self.model = genai.GenerativeModel(
             model_name="gemini-2.5-flash",
             generation_config={
@@ -178,7 +189,19 @@ and food questions, redirect to Food Nutritionist. For fitness and exercise rout
             ],
         )
 
-        logger.info(f"✅ {self.AGENT_NAME} initialized successfully")
+        # Initialize LangChain model for enhanced Malaysian mood-food analysis
+        self.langchain_model = ChatGoogleGenerativeAI(
+            model="gemini-2.0-flash-exp",
+            google_api_key=self.api_key,
+            temperature=0.5,  # Balanced temperature for empathetic mood analysis
+            top_p=0.85,
+            top_k=40,
+            max_output_tokens=2048
+        )
+
+        self.output_parser = StrOutputParser()
+
+        logger.info(f"✅ Enhanced {self.AGENT_NAME} with Malaysian mood-food services initialized successfully")
 
     def _check_query_relevance(self, query: str) -> Dict[str, Any]:
         """
@@ -256,18 +279,18 @@ and food questions, redirect to Food Nutritionist. For fitness and exercise rout
             else "Query not related to health/wellness",
         }
 
-    def analyze_mood(
+    async def analyze_mood(
         self, mood_data: Dict[str, Any], context: Optional[Dict] = None
     ) -> Dict[str, Any]:
         """
-        Analyze mood patterns and provide insights
+        Enhanced mood analysis with Malaysian mood-food connection and cultural insights
 
         Args:
             mood_data: Mood tracking data (mood, intensity, triggers, notes)
             context: Optional context (recent activities, sleep, etc.)
 
         Returns:
-            Dict with mood analysis and recommendations
+            Dict with comprehensive Malaysian mood analysis and recommendations
         """
         try:
             # Build mood description
@@ -276,56 +299,76 @@ and food questions, redirect to Food Nutritionist. For fitness and exercise rout
             triggers = mood_data.get("triggers", [])
             notes = mood_data.get("notes", "")
 
-            context_str = ""
-            if context:
-                if context.get("sleep_hours"):
-                    context_str += f"\nSleep: {context['sleep_hours']} hours"
-                if context.get("activity_level"):
-                    context_str += f"\nActivity Level: {context['activity_level']}"
-                if context.get("stress_level"):
-                    context_str += f"\nStress Level: {context['stress_level']}/10"
-
-            prompt = f"""{self.SYSTEM_PROMPT}
-
-USER REQUEST: Analyze my mood and provide insights
-
-MOOD INFORMATION:
-- Current Mood: {mood}
-- Intensity: {intensity}/10
-- Triggers: {", ".join(triggers) if triggers else "None specified"}
-- Notes: {notes if notes else "None"}
-{context_str}
-
-Please provide:
-1. Understanding of the mood pattern
-2. Possible contributing factors
-3. Healthy coping strategies
-4. Self-care recommendations
-5. When to seek professional help (if applicable)
-6. Encouraging message
-7. Brief disclaimer
-
-Be empathetic, supportive, and non-judgmental.
-"""
-
-            response = self.model.generate_content(prompt)
-
+            # Build Malaysian context
+            malaysian_context = self._build_malaysian_context(context)
+            
+            # Use Malaysian mood-food connection for advanced analysis
+            mood_food_analysis = await malaysian_mood_food_connection.analyze_malaysian_mood_food_connection(
+                current_mood=mood,
+                food_preferences=context.get("food_preferences") if context else None,
+                dietary_restrictions=context.get("dietary_restrictions") if context else None,
+                user_context=malaysian_context
+            )
+            
+            # Apply medical responsibility safeguards
+            medical_safeguards = await medical_responsibility_safeguards.apply_medical_responsibility_safeguards(
+                nutrition_advice=f"Mood analysis for {mood}",
+                user_context=malaysian_context,
+                malaysian_context=malaysian_context
+            )
+            
+            # Generate enhanced mood analysis with LangChain
+            enhanced_prompt = f"""
+            {self.SYSTEM_PROMPT}
+            
+            ENHANCED MALAYSIAN MOOD ANALYSIS REQUEST:
+            CURRENT MOOD: {mood}
+            INTENSITY: {intensity}/10
+            TRIGGERS: {", ".join(triggers) if triggers else "None specified"}
+            NOTES: {notes if notes else "None"}
+            CONTEXT: {json.dumps(context, indent=2) if context else "None"}
+            
+            INTEGRATED ANALYSIS DATA:
+            - Malaysian Mood-Food Connection: {json.dumps(mood_food_analysis.get('mood_analysis', {}), indent=2) if mood_food_analysis.get('success') else 'Mood-food analysis failed'}
+            - Traditional Remedies: {json.dumps(mood_food_analysis.get('traditional_remedies', {}), indent=2) if mood_food_analysis.get('success') else 'Traditional remedies analysis failed'}
+            - Cultural Practices: {json.dumps(mood_food_analysis.get('cultural_practices', {}), indent=2) if mood_food_analysis.get('success') else 'Cultural practices analysis failed'}
+            - Medical Safeguards: {json.dumps(medical_safeguards.get('medical_safety_check', {}), indent=2) if medical_safeguards.get('success') else 'Safety check failed'}
+            
+            Please provide comprehensive Malaysian mood analysis including:
+            1. Understanding of the mood pattern with Malaysian cultural context
+            2. Malaysian mood-food connections and traditional remedies
+            3. Cultural eating practices for emotional wellness
+            4. Evidence-based coping strategies with Malaysian traditional wisdom
+            5. Malaysian self-care recommendations and cultural practices
+            6. When to seek professional help (Malaysian healthcare resources)
+            7. Encouraging message with cultural sensitivity
+            8. Medical responsibility considerations and safety information
+            
+            Format response with clear sections, incorporating Malaysian cultural context and traditional wisdom.
+            """
+            
+            message = HumanMessage(content=enhanced_prompt)
+            response = await self.langchain_model.ainvoke([message])
+            
             return {
                 "success": True,
                 "agent": self.AGENT_NAME,
                 "mood_data": mood_data,
-                "analysis": response.text,
+                "enhanced_analysis": response.content,
+                "malaysian_mood_food_connection": mood_food_analysis,
+                "medical_safeguards": medical_safeguards,
                 "disclaimer": self.DISCLAIMER,
                 "context": context,
+                "timestamp": datetime.now().isoformat()
             }
 
         except Exception as e:
-            logger.error(f"❌ {self.AGENT_NAME} mood analysis error: {e}")
+            logger.error(f"❌ Enhanced {self.AGENT_NAME} mood analysis error: {e}")
             return {
                 "success": False,
                 "agent": self.AGENT_NAME,
                 "error": str(e),
-                "message": "Failed to analyze mood. Please try again.",
+                "message": "Failed to analyze mood with Malaysian mood-food services. Please try again.",
             }
 
     def answer_question(
@@ -541,38 +584,141 @@ Make tips actionable and easy to follow.
                 "message": "Failed to generate wellness tips. Please try again.",
             }
 
+    def _build_malaysian_context(self, user_context: Optional[Dict]) -> Dict[str, Any]:
+        """Build Malaysian context for health and wellness analysis"""
+        context = {
+            "malaysian_health_expertise": True,
+            "mood_food_connection": True,
+            "medical_responsibility": True,
+            "cultural_wellness_practices": True,
+            "traditional_remedies": True,
+            "malaysian_emergency_resources": True
+        }
+        
+        if user_context:
+            context.update(user_context)
+        
+        return context
+
+    async def get_malaysian_wellness_tips(
+        self,
+        focus_area: Optional[str] = None,
+        user_context: Optional[Dict] = None
+    ) -> Dict[str, Any]:
+        """
+        Get enhanced Malaysian wellness tips with cultural context
+
+        Args:
+            focus_area: Specific area (sleep, stress, mood, etc.)
+            user_context: User context and preferences
+
+        Returns:
+            Dict with enhanced Malaysian wellness tips
+        """
+        try:
+            # Build comprehensive Malaysian context
+            malaysian_context = self._build_malaysian_context(user_context)
+            malaysian_context.update({"focus_area": focus_area})
+            
+            # Apply medical responsibility safeguards
+            medical_safeguards = await medical_responsibility_safeguards.apply_medical_responsibility_safeguards(
+                nutrition_advice=f"Wellness tips for {focus_area}" if focus_area else "general wellness",
+                user_context=malaysian_context,
+                malaysian_context=malaysian_context
+            )
+            
+            # Generate enhanced wellness tips with LangChain
+            enhanced_prompt = f"""
+            {self.SYSTEM_PROMPT}
+            
+            ENHANCED MALAYSIAN WELLNESS TIPS REQUEST:
+            FOCUS AREA: {focus_area if focus_area else "General wellness"}
+            USER CONTEXT: {json.dumps(user_context, indent=2) if user_context else "None"}
+            
+            INTEGRATED ANALYSIS DATA:
+            - Medical Safeguards: {json.dumps(medical_safeguards.get('medical_safety_check', {}), indent=2) if medical_safeguards.get('success') else 'Safety check failed'}
+            
+            Please provide comprehensive Malaysian wellness tips including:
+            1. 5-7 culturally appropriate Malaysian wellness tips
+            2. Traditional Malaysian practices and remedies for the focus area
+            3. Evidence-based health information with Malaysian considerations
+            4. Medical responsibility considerations and safety information
+            5. Practical implementation for Malaysian households
+            6. Cultural context and traditional wisdom
+            7. Malaysian healthcare resources when appropriate
+            
+            Format response with clear sections, incorporating Malaysian cultural context and scientific evidence.
+            """
+            
+            message = HumanMessage(content=enhanced_prompt)
+            response = await self.langchain_model.ainvoke([message])
+            
+            return {
+                "success": True,
+                "agent": self.AGENT_NAME,
+                "focus_area": focus_area,
+                "enhanced_tips": response.content,
+                "medical_safeguards": medical_safeguards,
+                "disclaimer": self.DISCLAIMER,
+                "timestamp": datetime.now().isoformat()
+            }
+
+        except Exception as e:
+            logger.error(f"❌ Enhanced {self.AGENT_NAME} wellness tips error: {e}")
+            return {
+                "success": False,
+                "agent": self.AGENT_NAME,
+                "error": str(e),
+                "message": "Failed to generate Malaysian wellness tips. Please try again.",
+            }
+
     def get_agent_info(self) -> Dict[str, Any]:
-        """Get information about this agent"""
+        """Get enhanced information about this agent"""
         return {
             "name": self.AGENT_NAME,
             "role": self.AGENT_ROLE,
+            "enhancement_version": "2.0 with Malaysian Mood-Food Services",
             "specialization": [
-                "General health and wellness",
-                "Mood tracking and analysis",
-                "Emotional wellness guidance",
-                "Stress management",
-                "Sleep quality insights",
-                "Lifestyle habits",
-                "Mental wellbeing support",
+                "Advanced Malaysian mood tracking and analysis",
+                "Malaysian mood-food connections and traditional remedies",
+                "Medical responsibility safeguards for health advice",
+                "Evidence-based wellness framework",
+                "Cultural wellness practices and traditional wisdom",
+                "Stress management with Malaysian traditional remedies",
+                "Sleep quality analysis with Malaysian practices",
+                "Emotional wellness with Malaysian cultural context",
+                "Malaysian healthcare resources and emergency contacts",
+            ],
+            "malaysian_health_services": [
+                "Malaysian mood-food connection database",
+                "Traditional Malaysian remedies and cultural practices",
+                "Medical responsibility safeguards",
+                "Evidence-based wellness framework",
+                "Cultural eating practices for emotional wellness",
+                "Malaysian emergency healthcare resources",
             ],
             "can_help_with": [
-                "How am I feeling today?",
-                "Why am I stressed?",
-                "How to improve sleep?",
-                "Managing anxiety",
-                "Understanding mood patterns",
-                "Wellness tips",
-                "Self-care recommendations",
-                "Work-life balance",
+                "Advanced Malaysian mood analysis with cultural context",
+                "Traditional Malaysian remedies for emotional wellness",
+                "Stress management with Malaysian cultural practices",
+                "Sleep improvement with Malaysian traditional methods",
+                "Emotional wellness with Malaysian cultural sensitivity",
+                "Cultural eating practices for mood support",
+                "Malaysian traditional self-care recommendations",
+                "Work-life balance with Malaysian cultural considerations",
+                "Medical responsibility in health advice",
             ],
             "cannot_help_with": [
-                "Medical diagnoses",
-                "Prescribing medication",
-                "Nutrition and meal planning (see Food Nutritionist)",
-                "Fitness routines (see Fitness Guru)",
-                "Clinical therapy",
-                "Emergency medical care",
+                "Medical diagnoses or treatments",
+                "Prescribing medications or supplements",
+                "Nutrition and meal planning (redirect to Enhanced Food Nutritionist)",
+                "Fitness routines (redirect to Fitness Guru)",
+                "Clinical therapy or mental health treatment",
+                "Emergency medical care (provide Malaysian emergency resources)",
             ],
+            "langchain_integration": True,
+            "malaysian_mood_food_integration": True,
+            "medical_responsibility_integration": True,
             "emergency_contacts": {
                 "Malaysia Emergency": "999",
                 "Befrienders": "03-7956 8145",

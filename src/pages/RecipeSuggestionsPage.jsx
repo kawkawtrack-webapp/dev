@@ -97,7 +97,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map((stat, index) => (
+          {stats.map((stat, index) => 
             <div key={index} className="bg-white rounded-xl shadow-lg p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -107,7 +107,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
                 <div className="text-2xl">{stat.icon}</div>
               </div>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Tab Navigation */}
@@ -118,7 +118,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
               { id: 'pantry', label: 'Pantry', icon: <Leaf className="w-4 h-4" /> },
               { id: 'planning', label: 'Meal Planning', icon: <BookOpen className="w-4 h-4" /> },
               { id: 'shopping', label: 'Shopping List', icon: <ShoppingCart className="w-4 h-4" /> }
-            ].map((tab) => (
+            ].map((tab) => 
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -131,7 +131,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
                 {tab.icon}
                 {tab.label}
               </button>
-            ))}
+            )}
           </div>
         </div>
 
@@ -157,7 +157,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
 
         {/* Recipe Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {recipes.map((recipe) => (
+          {recipes.map((recipe) => 
             <div key={recipe.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
               <div className="p-6">
                 {/* Recipe Header */}
@@ -193,11 +193,11 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {recipe.tags.map((tag, index) => (
+                  {recipe.tags.map((tag, index) => 
                     <span key={index} className={`px-2 py-1 rounded-full text-xs font-medium ${getTagColor(index)}`}>
                       {tag}
                     </span>
-                  ))}
+                  )}
                 </div>
 
                 {/* Nutrition */}
@@ -229,7 +229,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div 
                       className="bg-green-500 h-2 rounded-full" 
-                      style={{ width: `${(recipe.ingredients / recipe.total) * 100}%` }}
+                      style={{ width: `${recipe.ingredients / recipe.total * 100}%` }}
                     ></div>
                   </div>
                 </div>
@@ -280,7 +280,7 @@ const RecipeSuggestionsPage = ({ onNavClick }) => {
                 </div>
               </div>
             </div>
-          ))}
+          )}
         </div>
     </div>
   );

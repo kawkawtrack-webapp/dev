@@ -15,12 +15,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from backend.main import app
 from backend.db.database import get_db, Base
 
-# Test database URL
-SQLALCHEMY_DATABASE_URL = "sqlite:///./test_kawkaw_track.db"
+# Test database URL - Use PostgreSQL test database
+SQLALCHEMY_DATABASE_URL = os.getenv("TEST_DATABASE_URL", "postgresql://kkt_user:kkt_password123@localhost:5432/kktweb_app_test")
 
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
-)
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def override_get_db():

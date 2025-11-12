@@ -1,6 +1,6 @@
 import React from 'react';
 
-const StatCard = ({ icon: Icon, value, label, color = 'blue', size = 'normal' }) => (
+const StatCard = ({ icon: Icon, value, label, color = 'blue', size = 'normal' }) => 
   <div className={`bg-white rounded-lg p-4 shadow-sm border ${size === 'large' ? 'col-span-2' : ''}`}>
     <div className="flex items-center space-x-3">
       <div className={`p-2 rounded-lg bg-${color === 'orange' ? 'orange' : color === 'green' ? 'green' : 'blue'}-100`}>
@@ -12,6 +12,6 @@ const StatCard = ({ icon: Icon, value, label, color = 'blue', size = 'normal' })
       </div>
     </div>
   </div>
-);
+;
 
 export default StatCard;

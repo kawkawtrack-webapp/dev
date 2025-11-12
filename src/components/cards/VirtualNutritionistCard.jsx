@@ -33,11 +33,11 @@ export default function VirtualNutritionistCard() {
 
   // Helper functions
   const getProgressPercentage = (current, target) => {
-    return Math.min((current / target) * 100, 100);
+    return Math.min(current / target * 100, 100);
   };
 
   const getProgressColor = (current, target) => {
-    const percentage = (current / target) * 100;
+    const percentage = current / target * 100;
     if (percentage >= 100) return 'bg-green-500';
     if (percentage >= 75) return 'bg-blue-500';
     if (percentage >= 50) return 'bg-yellow-500';
@@ -82,11 +82,11 @@ export default function VirtualNutritionistCard() {
         </div>
 
         {/* Meal Plan Tab */}
-        {activeTab === 'meal-plan' && (
+        {activeTab === 'meal-plan' && 
           <div className="space-y-6">
             {/* Meal Type Selector */}
             <div className="flex space-x-2">
-              {['breakfast', 'lunch', 'dinner'].map(meal => (
+              {['breakfast', 'lunch', 'dinner'].map(meal => 
                 <button
                   key={meal}
                   onClick={() => setSelectedMeal(meal)}
@@ -98,12 +98,12 @@ export default function VirtualNutritionistCard() {
                 >
                   {meal}
                 </button>
-              ))}
+              )}
             </div>
 
             {/* Meal Options */}
             <div className="grid gap-4">
-              {mealPlans[selectedMeal].map((meal, index) => (
+              {mealPlans[selectedMeal].map((meal, index) => 
                 <div key={index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
                   <div className="flex justify-between items-start mb-3">
                     <div>
@@ -138,18 +138,18 @@ export default function VirtualNutritionistCard() {
                     Add to Meal Plan
                   </button>
                 </div>
-              ))}
+              )}
             </div>
           </div>
-        )}
+        }
 
         {/* Nutrition Tab */}
-        {activeTab === 'nutrition' && (
+        {activeTab === 'nutrition' && 
           <div className="space-y-6">
             {/* Daily Goals Progress */}
             <div className="space-y-4">
               <h3 className="font-bold text-blue-900">Daily Nutrition Goals</h3>
-              {Object.entries(nutritionGoals).map(([key, goal]) => (
+              {Object.entries(nutritionGoals).map(([key, goal]) => 
                 <div key={key} className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="capitalize font-medium">{key}</span>
@@ -162,7 +162,7 @@ export default function VirtualNutritionistCard() {
                     />
                   </div>
                 </div>
-              ))}
+              )}
             </div>
 
             {/* Water Intake */}
@@ -173,7 +173,7 @@ export default function VirtualNutritionistCard() {
                 <span className="font-bold text-blue-600">{waterIntake}/8</span>
               </div>
               <div className="flex gap-2 mb-4">
-                {[...Array(8)].map((_, i) => (
+                {[...Array(8)].map((_, i) => 
                   <div
                     key={i}
                     className={`w-8 h-10 rounded border-2 transition-colors ${
@@ -182,7 +182,7 @@ export default function VirtualNutritionistCard() {
                         : 'border-gray-300'
                     }`}
                   />
-                ))}
+                )}
               </div>
               <div className="flex gap-2">
                 <button
@@ -200,10 +200,10 @@ export default function VirtualNutritionistCard() {
               </div>
             </div>
           </div>
-        )}
+        }
 
         {/* Progress Tab */}
-        {activeTab === 'progress' && (
+        {activeTab === 'progress' && 
           <div className="space-y-6">
             {/* Weekly Stats */}
             <div>
@@ -256,7 +256,7 @@ export default function VirtualNutritionistCard() {
               </div>
             </div>
           </div>
-        )}
+        }
       </div>
     </div>
   );

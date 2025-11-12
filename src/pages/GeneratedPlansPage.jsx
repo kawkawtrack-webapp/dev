@@ -176,7 +176,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {weeklyPlans.map((week) => (
+            {weeklyPlans.map((week) => 
               <div
                 key={week.week}
                 className={`p-4 rounded-lg border-2 cursor-pointer transition-colors ${
@@ -200,7 +200,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                 </div>
                 <div className="text-xs text-gray-500 mt-1">{week.progress}% complete</div>
               </div>
-            ))}
+            )}
           </div>
         </div>
 
@@ -210,7 +210,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
             <div className="flex items-center gap-4">
               <Filter className="w-5 h-5 text-gray-500" />
               <div className="flex gap-2">
-                {['all', 'mediterranean', 'high-protein', 'weight-loss'].map((filterType) => (
+                {['all', 'mediterranean', 'high-protein', 'weight-loss'].map((filterType) => 
                   <button
                     key={filterType}
                     onClick={() => setFilter(filterType)}
@@ -222,7 +222,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                   >
                     {filterType.charAt(0).toUpperCase() + filterType.slice(1).replace('-', ' ')}
                   </button>
-                ))}
+                )}
               </div>
             </div>
             <div className="text-sm text-gray-600">
@@ -233,7 +233,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
 
         {/* Plans Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filteredPlans.map((plan) => (
+          {filteredPlans.map((plan) => 
             <div key={plan.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
               {/* Plan Header */}
               <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-6 text-white">
@@ -246,14 +246,14 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                 </div>
                 <p className="text-orange-100 mb-4">{plan.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {plan.tags.map((tag, index) => (
+                  {plan.tags.map((tag, index) => 
                     <span
                       key={index}
                       className="px-3 py-1 bg-orange-400 bg-opacity-30 rounded-full text-xs font-medium"
                     >
                       {tag}
                     </span>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -283,7 +283,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                 <div className="mb-6">
                   <h4 className="font-semibold text-gray-900 mb-3">Sample Meals</h4>
                   <div className="space-y-2">
-                    {plan.meals.slice(0, 2).map((meal, index) => (
+                    {plan.meals.slice(0, 2).map((meal, index) => 
                       <div key={index} className="text-sm">
                         <div className="font-medium text-gray-700">{meal.day}</div>
                         <div className="text-gray-600 text-xs space-y-1">
@@ -292,7 +292,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                           <div>🍽️ {meal.dinner}</div>
                         </div>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
 
@@ -325,11 +325,11 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                 </div>
               </div>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Plan Detail Modal */}
-        {selectedPlan && (
+        {selectedPlan && 
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               <div className="p-6">
@@ -345,7 +345,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
 
                 {/* Full Meal Plan */}
                 <div className="space-y-6">
-                  {selectedPlan.meals.map((meal, index) => (
+                  {selectedPlan.meals.map((meal, index) => 
                     <div key={index} className="border border-gray-200 rounded-lg p-4">
                       <h3 className="font-semibold text-gray-900 mb-3">{meal.day}</h3>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -363,7 +363,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
                         </div>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
 
                 {/* Action Buttons */}
@@ -392,7 +392,7 @@ const GeneratedPlansPage = ({ onNavClick }) => {
               </div>
             </div>
           </div>
-        )}
+        }
       </div>
   );
 };

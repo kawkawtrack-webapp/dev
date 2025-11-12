@@ -5,7 +5,7 @@ import MealScannerModal from '../MealScannerModal';
 const FoodScannerModal = ({ isOpen, onClose, onScanComplete }) => {
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -21,7 +21,7 @@ const FoodScannerModal = ({ isOpen, onClose, onScanComplete }) => {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-6xl my-8"
           >
-            <div className="bg-surface rounded-theme-xl shadow-theme-xl max-h-[85vh] overflow-y-auto">
+            <div className="bg-surface rounded-theme-xl shadow-theme-xl max-h-[85vh] overflow-y-auto border border-health-sage">
               <MealScannerModal 
                 isOpen={isOpen} 
                 onClose={onClose}
@@ -30,7 +30,7 @@ const FoodScannerModal = ({ isOpen, onClose, onScanComplete }) => {
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };

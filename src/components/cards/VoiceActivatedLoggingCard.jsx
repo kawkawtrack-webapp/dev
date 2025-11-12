@@ -1,6 +1,6 @@
 import React from 'react';
 
-const VoiceActivatedLoggingCard = () => (
+const VoiceActivatedLoggingCard = () => 
      <div className="bg-gray-50 p-6 rounded-2xl text-center shadow-lg hover:shadow-xl transition-all duration-300">
          <h3 className="font-semibold text-gray-700 mb-2">Make Commands</h3>
          <button className="w-24 h-24 btn btn--pastel-pink rounded-full my-4 flex items-center justify-center mx-auto shadow-lg hover:shadow-xl transition-all duration-300">
@@ -23,6 +23,6 @@ const VoiceActivatedLoggingCard = () => (
              </div>
          </div>
      </div>
-);
+;
 
 export default VoiceActivatedLoggingCard;

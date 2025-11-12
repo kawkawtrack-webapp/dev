@@ -5,7 +5,7 @@ import MoodScanner from '../dashboard/MoodScanner';
 const MoodScannerModal = ({ isOpen, onClose }) => {
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -37,7 +37,7 @@ const MoodScannerModal = ({ isOpen, onClose }) => {
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };

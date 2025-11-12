@@ -58,7 +58,7 @@ function SubsPrice() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {plans.map((plan) => (
+          {plans.map((plan) => 
             <motion.div
               key={plan.name}
               whileHover="hover"
@@ -79,12 +79,12 @@ function SubsPrice() {
                   {plan.price} <span className="text-base font-normal text-slate-500">/ month</span>
                 </p>
                 <ul className="space-y-3">
-                  {plan.features.map((feature) => (
+                  {plan.features.map((feature) => 
                     <li key={feature} className="flex items-center gap-3">
                       <CheckCircle className="h-5 w-5 text-green-500" />
                       <span className="text-slate-700">{feature}</span>
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
               <button
@@ -93,7 +93,7 @@ function SubsPrice() {
                 {plan.cta}
               </button>
             </motion.div>
-          ))}
+          )}
         </div>
       </div>
     </section>

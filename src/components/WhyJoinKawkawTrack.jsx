@@ -345,21 +345,21 @@ const WhyJoinKawkawTrack = () => {
 
       <div style={styles.slideContainer}>
         {/* Cards 1-4 */}
-        {cards.map((card, index) => (
+        {cards.map((card, index) => 
           <div key={index} style={styles.card}>
             <div style={styles.cardContent}>
               <div style={styles.cardHeader}>
                 {card.title}
               </div>
-              {card.bullets.map((bullet, bulletIndex) => (
+              {card.bullets.map((bullet, bulletIndex) => 
                 <div key={bulletIndex} style={styles.bulletPoint}>
                   <div style={styles.bulletIcon}>✓</div>
                   {bullet}
                 </div>
-              ))}
+              )}
             </div>
           </div>
-        ))}
+        )}
 
         {/* Card 5 - Signup */}
         <div style={styles.signupCard}>
@@ -368,7 +368,7 @@ const WhyJoinKawkawTrack = () => {
               <div
                 style={{
                   ...styles.toggleOption,
-                  ...(formData.billingCycle === 'monthly' ? styles.toggleActive : styles.toggleInactive)
+                  ...formData.billingCycle === 'monthly' ? styles.toggleActive : styles.toggleInactive
                 }}
                 onClick={() => setFormData(prev => ({ ...prev, billingCycle: 'monthly' }))}
               >
@@ -377,7 +377,7 @@ const WhyJoinKawkawTrack = () => {
               <div
                 style={{
                   ...styles.toggleOption,
-                  ...(formData.billingCycle === 'annual' ? styles.toggleActive : styles.toggleInactive)
+                  ...formData.billingCycle === 'annual' ? styles.toggleActive : styles.toggleInactive
                 }}
                 onClick={() => setFormData(prev => ({ ...prev, billingCycle: 'annual' }))}
               >
@@ -389,7 +389,7 @@ const WhyJoinKawkawTrack = () => {
               <div
                 style={{
                   ...styles.pricingCard,
-                  ...(formData.planId === 'basic' ? styles.pricingCardSelected : {})
+                  ...formData.planId === 'basic' ? styles.pricingCardSelected : {}
                 }}
                 onClick={() => setFormData(prev => ({ ...prev, planId: 'basic' }))}
               >
@@ -410,7 +410,7 @@ const WhyJoinKawkawTrack = () => {
               <div
                 style={{
                   ...styles.pricingCard,
-                  ...(formData.planId === 'premium' ? styles.pricingCardSelected : {})
+                  ...formData.planId === 'premium' ? styles.pricingCardSelected : {}
                 }}
                 onClick={() => setFormData(prev => ({ ...prev, planId: 'premium' }))}
               >
@@ -430,14 +430,14 @@ const WhyJoinKawkawTrack = () => {
               </div>
             </div>
 
-            {toast.show && (
+            {toast.show && 
               <div style={{
                 ...styles.toast,
-                ...(toast.type === 'success' ? styles.toastSuccess : styles.toastError)
+                ...toast.type === 'success' ? styles.toastSuccess : styles.toastError
               }}>
                 {toast.message}
               </div>
-            )}
+            }
           </div>
         </div>
       </div>
@@ -462,20 +462,20 @@ const WhyJoinKawkawTrack = () => {
 
       {/* Navigation dots */}
       <div style={styles.navigation}>
-        {Array.from({ length: totalCards }).map((_, index) => (
+        {Array.from({ length: totalCards }).map((_, index) => 
           <div
             key={index}
             style={{
               ...styles.navDot,
-              ...(currentCard === index ? styles.navDotActive : {})
+              ...currentCard === index ? styles.navDotActive : {}
             }}
             onClick={() => goToCard(index)}
           />
-        ))}
+        )}
       </div>
 
       {/* Sticky bottom bar - only show on signup card */}
-      {currentCard === 4 && (
+      {currentCard === 4 && 
         <div style={styles.stickyBar}>
           <input
             type="email"
@@ -497,7 +497,7 @@ const WhyJoinKawkawTrack = () => {
             {isSubmitted ? 'Welcome!' : 'Start 7-Day Free Trial'}
           </button>
         </div>
-      )}
+      }
     </div>
   );
 };

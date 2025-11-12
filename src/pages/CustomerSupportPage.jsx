@@ -7,6 +7,7 @@ import {
   MessageSquare, FileText, Settings, Bell, Shield, Zap, Heart,
   Award, Target, Globe, Smartphone, Laptop, Headphones, Coffee
 } from 'lucide-react';
+import { formatTimestamp, formatDate, formatTime } from "../utils/dateUtils";
 
 const CustomerSupportPage = () => {
   // Main navigation state
@@ -329,7 +330,7 @@ const CustomerSupportPage = () => {
   };
 
   // Render Live Chat
-  const renderLiveChat = () => (
+  const renderLiveChat = () => 
     <div className="space-y-6">
       {/* Chat Header */}
       <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -354,7 +355,7 @@ const CustomerSupportPage = () => {
       <div className="bg-white rounded-lg shadow-sm border">
         {/* Chat Messages */}
         <div className="h-96 overflow-y-auto p-4 space-y-4">
-          {chatMessages.map((message) => (
+          {chatMessages.map((message) => 
             <div
               key={message.id}
               className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -379,9 +380,9 @@ const CustomerSupportPage = () => {
                 </div>
               </div>
             </div>
-          ))}
+          )}
           
-          {isTyping && (
+          {isTyping && 
             <div className="flex justify-start">
               <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
                 <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-sm">
@@ -396,7 +397,7 @@ const CustomerSupportPage = () => {
                 </div>
               </div>
             </div>
-          )}
+          }
           <div ref={chatEndRef} />
         </div>
 
@@ -443,10 +444,10 @@ const CustomerSupportPage = () => {
         </button>
       </div>
     </div>
-  );
+  ;
 
   // Render Support Tickets
-  const renderSupportTickets = () => (
+  const renderSupportTickets = () => 
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -465,7 +466,7 @@ const CustomerSupportPage = () => {
 
       {/* Tickets List */}
       <div className="space-y-4">
-        {tickets.map((ticket) => (
+        {tickets.map((ticket) => 
           <div key={ticket.id} className="bg-white border rounded-lg p-6 hover:shadow-md transition-shadow">
             <div className="flex items-start justify-between">
               <div className="flex-1">
@@ -496,11 +497,11 @@ const CustomerSupportPage = () => {
               </div>
             </div>
           </div>
-        ))}
+        )}
       </div>
 
       {/* New Ticket Modal */}
-      {showNewTicket && (
+      {showNewTicket && 
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Create New Ticket</h3>
@@ -556,12 +557,12 @@ const CustomerSupportPage = () => {
             </div>
           </div>
         </div>
-      )}
+      }
     </div>
-  );
+  ;
 
   // Render Contact Form
-  const renderContactForm = () => (
+  const renderContactForm = () => 
     <div className="max-w-2xl mx-auto">
       <div className="bg-white rounded-lg shadow-sm border p-8">
         <div className="text-center mb-8">
@@ -570,13 +571,13 @@ const CustomerSupportPage = () => {
           <p className="text-gray-600">Send us a message and we'll get back to you within 24 hours</p>
         </div>
 
-        {formSubmitted ? (
+        {formSubmitted ? 
           <div className="text-center py-8">
             <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 mb-2">Message Sent!</h3>
             <p className="text-gray-600">Thank you for contacting us. We'll respond within 24 hours.</p>
           </div>
-        ) : (
+         : 
           <form onSubmit={handleContactSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
@@ -653,13 +654,13 @@ const CustomerSupportPage = () => {
               Send Message
             </button>
           </form>
-        )}
+        }
       </div>
     </div>
-  );
+  ;
 
   // Render FAQ Section
-  const renderFAQ = () => (
+  const renderFAQ = () => 
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center">
@@ -697,7 +698,7 @@ const CustomerSupportPage = () => {
 
       {/* FAQ List */}
       <div className="space-y-4">
-        {filteredFaqs.map((faq) => (
+        {filteredFaqs.map((faq) => 
           <div key={faq.id} className="bg-white border rounded-lg p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-3">{faq.question}</h3>
             <p className="text-gray-600 mb-4">{faq.answer}</p>
@@ -705,11 +706,11 @@ const CustomerSupportPage = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-1">
-                  {faq.tags.map((tag, index) => (
+                  {faq.tags.map((tag, index) => 
                     <span key={index} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
                       {tag}
                     </span>
-                  ))}
+                  )}
                 </div>
               </div>
               
@@ -728,13 +729,13 @@ const CustomerSupportPage = () => {
               </div>
             </div>
           </div>
-        ))}
+        )}
       </div>
     </div>
-  );
+  ;
 
   // Render Help Center
-  const renderHelpCenter = () => (
+  const renderHelpCenter = () => 
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center">
@@ -780,7 +781,7 @@ const CustomerSupportPage = () => {
       <div className="bg-white rounded-lg shadow-sm border p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Popular Articles</h3>
         <div className="space-y-4">
-          {helpArticles.map((article) => (
+          {helpArticles.map((article) => 
             <div key={article.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
               <div className="flex-1">
                 <h4 className="font-medium text-gray-900">{article.title}</h4>
@@ -797,14 +798,14 @@ const CustomerSupportPage = () => {
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Community Forum
-  const renderCommunityForum = () => (
+  const renderCommunityForum = () => 
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -851,17 +852,17 @@ const CustomerSupportPage = () => {
           <h3 className="text-lg font-semibold text-gray-900">Recent Discussions</h3>
         </div>
         <div className="divide-y">
-          {forumPosts.map((post) => (
+          {forumPosts.map((post) => 
             <div key={post.id} className="p-6 hover:bg-gray-50 transition-colors">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
                     <h4 className="font-medium text-gray-900">{post.title}</h4>
-                    {post.solved && (
+                    {post.solved && 
                       <span className="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-full">
                         Solved
                       </span>
-                    )}
+                    }
                   </div>
                   <div className="flex items-center space-x-4 text-sm text-gray-500 mb-2">
                     <span>by {post.author}</span>
@@ -888,14 +889,14 @@ const CustomerSupportPage = () => {
                 </button>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>
-  );
+  ;
 
   // Render Support Analytics
-  const renderSupportAnalytics = () => (
+  const renderSupportAnalytics = () => 
     <div className="space-y-6">
       {/* Header */}
       <div>
@@ -951,20 +952,20 @@ const CustomerSupportPage = () => {
         <div className="bg-white border rounded-lg p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Top Issues</h3>
           <div className="space-y-3">
-            {analyticsData.topIssues.map((issue, index) => (
+            {analyticsData.topIssues.map((issue, index) => 
               <div key={index} className="flex items-center justify-between">
                 <span className="text-gray-700">{issue.issue}</span>
                 <div className="flex items-center space-x-2">
                   <div className="w-20 bg-gray-200 rounded-full h-2">
                     <div 
                       className="bg-blue-600 h-2 rounded-full" 
-                      style={{ width: `${(issue.count / 34) * 100}%` }}
+                      style={{ width: `${issue.count / 34 * 100}%` }}
                     ></div>
                   </div>
                   <span className="text-sm text-gray-600">{issue.count}</span>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
 
@@ -975,19 +976,19 @@ const CustomerSupportPage = () => {
               {analyticsData.customerSatisfaction}/5.0
             </div>
             <div className="flex justify-center space-x-1 mb-4">
-              {[1, 2, 3, 4, 5].map((star) => (
+              {[1, 2, 3, 4, 5].map((star) => 
                 <Star 
                   key={star} 
                   className={`w-6 h-6 ${star <= Math.floor(analyticsData.customerSatisfaction) ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} 
                 />
-              ))}
+              )}
             </div>
             <p className="text-gray-600">Based on 1,234 reviews</p>
           </div>
         </div>
       </div>
     </div>
-  );
+  ;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -1057,3 +1058,4 @@ const CustomerSupportPage = () => {
 };
 
 export default CustomerSupportPage;
+

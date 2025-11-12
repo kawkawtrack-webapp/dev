@@ -79,7 +79,7 @@ const FoodInsightsPage = ({ onNavClick }) => {
         {/* Tab Navigation */}
         <div className="bg-white rounded-xl shadow-lg p-2 mb-6">
           <div className="flex space-x-1">
-            {['overview', 'trends', 'goals'].map((tab) => (
+            {['overview', 'trends', 'goals'].map((tab) => 
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -91,17 +91,17 @@ const FoodInsightsPage = ({ onNavClick }) => {
               >
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
               </button>
-            ))}
+            )}
           </div>
         </div>
 
-        {activeTab === 'overview' && (
+        {activeTab === 'overview' && 
           <div className="space-y-6">
             {/* Today's Progress */}
             <div className="bg-white rounded-xl shadow-lg p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Today's Nutrition Progress</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {Object.entries(nutritionData).map(([key, data]) => (
+                {Object.entries(nutritionData).map(([key, data]) => 
                   <div key={key} className="text-center">
                     <div className="mb-2">
                       <div className="text-2xl font-bold text-gray-900">{data.current}</div>
@@ -116,7 +116,7 @@ const FoodInsightsPage = ({ onNavClick }) => {
                     <div className="text-sm font-medium text-gray-700">{data.percentage.toFixed(1)}%</div>
                     <div className="text-xs text-gray-500 capitalize">{key}</div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
@@ -127,7 +127,7 @@ const FoodInsightsPage = ({ onNavClick }) => {
                 AI-Powered Insights
               </h3>
               <div className="space-y-4">
-                {insights.map((insight) => (
+                {insights.map((insight) => 
                   <div key={insight.id} className={`p-4 rounded-lg border ${getInsightColor(insight.color)}`}>
                     <div className="flex items-start gap-3">
                       <div className={`p-1 rounded ${insight.color === 'green' ? 'bg-green-200' : insight.color === 'blue' ? 'bg-blue-200' : 'bg-orange-200'}`}>
@@ -139,13 +139,13 @@ const FoodInsightsPage = ({ onNavClick }) => {
                       </div>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'trends' && (
+        {activeTab === 'trends' && 
           <div className="space-y-6">
             {/* Weekly Trends Chart */}
             <div className="bg-white rounded-xl shadow-lg p-6">
@@ -154,7 +154,7 @@ const FoodInsightsPage = ({ onNavClick }) => {
                 Weekly Nutrition Trends
               </h3>
               <div className="space-y-4">
-                {weeklyTrends.map((day, index) => (
+                {weeklyTrends.map((day, index) => 
                   <div key={index} className="flex items-center gap-4">
                     <div className="w-12 text-sm font-medium text-gray-600">{day.day}</div>
                     <div className="flex-1 grid grid-cols-4 gap-2 text-sm">
@@ -176,13 +176,13 @@ const FoodInsightsPage = ({ onNavClick }) => {
                       </div>
                     </div>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </div>
-        )}
+        }
 
-        {activeTab === 'goals' && (
+        {activeTab === 'goals' && 
           <div className="space-y-6">
             {/* Goal Setting */}
             <div className="bg-white rounded-xl shadow-lg p-6">
@@ -233,7 +233,7 @@ const FoodInsightsPage = ({ onNavClick }) => {
               </button>
             </div>
           </div>
-        )}
+        }
       </div>
   );
 };

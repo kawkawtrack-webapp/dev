@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { demoUser } from '../data/demo-user-data';
+import { checkLocalStorageState, validateToken, tokenSecurity } from '../utils/authDebug';
 
 const AuthContext = createContext();
 
@@ -11,266 +11,163 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
+const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isDemoMode, setIsDemoMode] = useState(false);
 
-  // Check for existing token on app load
+  // Check for existing token on app load - only run once on mount
   useEffect(() => {
     const checkAuthStatus = async () => {
-      const storedToken = localStorage.getItem('access_token');
-      const storedDemoMode = localStorage.getItem('demo_mode');
-      
-      // Check if user was in demo mode
-      if (storedDemoMode === 'true') {
-        const storedProfile = localStorage.getItem('demoUserProfile');
-        const storedAvatar = localStorage.getItem('userAvatar');
+      console.log('🛡️ AuthContext: Starting authentication check...');
+      setIsLoading(true);
+      try {
+        // Check secure token storage first, then fallback to regular storage
+        const storedToken = tokenSecurity.retrieveToken() || localStorage.getItem('access_token');
         
-        let userWithProfile = demoUser;
-        
-        // Load saved profile data if available
-        if (storedProfile) {
-          try {
-            userWithProfile = JSON.parse(storedProfile);
-          } catch (error) {
-            console.error('Error parsing stored profile:', error);
-          }
-        }
-        
-        // Apply avatar if available
-        if (storedAvatar) {
-          userWithProfile = { ...userWithProfile, avatar: storedAvatar };
-        }
-        
-        setUser(userWithProfile);
-        setIsAuthenticated(true);
-        setIsDemoMode(true);
-        setIsLoading(false);
-        return;
-      }
-      
-      if (storedToken) {
-        try {
-          const response = await fetch('/api/auth/profile', {
-            headers: {
-              'Authorization': `Bearer ${storedToken}`
-            }
-          });
+        console.log('🔍 AuthContext: Retrieved token from storage', {
+          hasToken: !!storedToken,
+          hasSecureToken: !!tokenSecurity.retrieveToken()
+        });
+
+        if (storedToken) {
+          console.log('🔑 AuthContext: Token found. Verifying token with server...');
           
-          if (response.ok) {
-            const userData = await response.json();
-            const storedAvatar = localStorage.getItem('userAvatar');
-            const userWithAvatar = storedAvatar 
-              ? { ...userData, avatar: storedAvatar }
-              : userData;
-            setUser(userWithAvatar);
-            setToken(storedToken);
-            setIsAuthenticated(true);
-          } else {
-            // Token is invalid, remove it
+          // Validate token locally first
+          const validation = validateToken(storedToken);
+          if (!validation.valid) {
+            console.warn('⚠️ AuthContext: Local token validation failed:', validation.reason);
+            // Clear invalid token
             localStorage.removeItem('access_token');
+            localStorage.removeItem('secure_token');
+            localStorage.removeItem('token_metadata');
+            setIsAuthenticated(false);
+            return;
           }
-        } catch (error) {
-          console.error('Auth check failed:', error);
-          localStorage.removeItem('access_token');
+          
+          try {
+            const response = await fetch('/api/auth/profile', {
+              headers: {
+                'Authorization': `Bearer ${storedToken}`,
+                'X-Requested-With': 'XMLHttpRequest' // CSRF protection
+              }
+            });
+            
+            console.log('📡 AuthContext: Server response status:', response.status);
+
+            if (response.ok) {
+              const userData = await response.json();
+              console.log('👤 AuthContext: User data received from server:', userData);
+              
+              setUser(userData);
+              setToken(storedToken);
+              setIsAuthenticated(true);
+              console.log('✅ AuthContext: User authenticated successfully.');
+            } else {
+              console.warn('⚠️ AuthContext: Token verification failed. Status:', response.status);
+              // Token is invalid, remove it
+              localStorage.removeItem('access_token');
+              localStorage.removeItem('secure_token');
+              localStorage.removeItem('token_metadata');
+              setIsAuthenticated(false);
+            }
+          } catch (error) {
+            console.error('❌ AuthContext: Auth check failed with error:', error);
+            // Clear invalid token on error
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('secure_token');
+            localStorage.removeItem('token_metadata');
+            setIsAuthenticated(false);
+          }
+        } else {
+          console.log('🤷 AuthContext: No token found.');
         }
+      } finally {
+        setIsLoading(false);
+        console.log('🏁 AuthContext: Authentication check finished.');
       }
-      
-      setIsLoading(false);
     };
 
     checkAuthStatus();
-  }, []);
+  }, []); // Empty dependency array means this runs only once on mount
 
   const login = (userData, accessToken) => {
     console.log('🔑 AuthContext login called with:', { userData, accessToken: accessToken ? 'Present' : 'Missing' });
+    
+    // Validate token before storing
+    const validation = validateToken(accessToken);
+    if (!validation.valid) {
+      console.error('❌ AuthContext: Invalid token provided to login:', validation.reason);
+      return false;
+    }
+    
     setUser(userData);
     setToken(accessToken);
     setIsAuthenticated(true);
-    setIsDemoMode(false);
-    localStorage.setItem('access_token', accessToken);
-    localStorage.removeItem('demo_mode');
+    
+    // Store token securely
+    tokenSecurity.storeToken(accessToken);
+    
     console.log('✅ AuthContext state updated - isAuthenticated: true');
+    return true;
   };
 
-  const loginAsDemo = async () => {
-    try {
-      // First, seed demo data if not exists
-      const seedResponse = await fetch('http://localhost:8000/demo/seed-demo-data', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      let demoUserId;
-      
-      if (seedResponse.ok) {
-        const seedData = await seedResponse.json();
-        demoUserId = seedData.user_id;
-        console.log('Demo data seeded/loaded successfully');
-      } else {
-        // If seeding fails, try to get existing demo user
-        console.log('Demo user may already exist, continuing with login...');
-        // For now, we'll use a hardcoded demo user ID or create a basic demo user
-        demoUserId = 1; // Default demo user ID
-      }
-      
-      // Fetch comprehensive demo user data from backend
-      const userResponse = await fetch(`http://localhost:8000/demo/user/${demoUserId}`);
-      
-      if (userResponse.ok) {
-        const demoData = await userResponse.json();
-        
-        // Transform backend data to match frontend format
-        const userWithProfile = {
-          id: demoData.user.id,
-          username: demoData.user.username,
-          email: demoData.user.email,
-          firstName: demoData.user.first_name,
-          lastName: demoData.user.last_name,
-          avatar: demoData.user.avatar_url,
-          dateOfBirth: demoData.user.date_of_birth,
-          gender: demoData.user.gender,
-          height: demoData.user.height,
-          weight: demoData.user.weight,
-          activityLevel: demoData.user.activity_level,
-          healthGoals: demoData.user.health_goals,
-          dietaryPreferences: demoData.user.dietary_preferences,
-          allergies: demoData.user.allergies,
-          medicalConditions: demoData.user.medical_conditions,
-          preferredLanguage: demoData.user.preferred_language,
-          timezone: demoData.user.timezone,
-          meals: demoData.meals,
-          badges: demoData.badges,
-          totalMeals: demoData.total_meals,
-          totalBadges: demoData.total_badges,
-          // Add any additional demo-specific data
-          isDemoUser: true
-        };
-        
-        setUser(userWithProfile);
-        setToken(null);
-        setIsAuthenticated(true);
-        setIsDemoMode(true);
-        localStorage.setItem('demo_mode', 'true');
-        localStorage.setItem('demo_user_id', demoUserId);
-        localStorage.removeItem('access_token');
-        // Clear session storage flags to allow navigation to dashboard
-        sessionStorage.removeItem('hasRedirectedToDashboard');
-        sessionStorage.removeItem('intentionalLandingNavigation');
-        
-        console.log('Demo login successful with backend data');
-      } else {
-        // Fallback to local demo data if backend fails
-        console.log('Backend demo data unavailable, using local demo data');
-        const storedProfile = localStorage.getItem('demoUserProfile');
-        const storedAvatar = localStorage.getItem('userAvatar');
-        
-        let userWithProfile = demoUser;
-        
-        if (storedProfile) {
-          try {
-            userWithProfile = JSON.parse(storedProfile);
-          } catch (error) {
-            console.error('Error parsing stored profile:', error);
-          }
-        }
-        
-        if (storedAvatar) {
-          userWithProfile = { ...userWithProfile, avatar: storedAvatar };
-        }
-        
-        setUser(userWithProfile);
-        setToken(null);
-        setIsAuthenticated(true);
-        setIsDemoMode(true);
-        localStorage.setItem('demo_mode', 'true');
-        localStorage.removeItem('access_token');
-        // Clear session storage flags to allow navigation to dashboard
-        sessionStorage.removeItem('hasRedirectedToDashboard');
-        sessionStorage.removeItem('intentionalLandingNavigation');
-      }
-    } catch (error) {
-      console.error('Demo login error:', error);
-      // Fallback to local demo data on any error
-      const storedProfile = localStorage.getItem('demoUserProfile');
-      const storedAvatar = localStorage.getItem('userAvatar');
-      
-      let userWithProfile = demoUser;
-      
-      if (storedProfile) {
-        try {
-          userWithProfile = JSON.parse(storedProfile);
-        } catch (parseError) {
-          console.error('Error parsing stored profile:', parseError);
-        }
-      }
-      
-      if (storedAvatar) {
-        userWithProfile = { ...userWithProfile, avatar: storedAvatar };
-      }
-      
-      setUser(userWithProfile);
-      setToken(null);
-      setIsAuthenticated(true);
-      setIsDemoMode(true);
-      localStorage.setItem('demo_mode', 'true');
-      localStorage.removeItem('access_token');
-      // Clear session storage flags to allow navigation to dashboard
-      sessionStorage.removeItem('hasRedirectedToDashboard');
-      sessionStorage.removeItem('intentionalLandingNavigation');
-    }
-  };
 
   const logout = () => {
+    console.log('🚪 AuthContext: Logging out user...');
+    
     setUser(null);
     setToken(null);
     setIsAuthenticated(false);
-    setIsDemoMode(false);
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('demo_mode');
+    
+    // Clear all auth-related storage
+    const authKeys = [
+      'access_token',
+      'refresh_token',
+      'secure_token',
+      'token_metadata',
+      'auth_token_metadata',
+      'userAvatar'
+    ];
+    
+    authKeys.forEach(key => {
+      localStorage.removeItem(key);
+    });
+    
     // Clear session storage flags to allow fresh redirects
     sessionStorage.removeItem('hasRedirectedToDashboard');
     sessionStorage.removeItem('intentionalLandingNavigation');
+    
+    console.log('✅ AuthContext: Logout complete');
   };
 
   const updateProfile = async (updatedUserData) => {
     try {
-      if (isDemoMode) {
-        // In demo mode, just update local state and localStorage
-        const updatedUser = { ...user, ...updatedUserData };
+      // Make API call to update profile
+      const response = await fetch('/api/auth/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+          'X-Requested-With': 'XMLHttpRequest' // CSRF protection
+        },
+        body: JSON.stringify(updatedUserData)
+      });
+      
+      if (response.ok) {
+        const updatedUser = await response.json();
         setUser(updatedUser);
         
-        // Save specific profile data to localStorage for persistence
-        if (updatedUserData.avatar) {
-          localStorage.setItem('userAvatar', updatedUserData.avatar);
+        // Save avatar URL to localStorage for persistence
+        if (updatedUserData.avatar_url) {
+          localStorage.setItem('userAvatar', updatedUserData.avatar_url);
         }
         
-        // Save other profile data for demo mode
-        localStorage.setItem('demoUserProfile', JSON.stringify(updatedUser));
-        
-        return Promise.resolve(updatedUser);
+        return updatedUser;
       } else {
-        // In real mode, make API call to update profile
-        const response = await fetch('http://localhost:8000/auth/profile', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify(updatedUserData)
-        });
-        
-        if (response.ok) {
-          const updatedUser = await response.json();
-          setUser(updatedUser);
-          return updatedUser;
-        } else {
-          throw new Error('Failed to update profile');
-        }
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Failed to update profile');
       }
     } catch (error) {
       console.error('Error updating profile:', error);
@@ -279,7 +176,35 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateAvatar = (avatarUrl) => {
-    setUser(prev => ({ ...prev, avatar: avatarUrl }));
+    setUser(prev => ({ ...prev, avatar_url: avatarUrl }));
+  };
+
+  const register = async (userData) => {
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest' // CSRF protection
+        },
+        body: JSON.stringify(userData)
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        // Auto-login after successful registration
+        if (result.access_token && result.user) {
+          login(result.user, result.access_token);
+        }
+        return result;
+      } 
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Registration failed');
+      
+    } catch (error) {
+      console.error('Registration error:', error);
+      throw error;
+    }
   };
 
   const value = {
@@ -287,10 +212,9 @@ export const AuthProvider = ({ children }) => {
     token,
     isLoading,
     isAuthenticated,
-    isDemoMode,
     login,
-    loginAsDemo,
     logout,
+    register,
     updateProfile,
     updateAvatar
   };
@@ -301,3 +225,5 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
+
+export { AuthProvider };

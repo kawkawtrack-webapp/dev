@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../assets';
+import { useNavigate } from 'react-router-dom';
+import { Search, Sun, Moon, Bell, Settings, UserCircle, Star, Sparkle, Utensils, Smile, Bot, X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
-import mealIcon from "../assets/meal.png";
-import moodIcon from "../assets/mood.png";
-import AIicon from "../assets/ai.png";
 import MealScannerModal from './MealScannerModal';
 import AvatarSettingsModal from './AvatarSettingsModal';
 import NewMoodScannerModal from './modals/NewMoodScannerModal';
 import AIBuddyChatModal from './modals/AIBuddyChatModal';
+import { formatTimestamp } from '../utils/dateUtils';
 
-
-const Header = ({ onLogout, onNavClick }) => {
+const Header = ({ onLogout, onNavClick, isSidebarCollapsed }) => {
   const { isDarkMode, toggleTheme } = useTheme();
-  const { user, updateAvatar, isDemoMode } = useAuth();
+  const { user, updateAvatar } = useAuth();
+  const navigate = useNavigate();
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [unreadCount] = useState(3);
 
   // Modal states
@@ -26,9 +26,13 @@ const Header = ({ onLogout, onNavClick }) => {
   const [isResultsModalOpen, setIsResultsModalOpen] = useState(false);
   const [isAvatarSettingsOpen, setIsAvatarSettingsOpen] = useState(false);
   const [scanResults, setScanResults] = useState(null);
+  
+  // Simple modal states for exploding buttons
+  const [activeModal, setActiveModal] = useState(null);
 
   // Get current user avatar
-  const userAvatar = user?.avatar || "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+  const userAvatar = user?.avatar_url || "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+  const userName = user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user?.username || 'User';
 
   const notificationRef = useRef(null);
   const profileRef = useRef(null);
@@ -103,193 +107,142 @@ const Header = ({ onLogout, onNavClick }) => {
 
   return (
     <>
-      <header className="flex items-center justify-between h-20 px-8 bg-surface/80 backdrop-blur-sm sticky top-0 z-20 border-b border-surface-border">
-        <div className="relative">
-          <Icons.Search className="absolute top-1/2 left-4 -translate-y-1/2 text-text-tertiary" />
-          <input
-            type="text"
-            placeholder="Search..."
-            className="input w-full md:w-64 pl-12 pr-4 py-3 rounded-theme-xl"
-          />
+      <header className="modern-header flex items-center justify-between h-24 px-8 sticky top-0 z-20" style={{ paddingTop: '15px' }}>
+        {/* Action Buttons - Centered */}
+        <div className="flex items-center justify-center gap-4 flex-1">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              setActiveModal('meal');
+              setIsFoodScannerOpen(true);
+            }}
+            className="modern-btn gradient-meal"
+          >
+            <Utensils className="btn-icon" />
+            <span className="btn-text">Meal Scanner</span>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              setActiveModal('mood');
+              setIsNewMoodScannerOpen(true);
+            }}
+            className="modern-btn gradient-mood"
+          >
+            <Smile className="btn-icon" />
+            <span className="btn-text">Mood Tracker</span>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              setActiveModal('ai');
+              setIsAIAssistantOpen(true);
+            }}
+            className="modern-btn gradient-ai"
+          >
+            <Bot className="btn-icon" />
+            <span className="btn-text">AI Buddy</span>
+          </motion.button>
         </div>
-        
-        {/* Modal Buttons */}
-        <div className="flex items-center space-x-3">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsFoodScannerOpen(true)}
-            className="btn btn--success btn--xl"
-          >
-            <img src={mealIcon} alt="" className="btn-icon mr-2" />
-            Meal Scanner
-          </motion.button>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsNewMoodScannerOpen(true)}
-            className="btn btn--secondary btn--xl"
-          >
-            <img src={moodIcon} alt="" className="btn-icon mr-2" />
-            Mood Scanner
-          </motion.button>
+        {/* Right Side Controls */}
+        <div className="flex items-center gap-3">
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsAIAssistantOpen(true)}
-            className="btn btn--primary btn--xl"
-          >
-            <img src={AIicon} alt="" className="btn-icon mr-2" />
-            AI Buddy
-          </motion.button>
-        </div>
-
-        
-        <div className="flex items-center space-x-4">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={toggleTheme}
-            className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme"
-          >
-            {isDarkMode ? <Icons.Sun /> : <Icons.Moon />}
-          </motion.button>
-
-          <div className="relative" ref={notificationRef}>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsNotificationOpen(!isNotificationOpen)}
-              className="p-3 rounded-theme bg-surface hover:bg-surface-hover text-text-secondary transition-theme relative"
-            >
-              <Icons.Bell />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-danger text-on-danger text-xs rounded-full flex items-center justify-center">
-                  {unreadCount > 9 ? '9+' : unreadCount}
-                </span>
-              )}
-            </motion.button>
-
-            <AnimatePresence>
-              {isNotificationOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute right-0 mt-2 w-80 rounded-theme-lg shadow-theme-lg border z-50 bg-surface border-surface-border"
-                >
-                  <div className="p-4 border-b border-surface-border">
-                    <h3 className="font-semibold text-text-primary">
-                      Notifications ({unreadCount})
-                    </h3>
-                  </div>
-                  <div className="max-h-96 overflow-y-auto">
-                    {notifications.map((notification) => (
-                      <div
-                        key={notification.id}
-                        className="p-4 border-b last:border-b-0 hover:bg-surface-hover transition-theme border-surface-border"
-                      >
-                        <div className="flex items-start space-x-3">
-                          <div className={`w-2 h-2 rounded-full mt-2 ${
-                            notification.type === 'reminder' ? 'bg-primary' :
-                            notification.type === 'success' ? 'bg-success' :
-                            notification.type === 'progress' ? 'bg-warning' :
-                            notification.type === 'social' ? 'bg-secondary' :
-                            'bg-accent'
-                          }`}></div>
-                          <div className="flex-1">
-                            <h4 className="font-medium text-sm text-text-primary">
-                              {notification.title}
-                            </h4>
-                            <p className="text-sm mt-1 text-text-secondary">
-                              {notification.message}
-                            </p>
-                            <p className="text-xs mt-2 text-text-tertiary">
-                              {notification.time}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="p-3 border-t border-surface-border">
-                    <button className="btn btn--ghost w-full text-sm">
-                      View All Notifications
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
+          {/* User Profile */}
           <div className="relative" ref={profileRef}>
-            <button onClick={() => setIsProfileOpen(!isProfileOpen)}>
+            <button
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className="user-profile-btn"
+            >
               <img
-                className="w-14 h-14 rounded-full object-cover ring-4 ring-success/50 hover:ring-success transition-theme"
                 src={userAvatar}
-                alt="User Avatar"
+                alt={userName}
+                className="user-avatar-img"
               />
+              <div className="user-info hidden lg:flex">
+                <span className="user-greeting">Welcome back</span>
+                <span className="user-name">{userName}</span>
+              </div>
             </button>
-            <AnimatePresence>
-              {isProfileOpen && (
-                <motion.div 
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="absolute top-full right-0 mt-2 w-48 rounded-theme-lg shadow-theme-xl py-2 z-30 bg-surface border border-surface-border"
-                >
+
+            {isProfileOpen && (
+              <div className="dropdown-modern profile-dropdown-modern">
+                {/* Enhanced Profile Header */}
+                <div className="profile-header-card">
+                  <div className="profile-user-badge">
+                    <img
+                      src={userAvatar}
+                      alt={userName}
+                      className="profile-avatar-large"
+                    />
+                    <div className="profile-user-details">
+                      <div className="profile-welcome-text">Hello,</div>
+                      <div className="profile-user-name">{userName}</div>
+                      <div className="profile-user-email">{user?.email}</div>
+                    </div>
+                  </div>
+                  <div className="profile-status-badge">
+                    <span className="status-dot"></span>
+                    Active Now
+                  </div>
+                </div>
+
+                {/* Menu Items */}
+                <div>
                   <button
+                    className="dropdown-item"
                     onClick={() => {
-                        console.log('Avatar Setting button clicked');
-                        setIsAvatarSettingsOpen(true);
-                        setIsProfileOpen(false);
+                      setIsAvatarSettingsOpen(true);
+                      setIsProfileOpen(false);
                     }}
-                    className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.Settings className="mr-3" /> Avatar Setting
+                    <Settings size={18} />
+                    <span>Avatar Settings</span>
                   </button>
                   <button
+                    className="dropdown-item"
                     onClick={() => {
-                        console.log('User Profile button clicked');
-                        onNavClick('UserProfile');
-                        setIsProfileOpen(false);
+                      navigate('/profile');
+                      setIsProfileOpen(false);
                     }}
-                    className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.UserCircle className="mr-3" /> User Profile
+                    <UserCircle size={18} />
+                    <span>View Profile</span>
+                  </button>
+                  <button className="dropdown-item">
+                    <Star size={18} />
+                    <span>Subscription Status</span>
                   </button>
                   <button
+                    className="dropdown-item danger"
                     onClick={() => {
-                        console.log('Subs Status button clicked');
-                        // TODO: Implement subscription status functionality
-                        setIsProfileOpen(false);
+                      onLogout();
+                      navigate('/');
                     }}
-                    className="w-full flex items-center px-4 py-2 transition-theme text-text-primary hover:bg-surface-hover"
                   >
-                    <Icons.Star className="mr-3" /> Subs Status
-                  </button>
-                  <button
-                    onClick={onLogout}
-                    className="w-full flex items-center px-4 py-2 transition-theme text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"
-                  >
-                    <svg className="mr-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                     </svg>
-                    Logout
+                    <span>Logout</span>
                   </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              </div>
+            )}
           </div>
         </div>
+
       </header>
+
+
 
       {/* Food Scanner Modal */}
       <AnimatePresence>
-        {isFoodScannerOpen && (
+        {isFoodScannerOpen && 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -314,7 +267,7 @@ const Header = ({ onLogout, onNavClick }) => {
               </div>
             </motion.div>
           </motion.div>
-        )}
+        }
       </AnimatePresence>
 
       {/* New Mood Scanner Modal */}
@@ -331,7 +284,7 @@ const Header = ({ onLogout, onNavClick }) => {
 
       {/* Results Modal */}
       <AnimatePresence>
-        {isResultsModalOpen && scanResults && (
+        {isResultsModalOpen && scanResults && 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -382,7 +335,7 @@ const Header = ({ onLogout, onNavClick }) => {
                 {/* Content */}
                 <div className="p-6 space-y-6">
                   {/* Food Results */}
-                  {scanResults.type === 'food' && (
+                  {scanResults.type === 'food' && 
                     <>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="p-4 bg-success/10 rounded-theme border border-success/20">
@@ -401,7 +354,7 @@ const Header = ({ onLogout, onNavClick }) => {
 
                       <div className="p-4 bg-surface-hover rounded-theme">
                         <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                          <Icons.Sparkle className="text-primary" />
+                          <Sparkle className="text-primary" />
                           AI Nutritional Insights
                         </h3>
                         <ul className="space-y-2 text-sm text-text-secondary">
@@ -420,22 +373,22 @@ const Header = ({ onLogout, onNavClick }) => {
                         </ul>
                       </div>
                     </>
-                  )}
+                  }
 
                   {/* Mood Results */}
-                  {scanResults.type === 'mood' && (
+                  {scanResults.type === 'mood' && 
                     <>
                       <div className="text-center p-6 bg-gradient-to-br from-warning/10 to-secondary/10 rounded-theme">
                         <div className="text-6xl mb-4">{scanResults.mood?.split(' ')[0]}</div>
                         <h3 className="text-2xl font-bold text-text-primary mb-2">
                           You're feeling {scanResults.mood?.split(' ')[1]}
                         </h3>
-                        <p className="text-text-secondary">Logged at {new Date(scanResults.timestamp).toLocaleTimeString()}</p>
+                        <p className="text-text-secondary">Logged at {formatTimestamp(scanResults.timestamp)}</p>
                       </div>
 
                       <div className="p-4 bg-surface-hover rounded-theme">
                         <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                          <Icons.Sparkle className="text-secondary" />
+                          <Sparkle className="text-secondary" />
                           Personalized Recommendations
                         </h3>
                         <ul className="space-y-3 text-sm text-text-secondary">
@@ -463,10 +416,10 @@ const Header = ({ onLogout, onNavClick }) => {
                         </ul>
                       </div>
                     </>
-                  )}
+                  }
 
                   {/* AI Results */}
-                  {scanResults.type === 'ai' && (
+                  {scanResults.type === 'ai' && 
                     <>
                       <div className="p-4 bg-primary/10 rounded-theme border-l-4 border-primary">
                         <h3 className="font-semibold text-text-primary mb-2">
@@ -499,7 +452,7 @@ const Header = ({ onLogout, onNavClick }) => {
                           <ul className="space-y-2 text-sm text-text-secondary">
                             <li className="flex items-center gap-2">
                               <span className="text-primary">1.</span>
-                              Review the recommendations
+                              Review recommendations
                             </li>
                             <li className="flex items-center gap-2">
                               <span className="text-primary">2.</span>
@@ -513,7 +466,7 @@ const Header = ({ onLogout, onNavClick }) => {
                         </div>
                       </div>
                     </>
-                  )}
+                  }
 
                   {/* Action Buttons */}
                   <div className="flex gap-3 pt-4 border-t border-surface-border">
@@ -540,7 +493,7 @@ const Header = ({ onLogout, onNavClick }) => {
               </div>
             </motion.div>
           </motion.div>
-        )}
+        }
       </AnimatePresence>
 
       {/* Avatar Settings Modal */}
@@ -550,6 +503,347 @@ const Header = ({ onLogout, onNavClick }) => {
         currentAvatar={userAvatar}
         onSave={handleAvatarSave}
       />
+
+      {/* Styles */}
+      <style>{`
+        /* Modern Header Styles */
+        .modern-header {
+          background: #f3f4f6;
+          backdrop-filter: blur(20px) saturate(180%);
+          border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+          box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .dark .modern-header {
+          background: #1f2937;
+          border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+        }
+
+        /* Modern Search */
+        .modern-search-container {
+          position: relative;
+          width: 320px;
+        }
+
+        .modern-search {
+          width: 100%;
+          padding: 12px 16px 12px 48px;
+          background: rgba(241, 245, 249, 0.8);
+          border: 2px solid transparent;
+          border-radius: 16px;
+          font-size: 14px;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modern-search:focus {
+          background: white;
+          border-color: #3b82f6;
+          box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+          outline: none;
+        }
+
+        .dark .modern-search {
+          background: rgba(51, 65, 85, 0.8);
+          color: white;
+        }
+
+        .dark .modern-search:focus {
+          background: rgba(51, 65, 85, 1);
+          border-color: #60a5fa;
+          box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.1);
+        }
+
+        /* Modern Buttons */
+        .modern-btn {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 28px;
+          font-size: 15px;
+          font-weight: 600;
+          color: white;
+          border: none;
+          border-radius: 16px;
+          cursor: pointer;
+          overflow: hidden;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modern-btn:hover {
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+          transform: scale(1.05) translateY(-2px);
+        }
+
+        .modern-btn:active {
+          transform: scale(0.95);
+        }
+
+        .modern-btn .btn-icon {
+          width: 22px;
+          height: 22px;
+          stroke-width: 2.5;
+        }
+
+        .modern-btn .btn-text {
+          font-size: 15px;
+          letter-spacing: 0.3px;
+        }
+
+        .gradient-meal {
+          background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        }
+
+        .gradient-mood {
+          background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        }
+
+        .gradient-ai {
+          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        /* User Profile Button */
+        .user-profile-btn {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 16px 8px 8px;
+          background: rgba(241, 245, 249, 0.8);
+          border: none;
+          border-radius: 14px;
+          cursor: pointer;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .user-profile-btn:hover {
+          background: rgba(226, 232, 240, 1);
+          transform: translateY(-2px);
+        }
+
+        .dark .user-profile-btn {
+          background: rgba(51, 65, 85, 0.8);
+        }
+
+        .dark .user-profile-btn:hover {
+          background: rgba(71, 85, 105, 1);
+        }
+
+        .user-avatar-img {
+          width: 58px;
+          height: 58px;
+          border-radius: 12px;
+          object-fit: cover;
+          border: 2px solid rgba(255, 255, 255, 0.5);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .user-avatar-img {
+          border-color: rgba(71, 85, 105, 0.5);
+        }
+
+        .user-info {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .user-greeting {
+          font-size: 11px;
+          font-weight: 500;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .dark .user-greeting {
+          color: #94a3b8;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 600;
+          color: #1e293b;
+          line-height: 1.2;
+        }
+
+        .dark .user-name {
+          color: #f1f5f9;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+          position: absolute;
+          top: -4px;
+          right: -4px;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 6px;
+          background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+          color: white;
+          font-size: 11px;
+          font-weight: 700;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+          border: 2px solid white;
+        }
+
+        .dark .notification-badge {
+          border-color: #0f172a;
+        }
+
+        /* Dropdown Menus */
+        .dropdown-modern {
+          position: absolute;
+          top: calc(100% + 12px);
+          right: 0;
+          min-width: 280px;
+          background: white;
+          border-radius: 18px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+          border: 1px solid rgba(226, 232, 240, 0.8);
+          overflow: hidden;
+          z-index: 50;
+        }
+
+        .dark .dropdown-modern {
+          background: #1e293b;
+          border-color: rgba(51, 65, 85, 0.8);
+        }
+
+        .dropdown-header {
+          padding: 20px;
+          background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+          border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .dark .dropdown-header {
+          background: linear-gradient(135deg, #334155 0%, #475569 100%);
+          border-bottom-color: rgba(71, 85, 105, 0.8);
+        }
+
+        .dropdown-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          padding: 14px 20px;
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          font-size: 14px;
+          font-weight: 500;
+          color: #334155;
+        }
+
+        .dark .dropdown-item {
+          color: #e2e8f0;
+        }
+
+        .dropdown-item:hover {
+          background: rgba(241, 245, 249, 0.8);
+        }
+
+        .dark .dropdown-item:hover {
+          background: rgba(51, 65, 85, 0.8);
+        }
+
+        .dropdown-item.danger {
+          color: #ef4444;
+        }
+
+        .dropdown-item.danger:hover {
+          background: rgba(254, 226, 226, 0.5);
+        }
+
+        .dark .dropdown-item.danger:hover {
+          background: rgba(127, 29, 29, 0.3);
+        }
+
+        /* Profile Dropdown Enhancement */
+        .profile-dropdown-modern {
+          min-width: 260px;
+        }
+
+        .profile-header-card {
+          padding: 20px;
+          background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+          color: white;
+          border-bottom: none;
+        }
+
+        .profile-user-badge {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 12px;
+        }
+
+        .profile-avatar-large {
+          width: 67px;
+          height: 67px;
+          border-radius: 16px;
+          object-fit: cover;
+          border: 3px solid rgba(255, 255, 255, 0.3);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-user-details {
+          flex: 1;
+        }
+
+        .profile-welcome-text {
+          font-size: 12px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.9);
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          margin-bottom: 4px;
+        }
+
+        .profile-user-name {
+          font-size: 18px;
+          font-weight: 700;
+          color: white;
+          line-height: 1.2;
+        }
+
+        .profile-user-email {
+          font-size: 12px;
+          color: rgba(255, 255, 255, 0.8);
+          margin-top: 4px;
+        }
+
+        .profile-status-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 20px;
+          font-size: 11px;
+          font-weight: 600;
+          color: white;
+          backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+          width: 6px;
+          height: 6px;
+          background: #10b981;
+          border-radius: 50%;
+          animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.7; transform: scale(1.2); }
+        }
+      `}</style>
     </>
   );
 };

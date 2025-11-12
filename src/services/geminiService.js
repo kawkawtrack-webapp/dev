@@ -6,40 +6,53 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Configuration from environment variables
-const GEMINI_API_KEY =
-  process.env.REACT_APP_GEMINI_API_KEY ||
-  "AIzaSyA7SfX2ods6kJ-zKCVKpKtN5iYkZl4gLMA";
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 const GEMINI_MODEL =
-  process.env.REACT_APP_GEMINI_MODEL || "gemini-2.5-flash";
+  import.meta.env.VITE_GEMINI_MODEL || "gemini-2.0-flash";
 
 // Import logger if available
 let logger;
 try {
-  logger = require("../utils/logger").default;
+  // Use dynamic import for logger
+  import("../utils/logger").then(loggerModule => {
+    logger = loggerModule.default;
+  }).catch(() => {
+    // Fallback already set below
+  });
 } catch (e) {
   // Fallback to console if logger not available
-  logger = {
-    info: console.log,
-    error: console.error,
-    warn: console.warn,
-    debug: console.log,
-  };
 }
+
+// Set fallback logger immediately
+logger = {
+  info: console.log,
+  error: console.error,
+  warn: console.warn,
+  debug: console.log,
+};
 
 class GeminiService {
   constructor() {
     this.apiKey = GEMINI_API_KEY;
     this.model = GEMINI_MODEL;
-    this.timeout = 30000; // 30 seconds
+    this.timeout = 60000; // 60 seconds timeout
     this.requestCount = 0;
     this.rateLimit = 100; // requests per hour
     this.rateLimitReset = Date.now() + 3600000; // 1 hour from now
+    this.maxRetries = 3; // Maximum retry attempts
+    this.retryDelay = 1000; // Initial retry delay in milliseconds
 
     if (!this.apiKey) {
-      logger.warn("Gemini API key not configured");
+      logger.error("CRITICAL: Gemini API key is missing. Please set VITE_GEMINI_API_KEY in your .env file.");
+      this.genAI = null;
     } else {
-      this.genAI = new GoogleGenerativeAI(this.apiKey);
-      logger.info(`Gemini service initialized with model: ${this.model}`);
+      try {
+        this.genAI = new GoogleGenerativeAI(this.apiKey);
+        logger.info(`Gemini service initialized with model: ${this.model}`);
+      } catch (e) {
+        logger.error("CRITICAL: Failed to initialize Gemini AI. Check your API key and network.", e);
+        this.genAI = null;
+      }
     }
   }
 
@@ -100,45 +113,103 @@ class GeminiService {
   }
 
   /**
-   * Make request to Gemini API
+   * Make request to Gemini API with timeout and retry logic
    */
   async _makeRequest(prompt, options = {}) {
     this._checkRateLimit();
 
     const model = this._getModel(options);
     const startTime = Date.now();
+    let lastError;
 
-    try {
-      const result = await model.generateContent(prompt);
-      const response = await result.response;
-      const text = response.text();
+    // Exponential backoff retry logic
+    for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+      try {
+        // Create timeout promise
+        const timeoutPromise = new Promise((_, reject) => {
+          setTimeout(() => reject(new Error('Request timeout')), this.timeout);
+        });
 
-      const duration = Date.now() - startTime;
-      logger.info(`Gemini request completed in ${duration}ms`);
+        // Race between API call and timeout
+        const result = await Promise.race([
+          model.generateContent(prompt),
+          timeoutPromise
+        ]);
 
-      return text;
-    } catch (error) {
-      logger.error("Gemini API error:", error);
-      throw this._handleError(error);
+        const response = await result.response;
+        const text = response.text();
+
+        const duration = Date.now() - startTime;
+        logger.info(`Gemini request completed in ${duration}ms (attempt ${attempt + 1})`);
+
+        return text;
+      } catch (error) {
+        lastError = error;
+        logger.error(`Gemini API error (attempt ${attempt + 1}):`, error);
+
+        // Don't retry on certain errors
+        if (error.message && (
+          error.message.includes('403') || // Authentication errors
+          error.message.includes('401') || // Authorization errors
+          error.message.includes('SAFETY') || // Safety filter errors
+          error.message.includes('Invalid') // Invalid request errors
+        )) {
+          break;
+        }
+
+        // If this is the last attempt, don't wait
+        if (attempt < this.maxRetries) {
+          // Calculate exponential backoff with jitter
+          const baseDelay = this.retryDelay * Math.pow(2, attempt);
+          const jitter = Math.random() * 0.1 * baseDelay; // Add 10% jitter
+          const delay = baseDelay + jitter;
+          
+          logger.info(`Retrying in ${Math.round(delay)}ms...`);
+          await new Promise(resolve => setTimeout(resolve, delay));
+        }
+      }
     }
+
+    // All retries exhausted, throw the last error
+    throw this._handleError(lastError);
   }
 
   /**
-   * Handle API errors
+   * Handle API errors with improved error messages
    */
   _handleError(error) {
-    if (error.message && error.message.includes("403")) {
+    if (error.message && error.message.includes("Request timeout")) {
+      return new Error(
+        "The request timed out. Please try again with a smaller request or check your internet connection."
+      );
+    } else if (error.message && error.message.includes("403")) {
       return new Error(
         "Authentication error. Please check your Gemini API key."
       );
     } else if (error.message && error.message.includes("429")) {
-      return new Error("Rate limit exceeded. Please try again later.");
+      return new Error(
+        "Rate limit exceeded. Please try again later."
+      );
     } else if (error.message && error.message.includes("SAFETY")) {
       return new Error(
         "Content blocked by safety filters. Please rephrase your request."
       );
+    } else if (error.message && error.message.includes("503")) {
+      return new Error(
+        "Service temporarily unavailable. Please try again in a few minutes."
+      );
+    } else if (error.message && error.message.includes("502") || error.message && error.message.includes("504")) {
+      return new Error(
+        "Server error occurred. Please try again later."
+      );
+    } else if (error.message && error.message.includes("NetworkError") || error.message && error.message.includes("Failed to fetch")) {
+      return new Error(
+        "Network connection failed. Please check your internet connection and try again."
+      );
     } else {
-      return new Error("API request failed. Please try again.");
+      return new Error(
+        `API request failed: ${error.message || "Unknown error occurred. Please try again."}`
+      );
     }
   }
 
@@ -181,7 +252,7 @@ class GeminiService {
   /**
    * Analyze meal and provide nutritional insights
    */
-  async analyzeMeal(mealDescription, imageUrl = null, userContext = null) {
+  async analyzeMeal(mealDescription, userContext = null) {
     const systemPrompt = `You are a professional nutritionist and dietitian AI assistant.
 Analyze meals and provide detailed nutritional information, calorie estimates,
 macronutrient breakdown, and health recommendations. Be accurate and helpful.`;
@@ -233,7 +304,7 @@ Format the response as a structured JSON object with these keys:
 
         const analysis = JSON.parse(jsonText);
         return analysis;
-      } catch (jsonError) {
+      } catch {
         // If not JSON, structure the text response
         logger.warn("Could not parse meal analysis as JSON, returning text");
 
@@ -266,7 +337,7 @@ Format the response as a structured JSON object with these keys:
 You provide personalized advice on nutrition, exercise, mental health, and lifestyle.
 Always be supportive, evidence-based, and encouraging. Include disclaimers when appropriate.`;
 
-    let context = [];
+    const context = [];
     if (userProfile) {
       context.push(`User Profile: ${JSON.stringify(userProfile, null, 2)}`);
     }
@@ -382,7 +453,7 @@ Format as JSON with keys: primaryEmotion, sentiment, intensity, supportiveRespon
 
         const analysis = JSON.parse(jsonText);
         return analysis;
-      } catch (jsonError) {
+      } catch {
         logger.warn("Could not parse emotion analysis as JSON");
         return {
           raw_analysis: response,
@@ -505,3 +576,5 @@ export const suggestRecipes = (ingredients, restrictions, preferences) =>
 export const getUsageStats = () => geminiService.getUsageStats();
 
 export default geminiService;
+
+

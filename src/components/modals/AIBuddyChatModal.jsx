@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Icons } from "../../assets";
-import { chat as generateResponse } from "../../services/geminiService"; // Uses Gemini AI
+import { Bot, User, MessageCircle, Loader2, Send, X } from "lucide-react";
+import { chat } from "../../services/geminiService"; // Uses Gemini AI
 
 const AIBuddyChatModal = ({ isOpen, onClose }) => {
   // Static timestamp function to prevent re-render loops
@@ -66,7 +66,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(currentMessage, healthPrompt);
+      const aiResponse = await chat(currentMessage, healthPrompt);
 
       await new Promise((resolve) =>
         setTimeout(resolve, 1000 + Math.random() * 2000),
@@ -157,7 +157,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
       Please respond in a friendly, professional tone as a knowledgeable health companion.`;
 
-      const aiResponse = await generateResponse(lastFailedMessage, healthPrompt);
+      const aiResponse = await chat(lastFailedMessage, healthPrompt);
 
       await new Promise((resolve) =>
         setTimeout(resolve, 1000 + Math.random() * 2000),
@@ -205,7 +205,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -226,7 +226,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
               <div className="flex items-center justify-between p-6 border-b border-surface-border flex-shrink-0 bg-gradient-to-r from-indigo-500 to-purple-600">
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                    <Icons.AIBuddy className="w-6 h-6 text-white" />
+                    <Bot className="w-6 h-6 text-white" />
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-white">
@@ -266,7 +266,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
 
               {/* Chat Messages */}
               <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gradient-to-b from-white/50 to-white/30">
-                {chatMessages.length === 1 ? (
+                {chatMessages.length === 1 ? 
                   <div className="text-center mt-12">
                     <motion.div
                       initial={{ scale: 0.8, opacity: 0 }}
@@ -274,7 +274,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       transition={{ duration: 0.5 }}
                       className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
                     >
-                      <Icons.AIBuddy className="w-10 h-10 text-white" />
+                      <Bot className="w-10 h-10 text-white" />
                     </motion.div>
                     <h4 className="text-xl font-bold text-text-primary mb-3">
                       Welcome to AI Health Buddy
@@ -285,7 +285,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       recommendations. What would you like to know?
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
-                      {quickActions.map((suggestion, index) => (
+                      {quickActions.map((suggestion, index) => 
                         <button
                           key={index}
                           onClick={() => setInputMessage(suggestion)}
@@ -293,11 +293,11 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                         >
                           {suggestion}
                         </button>
-                      ))}
+                      )}
                     </div>
                   </div>
-                ) : (
-                  chatMessages.map((message, index) => (
+                 : 
+                  chatMessages.map((message, index) => 
                     <motion.div
                       key={message.id}
                       initial={{ opacity: 0, y: 20 }}
@@ -328,7 +328,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                             >
                               {message.timestamp}
                             </p>
-                            {message.isRetryable && message.type === "ai" && (
+                            {message.isRetryable && message.type === "ai" && 
                               <button
                                 onClick={retryLastMessage}
                                 disabled={isLoading}
@@ -337,7 +337,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                                 <span>🔄</span>
                                 <span>Retry</span>
                               </button>
-                            )}
+                            }
                           </div>
                         </div>
                       </div>
@@ -348,23 +348,23 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                             : "bg-gradient-to-br from-indigo-500 to-purple-600 order-2"
                         }`}
                       >
-                        {message.type === "user" ? (
-                          <Icons.User className="w-4 h-4 text-white" />
-                        ) : (
-                          <Icons.AIBuddy className="w-4 h-4 text-white" />
-                        )}
+                        {message.type === "user" ? 
+                          <User className="w-4 h-4 text-white" />
+                         : 
+                          <Bot className="w-4 h-4 text-white" />
+                        }
                       </div>
                     </motion.div>
-                  ))
-                )}
-                {isTyping && (
+                  )
+                }
+                {isTyping && 
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex justify-start"
                   >
                     <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0 mr-3">
-                      <Icons.AIBuddy className="w-4 h-4 text-white" />
+                      <Bot className="w-4 h-4 text-white" />
                     </div>
                     <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-white/50 shadow-sm">
                       <div className="flex space-x-1">
@@ -380,7 +380,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       </div>
                     </div>
                   </motion.div>
-                )}
+                }
                 <div ref={chatEndRef} />
               </div>
 
@@ -399,7 +399,7 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                       disabled={isLoading}
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <Icons.MessageCircle className="w-5 h-5 text-text-secondary" />
+                        <MessageCircle className="w-5 h-5 text-text-secondary" />
                     </div>
                   </div>
                   <button
@@ -407,18 +407,18 @@ const AIBuddyChatModal = ({ isOpen, onClose }) => {
                     disabled={isLoading || !inputMessage.trim()}
                     className="px-6 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl hover:from-indigo-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none"
                   >
-                    {isLoading ? (
-                      <Icons.Loading className="w-5 h-5 animate-spin" />
-                    ) : (
-                      <Icons.Send className="w-5 h-5" />
-                    )}
+                    {isLoading ? 
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                     : 
+                      <Send className="w-5 h-5" />
+                    }
                   </button>
                 </div>
               </div>
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };

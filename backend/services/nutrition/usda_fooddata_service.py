@@ -20,8 +20,16 @@ class USDAFoodDataService:
     Best for fresh foods, raw ingredients, and generic items
     """
     
-    def __init__(self):
-        self.api_key = os.getenv("USDA_API_KEY")
+    def __init__(self, api_key: str = None):
+        """
+        Initializes the UsdaFoodDataService.
+
+        Args:
+            api_key: Your USDA API key. Defaults to the USDA_API_KEY environment variable.
+        """
+        self.api_key = api_key or os.getenv("USDA_API_KEY")
+        if not self.api_key:
+            raise ValueError("USDA API key is required. Please set the USDA_API_KEY environment variable.")
         self.base_url = "https://api.nal.usda.gov/fdc/v1"
         
         if not self.api_key:
@@ -152,3 +160,4 @@ class USDAFoodDataService:
     def is_configured(self) -> bool:
         """Check if USDA API is properly configured"""
         return bool(self.api_key)
+

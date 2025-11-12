@@ -137,7 +137,7 @@ const Option = ({ Icon, title, selected, setSelected, open, notifs, navigate }) 
       >
         <Icon />
       </motion.div>
-      {open && (
+      {open && 
         <motion.span
           layout
           initial={{ opacity: 0, y: 12 }}
@@ -147,9 +147,9 @@ const Option = ({ Icon, title, selected, setSelected, open, notifs, navigate }) 
         >
           {title}
         </motion.span>
-      )}
+      }
 
-      {notifs && open && (
+      {notifs && open && 
         <motion.span
           initial={{ scale: 0, opacity: 0 }}
           animate={{
@@ -162,7 +162,7 @@ const Option = ({ Icon, title, selected, setSelected, open, notifs, navigate }) 
         >
           {notifs}
         </motion.span>
-      )}
+      }
     </motion.button>
   );
 };
@@ -176,7 +176,7 @@ const TitleSection = ({ open, navigate }) => {
       >
         <div className="flex items-center gap-2">
           <Logo />
-          {open && (
+          {open && 
             <motion.div
               layout
               initial={{ opacity: 0, y: 12 }}
@@ -186,7 +186,7 @@ const TitleSection = ({ open, navigate }) => {
               <span className="block text-sm font-semibold text-slate-800">KawKaw Track</span>
               <span className="block text-xs text-slate-500">Health Dashboard</span>
             </motion.div>
-          )}
+          }
         </div>
         {open && <FiChevronDown className="mr-2 text-slate-400" />}
       </div>
@@ -221,7 +221,7 @@ const QuickActions = ({ open, navigate, setIsMoodModalOpen }) => {
         >
           <FiPlus />
         </motion.div>
-        {open && (
+        {open && 
           <motion.span
             layout
             initial={{ opacity: 0, y: 12 }}
@@ -231,16 +231,16 @@ const QuickActions = ({ open, navigate, setIsMoodModalOpen }) => {
           >
             Quick Action
           </motion.span>
-        )}
-        {open && (
+        }
+        {open && 
           <FiChevronDown
             className={`mr-2 text-slate-400 transition-transform ${
               actionsOpen && "rotate-180"
             }`}
           />
-        )}
+        }
       </motion.button>
-      {actionsOpen && open && (
+      {actionsOpen && open && 
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -261,7 +261,7 @@ const QuickActions = ({ open, navigate, setIsMoodModalOpen }) => {
             </button>
           </div>
         </motion.div>
-      )}
+      }
     </div>
   );
 };
@@ -281,7 +281,7 @@ const ToggleClose = ({ open, setOpen }) => {
           className={`transition-transform ${open && "rotate-180"}`}
         />
       </motion.div>
-      {open && (
+      {open && 
         <motion.span
           layout
           initial={{ opacity: 0, y: 12 }}
@@ -291,7 +291,7 @@ const ToggleClose = ({ open, setOpen }) => {
         >
           Hide
         </motion.span>
-      )}
+      }
     </motion.button>
   );
 };

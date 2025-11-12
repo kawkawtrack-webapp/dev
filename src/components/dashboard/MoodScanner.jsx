@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { analyzeEmotion, analyzeEmotionFromVideo, EMOTIONS, getEmotionRecommendations } from '../../services/emotionDetection';
 import { analyzeMoodWithAgentix } from '../../services/agentixService';
+import { formatTimestamp } from '../../utils/dateUtils';
 
 const MoodScanner = () => {
   const [currentMode, setCurrentMode] = useState('select'); // 'select', 'camera', 'upload', 'results'
@@ -145,7 +146,7 @@ const MoodScanner = () => {
     }
   };
 
-  const renderModeSelector = () => (
+  const renderModeSelector = () => 
     <div className="space-y-6">
       <div className="text-center">
         <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-theme-xl flex items-center justify-center mx-auto mb-4">
@@ -197,9 +198,9 @@ const MoodScanner = () => {
         className="hidden"
       />
     </div>
-  );
+  ;
 
-  const renderCameraView = () => (
+  const renderCameraView = () => 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <button
@@ -257,7 +258,7 @@ const MoodScanner = () => {
         </button>
       </div>
     </div>
-  );
+  ;
 
   const renderResults = () => {
     if (!analysisResult) return null;
@@ -285,7 +286,7 @@ const MoodScanner = () => {
         </div>
 
         {/* Captured Image */}
-        {capturedImage && (
+        {capturedImage && 
           <div className="relative">
             <img
               src={capturedImage}
@@ -297,7 +298,7 @@ const MoodScanner = () => {
               Analyzed
             </div>
           </div>
-        )}
+        }
 
         {/* Primary Emotion */}
         <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-theme-lg p-6 border border-primary/20">
@@ -320,24 +321,24 @@ const MoodScanner = () => {
         </div>
 
         {/* Secondary Emotions */}
-        {analysis.secondaryEmotions && analysis.secondaryEmotions.length > 0 && (
+        {analysis.secondaryEmotions && analysis.secondaryEmotions.length > 0 && 
           <div className="bg-surface rounded-theme-lg p-4 border border-surface-border">
             <h5 className="font-semibold text-text-primary mb-3">Other detected emotions:</h5>
             <div className="flex gap-3">
-              {analysis.secondaryEmotions.map((emotion, index) => (
+              {analysis.secondaryEmotions.map((emotion, index) => 
                 <div key={index} className="flex items-center gap-2 text-sm">
                   <span className="text-lg">{emotion.emotion.emoji}</span>
                   <span className="text-text-secondary">
                     {emotion.emotion.label} ({Math.round(emotion.confidence * 100)}%)
                   </span>
                 </div>
-              ))}
+              )}
             </div>
           </div>
-        )}
+        }
 
         {/* Recommendations */}
-        {recommendations && (
+        {recommendations && 
           <div className="space-y-4">
             <h5 className="font-semibold text-text-primary flex items-center gap-2">
               <Heart className="w-5 h-5 text-accent" />
@@ -348,46 +349,46 @@ const MoodScanner = () => {
               <div className="bg-surface rounded-theme-lg p-4 border border-surface-border">
                 <h6 className="font-medium text-text-primary mb-2">Mood Boosters</h6>
                 <ul className="space-y-1 text-sm text-text-secondary">
-                  {recommendations.recommendations.map((rec, index) => (
+                  {recommendations.recommendations.map((rec, index) => 
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-primary mt-1">•</span>
                       {rec}
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
 
               <div className="bg-surface rounded-theme-lg p-4 border border-surface-border">
                 <h6 className="font-medium text-text-primary mb-2">Suggested Activities</h6>
                 <ul className="space-y-1 text-sm text-text-secondary">
-                  {recommendations.activities.map((activity, index) => (
+                  {recommendations.activities.map((activity, index) => 
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-secondary mt-1">•</span>
                       {activity}
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
 
               <div className="bg-surface rounded-theme-lg p-4 border border-surface-border">
                 <h6 className="font-medium text-text-primary mb-2">Nutrition Tips</h6>
                 <ul className="space-y-1 text-sm text-text-secondary">
-                  {recommendations.nutritionTips.map((tip, index) => (
+                  {recommendations.nutritionTips.map((tip, index) => 
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-success mt-1">•</span>
                       {tip}
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
             </div>
           </div>
-        )}
+        }
 
         {/* Analysis Metadata */}
         <div className="bg-surface-variant rounded-theme p-3 text-xs text-text-tertiary">
           <div className="flex items-center justify-between">
-            <span>Analysis completed at {new Date(analysisResult.timestamp).toLocaleTimeString()}</span>
+            <span>Analysis completed at {formatTimestamp(analysisResult.timestamp)}</span>
             <span className="flex items-center gap-1">
               <Clock className="w-3 h-3" />
               {analysisResult.metadata?.processingTime || '1.5s'}
@@ -398,7 +399,7 @@ const MoodScanner = () => {
     );
   };
 
-  const renderError = () => (
+  const renderError = () => 
     <div className="text-center py-8">
       <div className="w-16 h-16 bg-danger/10 rounded-theme-xl flex items-center justify-center mx-auto mb-4">
         <AlertCircle className="w-8 h-8 text-danger" />
@@ -412,9 +413,9 @@ const MoodScanner = () => {
         Try Again
       </button>
     </div>
-  );
+  ;
 
-  const renderLoading = () => (
+  const renderLoading = () => 
     <div className="text-center py-8">
       <div className="w-16 h-16 bg-primary/10 rounded-theme-xl flex items-center justify-center mx-auto mb-4">
         <Sparkles className="w-8 h-8 text-primary animate-pulse" />
@@ -425,7 +426,7 @@ const MoodScanner = () => {
         <div className="h-full bg-gradient-to-r from-primary to-secondary rounded-full animate-pulse"></div>
       </div>
     </div>
-  );
+  ;
 
   return (
     <div className="bg-white rounded-theme-xl p-6 shadow-theme border border-surface-border">

@@ -65,7 +65,7 @@ const HungerScaleTracker = () => {
 
       {/* 3x3 Hunger Grid */}
       <div className="grid grid-cols-3 gap-3 mb-6">
-        {hungerLevels.map(level => (
+        {hungerLevels.map(level => 
           <button
             key={level.id}
             onClick={() => setSelectedLevel(level.id)}
@@ -78,7 +78,7 @@ const HungerScaleTracker = () => {
             <div className="text-2xl mb-2">{level.emoji}</div>
             <div className="text-xs font-semibold text-gray-700">{level.label}</div>
           </button>
-        ))}
+        )}
       </div>
 
       {/* Bottom Stats */}
@@ -133,7 +133,7 @@ const MoodInsightsDashboard = () => {
       
       {/* Tabs */}
       <div className="flex gap-2 mb-8">
-        {tabs.map(tab => (
+        {tabs.map(tab => 
           <button 
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
@@ -145,7 +145,7 @@ const MoodInsightsDashboard = () => {
           >
             {tab.label}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Two Panel Layout */}
@@ -246,9 +246,9 @@ const MoodBoostingActivities = () => {
       </div>
       
       <div className="grid md:grid-cols-2 gap-6">
-        {activities.map((activity, index) => (
+        {activities.map((activity, index) => 
           <ActivityCard key={index} {...activity} />
-        ))}
+        )}
       </div>
     </div>
   );
@@ -344,7 +344,7 @@ const AINutritionCoach = () => {
             { icon: '💡', label: 'AI Insights' },
             { icon: '📊', label: 'Progress' },
             { icon: '🛒', label: 'Smart Lists' }
-          ].map((tab, index) => (
+          ].map((tab, index) => 
             <button 
               key={tab.label}
               className={`px-4 py-2 rounded-lg font-semibold whitespace-nowrap flex items-center gap-2 ${
@@ -356,7 +356,7 @@ const AINutritionCoach = () => {
               <span>{tab.icon}</span>
               {tab.label}
             </button>
-          ))}
+          )}
         </div>
 
         {/* Meal Recommendation */}

@@ -1,0 +1,142 @@
+{
+  "test_summary": {
+    "total_tests": 13,
+    "passed": 2,
+    "failed": 11,
+    "skipped": 0,
+    "success_rate": 15.384615384615385,
+    "total_duration": 7.16531,
+    "start_time": "2025-11-10T15:55:58.450317",
+    "end_time": "2025-11-10T15:56:05.615627"
+  },
+  "test_results": [
+    {
+      "test_name": "Environment Variables Check",
+      "status": "FAIL",
+      "message": "Missing environment variables: CLOUD_SQL_CONNECTION_NAME, CLOUD_SQL_PUBLIC_IP, CLOUD_SQL_INSTANCE_ID, CLOUD_SQL_DB_NAME, CLOUD_SQL_DB_USER, CLOUD_SQL_DB_PASSWORD",
+      "duration": 0.00152587890625,
+      "timestamp": "2025-11-10T15:55:58.451843",
+      "details": null
+    },
+    {
+      "test_name": "Connection Method Detection",
+      "status": "PASS",
+      "message": "Correctly detected direct_ip method (cloud_env: False)",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:55:58.451923",
+      "details": {
+        "detected_method": "direct_ip",
+        "is_cloud_env": false
+      }
+    },
+    {
+      "test_name": "Direct IP Connection",
+      "status": "FAIL",
+      "message": "Direct IP connection failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.14558649063110352,
+      "timestamp": "2025-11-10T15:55:58.597510",
+      "details": null
+    },
+    {
+      "test_name": "Database Authentication",
+      "status": "FAIL",
+      "message": "Authentication failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:55:58.597510",
+      "details": null
+    },
+    {
+      "test_name": "Invalid Credentials Handling",
+      "status": "FAIL",
+      "message": "Invalid credentials test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0036890506744384766,
+      "timestamp": "2025-11-10T15:55:58.601198",
+      "details": null
+    },
+    {
+      "test_name": "Database Permissions (CRUD)",
+      "status": "FAIL",
+      "message": "Database permissions test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0017538070678710938,
+      "timestamp": "2025-11-10T15:55:58.602952",
+      "details": null
+    },
+    {
+      "test_name": "Connection Pooling",
+      "status": "FAIL",
+      "message": "Connection pooling test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0010116100311279297,
+      "timestamp": "2025-11-10T15:55:58.603964",
+      "details": null
+    },
+    {
+      "test_name": "SSL/TLS Connection",
+      "status": "FAIL",
+      "message": "SSL connection test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:55:58.603964",
+      "details": null
+    },
+    {
+      "test_name": "Connection Timeout",
+      "status": "FAIL",
+      "message": "Connection timeout test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.002511262893676758,
+      "timestamp": "2025-11-10T15:55:58.606475",
+      "details": null
+    },
+    {
+      "test_name": "Retry Logic",
+      "status": "FAIL",
+      "message": "Retry logic failed: (builtins.NoneType) None\n[SQL: Connection test failed]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+      "duration": 7.007534742355347,
+      "timestamp": "2025-11-10T15:56:05.614010",
+      "details": null
+    },
+    {
+      "test_name": "Performance Metrics",
+      "status": "FAIL",
+      "message": "Performance metrics test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0016171932220458984,
+      "timestamp": "2025-11-10T15:56:05.615627",
+      "details": null
+    },
+    {
+      "test_name": "Batch Operations",
+      "status": "FAIL",
+      "message": "Batch operations test failed: (psycopg2.ProgrammingError) invalid dsn: invalid connection option \"command_timeout\"\n\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:56:05.615627",
+      "details": null
+    },
+    {
+      "test_name": "Connection Information",
+      "status": "PASS",
+      "message": "Connection information gathered successfully",
+      "duration": 0.0,
+      "timestamp": "2025-11-10T15:56:05.615627",
+      "details": {
+        "connection_method": "direct_ip",
+        "connection_name": "gaia-capstone6-prd:us-central1:kktweb-app",
+        "instance_id": "kktweb-app",
+        "database_name": "kktweb_app",
+        "user": "kkt_user",
+        "is_cloud_environment": false,
+        "pool_size": 10,
+        "max_overflow": 20,
+        "ssl_mode": "require"
+      }
+    }
+  ],
+  "connection_info": {
+    "connection_method": "direct_ip",
+    "connection_name": "gaia-capstone6-prd:us-central1:kktweb-app",
+    "instance_id": "kktweb-app",
+    "database_name": "kktweb_app",
+    "user": "kkt_user",
+    "is_cloud_environment": false,
+    "pool_size": 10,
+    "max_overflow": 20,
+    "ssl_mode": "require"
+  }
+}

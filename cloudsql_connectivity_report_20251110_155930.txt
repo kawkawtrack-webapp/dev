@@ -1,0 +1,170 @@
+================================================================================
+CLOUD SQL CONNECTIVITY TEST REPORT
+================================================================================
+Generated: 2025-11-10 15:59:30
+Project: KawKawTrack Web Application
+
+TEST SUMMARY
+----------------------------------------
+Total Tests: 13
+Passed: 4
+Failed: 9
+Skipped: 0
+Success Rate: 30.8%
+Total Duration: 137.24 seconds
+
+OVERALL STATUS: 9 TEST(S) FAILED
+Some connectivity issues need to be resolved before migration.
+
+CONNECTION INFORMATION
+----------------------------------------
+Connection Method: direct_ip
+Connection Name: gaia-capstone6-prd:us-central1:kktweb-app
+Instance Id: kktweb-app
+Database Name: kktweb_app
+User: kkt_user
+Is Cloud Environment: False
+Pool Size: 10
+Max Overflow: 20
+Ssl Mode: require
+
+DETAILED TEST RESULTS
+----------------------------------------
+[PASS] Environment Variables Check
+   Status: PASS
+   Message: All required environment variables are set
+   Duration: 0.000s
+
+[PASS] Connection Method Detection
+   Status: PASS
+   Message: Correctly detected direct_ip method (cloud_env: False)
+   Duration: 0.000s
+   Details:
+     detected_method: direct_ip
+     is_cloud_env: False
+
+[FAIL] Direct IP Connection
+   Status: FAIL
+   Message: Direct IP connection failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.110s
+
+[FAIL] Database Authentication
+   Status: FAIL
+   Message: Authentication failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.007s
+
+[FAIL] Invalid Credentials Handling
+   Status: FAIL
+   Message: Unexpected error with invalid credentials: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.005s
+
+[FAIL] Database Permissions (CRUD)
+   Status: FAIL
+   Message: Database permissions test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.016s
+
+[FAIL] Connection Pooling
+   Status: FAIL
+   Message: Connection pooling test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.015s
+
+[FAIL] SSL/TLS Connection
+   Status: FAIL
+   Message: SSL connection test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.014s
+
+[PASS] Connection Timeout
+   Status: PASS
+   Message: Connection correctly timed out after 10.00s
+   Duration: 10.005s
+   Details:
+     expected_timeout: 1
+     actual_timeout: 10.004384279251099
+
+[FAIL] Retry Logic
+   Status: FAIL
+   Message: Retry logic failed: (builtins.NoneType) None
+[SQL: Connection test failed]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 47.048s
+
+[FAIL] Performance Metrics
+   Status: FAIL
+   Message: Performance metrics test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.007s
+
+[FAIL] Batch Operations
+   Status: FAIL
+   Message: Batch operations test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   Duration: 10.006s
+
+[PASS] Connection Information
+   Status: PASS
+   Message: Connection information gathered successfully
+   Duration: 0.000s
+   Details:
+     connection_method: direct_ip
+     connection_name: gaia-capstone6-prd:us-central1:kktweb-app
+     instance_id: kktweb-app
+     database_name: kktweb_app
+     user: kkt_user
+     is_cloud_environment: False
+     pool_size: 10
+     max_overflow: 20
+     ssl_mode: require
+
+RECOMMENDATIONS
+----------------------------------------
+The following issues need to be addressed:
+   • Direct IP Connection: Direct IP connection failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Database Authentication: Authentication failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Invalid Credentials Handling: Unexpected error with invalid credentials: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Database Permissions (CRUD): Database permissions test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Connection Pooling: Connection pooling test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • SSL/TLS Connection: SSL connection test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Retry Logic: Retry logic failed: (builtins.NoneType) None
+[SQL: Connection test failed]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Performance Metrics: Performance metrics test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+   • Batch Operations: Batch operations test failed: (psycopg2.OperationalError) connection to server at "34.72.34.171", port 5432 failed: timeout expired
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+Recommended actions:
+   1. Review and fix failed connectivity tests
+   2. Verify Cloud SQL instance configuration
+   3. Check network connectivity and firewall rules
+   4. Validate database credentials and permissions
+   5. Re-run tests after fixing issues
+
+================================================================================

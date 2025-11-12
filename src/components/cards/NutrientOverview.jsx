@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaChartPie, FaLeaf, FaFish } from 'react-icons/fa';
+import { FaChartPie, FaLeaf, FaFish } from 'react-icons/fa6';
 
 const NutrientOverview = () => {
   return (

@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Icons } from '../Icons';
+import { Sparkle } from 'lucide-react';
+import { formatTimestamp } from '../../utils/dateUtils';
 
 const ResultsModal = ({ isOpen, onClose, scanResults }) => {
   return (
     <AnimatePresence>
-      {isOpen && scanResults && (
+      {isOpen && scanResults && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -56,7 +57,7 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
               {/* Content */}
               <div className="p-6 space-y-6">
                 {/* Food Results */}
-                {scanResults.type === 'food' && (
+                {scanResults.type === 'food' && 
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="p-4 bg-success/10 rounded-theme border border-success/20">
@@ -75,7 +76,7 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
 
                     <div className="p-4 bg-surface-hover rounded-theme">
                       <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                        <Icons.Sparkle className="text-primary" />
+                        <Sparkle className="text-primary" />
                         AI Nutritional Insights
                       </h3>
                       <ul className="space-y-2 text-sm text-text-secondary">
@@ -94,22 +95,22 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
                       </ul>
                     </div>
                   </>
-                )}
+                }
 
                 {/* Mood Results */}
-                {scanResults.type === 'mood' && (
+                {scanResults.type === 'mood' && 
                   <>
                     <div className="text-center p-6 bg-gradient-to-br from-warning/10 to-secondary/10 rounded-theme">
                       <div className="text-6xl mb-4">{scanResults.mood?.split(' ')[0]}</div>
                       <h3 className="text-2xl font-bold text-text-primary mb-2">
                         You're feeling {scanResults.mood?.split(' ')[1]}
                       </h3>
-                      <p className="text-text-secondary">Logged at {new Date(scanResults.timestamp).toLocaleTimeString()}</p>
+                      <p className="text-text-secondary">Logged at {formatTimestamp(new Date())}</p>
                     </div>
 
                     <div className="p-4 bg-surface-hover rounded-theme">
                       <h3 className="font-semibold text-text-primary mb-3 flex items-center gap-2">
-                        <Icons.Sparkle className="text-secondary" />
+                        <Sparkle className="text-secondary" />
                         Personalized Recommendations
                       </h3>
                       <ul className="space-y-3 text-sm text-text-secondary">
@@ -137,10 +138,10 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
                       </ul>
                     </div>
                   </>
-                )}
+                }
 
                 {/* AI Results */}
-                {scanResults.type === 'ai' && (
+                {scanResults.type === 'ai' && 
                   <>
                     <div className="p-4 bg-primary/10 rounded-theme border-l-4 border-primary">
                       <h3 className="font-semibold text-text-primary mb-2">
@@ -187,7 +188,7 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
                       </div>
                     </div>
                   </>
-                )}
+                }
 
                 {/* Action Buttons */}
                 <div className="flex gap-3 pt-4 border-t border-surface-border">
@@ -214,7 +215,7 @@ const ResultsModal = ({ isOpen, onClose, scanResults }) => {
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };

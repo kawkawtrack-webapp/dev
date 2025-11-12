@@ -135,7 +135,7 @@ export async function analyzeEmotion(imageData, options = {}) {
     }
 
     // Call the backend emotion detection API
-    const response = await fetch('http://localhost:8000/api/emotion/analyze', {
+    const response = await fetch('/api/emotion/analyze', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -276,7 +276,7 @@ export function getEmotionRecommendations(emotionId, context = {}) {
   const isEvening = timeOfDay >= 18;
   const isMorning = timeOfDay < 12;
 
-  let recommendations = [...emotion.recommendations];
+  const recommendations = [...emotion.recommendations];
 
   // Add time-based recommendations
   if (emotionId === 'sad' && isEvening) {

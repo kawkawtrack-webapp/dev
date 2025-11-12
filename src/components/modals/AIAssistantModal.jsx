@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const AIAssistantModal = ({ isOpen, onClose, handleScanComplete }) => {
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -112,7 +112,7 @@ const AIAssistantModal = ({ isOpen, onClose, handleScanComplete }) => {
             </div>
           </motion.div>
         </motion.div>
-      )}
+      }
     </AnimatePresence>
   );
 };
